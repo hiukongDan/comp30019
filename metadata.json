@@ -1,0 +1,26 @@
+{
+  "repoUrl": "https://github.com/feit-comp30019/2024s2-project-2-bit-dance",
+  "teamName": "bit dance",
+  "teamMembers": [
+    {
+      "name": "Wuyue Shen",
+      "github": "stfdtj",
+      "email": "wuyues@student.unimelb.edu.au"
+    },
+    {
+      "name": "Bohan Wang",
+      "github": "BOHAWANG",
+      "email": "bohawang@student.unimelb.edu.au"
+    },
+    {
+      "name": "Shang Liu",
+      "github": "shangl4",
+      "email": "shangl4@student.unimelb.edu.au"
+    },
+    {
+      "name": "Xiaojiang Zheng",
+      "github": "hiukongDan",
+      "email": "xiaojiangz@student.unimelb.edu.au"
+    }
+  ]
+}
