@@ -1,0 +1,76 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class CameraTargetConstraint : MonoBehaviour
+{
+    public Camera currentCamera;
+
+    public float radius;
+    public Vector3 offset;
+    public float controllerDeadZone;
+
+    public float speed;
+
+    public float fallbackSmoothness;
+
+    [Range(0f, 1f)]
+    public float angleDeadZone;
+
+    private Vector3 m_targetPos;
+
+    private float radius2;
+
+    // private float _delta = 0.01f;
+
+    void Start()
+    {
+        m_targetPos = transform.position + offset;
+        radius2 = radius * radius;
+    }
+
+    void Update()
+    {
+        Vector3 playerInput = new Vector3(Input.GetAxis("Mouse X"), 0, Input.GetAxis("Mouse Y"));
+        Vector3 playerMovementIntent = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
+        Vector3 camDir = currentCamera.transform.forward;
+        Vector3 transformCenter = transform.position + offset;
+
+        Vector3 newPlaneForward = currentCamera.transform.up;
+        Vector3 newPlaneUp = -camDir;
+
+        // if player not moving and start looking around
+        if (playerMovementIntent.magnitude < controllerDeadZone && playerInput.magnitude > controllerDeadZone
+            && currentCamera != null && camDir.magnitude > 0)
+        {
+            Vector3 moveDelta = (Vector3)(Matrix4x4.Rotate(Quaternion.LookRotation(newPlaneForward, newPlaneUp)) * playerInput)
+                * Time.deltaTime * speed;
+
+            Vector3 newTargetPos = transformCenter + Vector3.ClampMagnitude(m_targetPos + moveDelta - transformCenter, radius2);
+            Vector3 newTargetDir = (newTargetPos - currentCamera.transform.position).normalized;
+            Debug.Log(Vector3.Dot(newTargetDir, Vector3.down));
+            if (Vector3.Dot(newTargetDir, Vector3.down) < 1 - angleDeadZone)
+            {
+                m_targetPos = newTargetPos;
+            }
+        }
+        // if player not looking around then set target to origin
+        else
+        {
+            // m_targetPos = Vector3.Lerp(m_targetPos, transform.position + offset, fallbackSmoothness);
+            m_targetPos = transformCenter;
+        }
+    }
+
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.white;
+        Gizmos.DrawWireSphere(transform.position + offset, radius);
+    }
+
+    public Vector3 GetTargetPosition()
+    {
+        return m_targetPos;
+    }
+}
