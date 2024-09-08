@@ -9,13 +9,23 @@ public class Controller : MonoBehaviour
     public float verticalInput;
     public float horizontalInput;
     public GameObject spore;
+    public int sporeType = 1; // 1-catalysis(origin) 2-Nourishment 3-Hypnosis 4-Inverse
     public Transform sporeSpawnPoint;
     public float sporeSpeed;
     private Vector3 currentPosition;
 
     public GameObject player;
 
+    public GameObject playerInside;
+
     public Animator animator;
+
+    private SkinnedMeshRenderer objRenderer;
+
+    private Material nourishment;
+    private Material origin;
+    private Material hyponosis;
+    private Material inverse;
 
     void Start()
     {
@@ -27,7 +37,15 @@ public class Controller : MonoBehaviour
         {
             Debug.LogError("Player missing");
         }
+        
+        objRenderer = playerInside.GetComponent<SkinnedMeshRenderer>();
+        nourishment = Resources.Load<Material>("nourishment");
+        origin = Resources.Load<Material>("player");
+        hyponosis = Resources.Load<Material>("Hyponosis");
+        inverse = Resources.Load<Material>("inverse");
+        
     }
+
 
     // Update is called once per frame
     void Update()
@@ -53,6 +71,25 @@ public class Controller : MonoBehaviour
         {
             animator.SetBool("is_walking", isAnyKeyPressed);
         }
+
+        // change material when change spore type
+        if (Input.GetKeyDown(KeyCode.Keypad2) || Input.GetKey(KeyCode.Alpha2))
+        {   
+            Debug.Log("change 2");
+            ChangeMaterial(nourishment);
+        }
+        if (Input.GetKey(KeyCode.Keypad1) || Input.GetKey(KeyCode.Alpha1)) 
+        {
+            ChangeMaterial(origin);
+        }
+        if (Input.GetKey(KeyCode.Keypad3) || Input.GetKey(KeyCode.Alpha3)) 
+        {
+            ChangeMaterial(hyponosis);
+        }
+        if (Input.GetKey(KeyCode.Keypad4) || Input.GetKey(KeyCode.Alpha4)) 
+        {
+            ChangeMaterial(inverse);
+        }
         
         if (Input.GetMouseButtonDown(0))
         {
@@ -76,5 +113,11 @@ public class Controller : MonoBehaviour
         // spawn offset
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(sporeSpawnPoint.position, 0.1f);
+    }
+
+
+    void ChangeMaterial(Material m)
+    {
+        objRenderer.material = m;
     }
 }
