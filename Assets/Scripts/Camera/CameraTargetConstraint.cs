@@ -48,7 +48,7 @@ public class CameraTargetConstraint : MonoBehaviour
 
             Vector3 newTargetPos = transformCenter + Vector3.ClampMagnitude(m_targetPos + moveDelta - transformCenter, radius2);
             Vector3 newTargetDir = (newTargetPos - currentCamera.transform.position).normalized;
-            Debug.Log(Vector3.Dot(newTargetDir, Vector3.down));
+            // Debug.Log(Vector3.Dot(newTargetDir, Vector3.down));
             if (Vector3.Dot(newTargetDir, Vector3.down) < 1 - angleDeadZone)
             {
                 m_targetPos = newTargetPos;
