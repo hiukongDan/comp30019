@@ -80,5 +80,5 @@ Material:
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _Tint: {r: 0.8490566, g: 0.3453746, b: 0.17221431, a: 0.16078432}
+    - _Tint: {r: 0, g: 0.95686275, b: 0.9139948, a: 0.19215687}
   m_BuildTextureStacks: []
