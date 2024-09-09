@@ -12,6 +12,8 @@ public class MovingForward : MonoBehaviour
     public GameObject hitEffect;
     public AnimationCurve speedCurve;
 
+    public int SporeType = 1;
+
     private Vector3 _startPosition;
     private float _duration;
     // Start is called before the first frame update
@@ -40,4 +42,5 @@ public class MovingForward : MonoBehaviour
 
         Destroy(gameObject);
     }
+
 }

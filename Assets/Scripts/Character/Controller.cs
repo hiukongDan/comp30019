@@ -99,11 +99,13 @@ public class Controller : MonoBehaviour
             // mouse left clicked
             GameObject go = Instantiate(spore);
             go.SetActive(false);
-
+            
+            go.tag = "projectile";
             go.transform.position = sporeSpawnPoint.position;
             MovingForward mf = go.GetComponent<MovingForward>();
             mf.speed = sporeSpeed;
             mf.direction = transform.forward;
+            mf.SporeType = sporeType;
             MeshRenderer sporeRenderer = go.GetComponent<MeshRenderer>();
             Material mat;
             if(sporeType == 1){
