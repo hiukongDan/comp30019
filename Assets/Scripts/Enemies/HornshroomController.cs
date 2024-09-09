@@ -17,10 +17,10 @@ public class HornshroomController : MonoBehaviour
 
     void Start()
     {
-        origin = Resources.Load<Material>("Spore of Hornshroom");
-        ps = Resources.Load<Material>("Peaceful Sleep");
-        wisdom = Resources.Load<Material>("Wisdom");
-        debris = Resources.Load<Material>("Debris");
+        origin = Resources.Load<Material>("Materials/Spores/Spore of Hornshroom");
+        ps = Resources.Load<Material>("Materials/Spores/Peaceful Sleep");
+        wisdom = Resources.Load<Material>("Materials/Spores/Wisdom");
+        debris = Resources.Load<Material>("Materials/Spores/Debris");
     }
 
     // Update is called once per frame
@@ -58,17 +58,20 @@ public class HornshroomController : MonoBehaviour
             } else {
                 prefab = Resources.Load<GameObject>("Prefabs/Mushrooms/youth");
             }
+            GameObject drop_item = Resources.Load<GameObject>("Prefabs/Props/ItemSpore");
+            gameObject.SetActive(false);
             GameObject replacement = Instantiate(prefab, position, rotation);
             replacement.SetActive(false);
             HornshroomController c = replacement.GetComponent<HornshroomController>();
             c.status = status;
+            c.ItemSpore = drop_item;
             if (age == 1) {
                 c.age = 2;
             } else if (age == 2) {
                 c.age = 1;
             }
             replacement.SetActive(true);
-            Destroy(gameObject);
+            Destroy(this.gameObject);
         }
     }
 

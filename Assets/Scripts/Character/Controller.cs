@@ -39,10 +39,10 @@ public class Controller : MonoBehaviour
         }
         
         objRenderer = playerInside.GetComponent<SkinnedMeshRenderer>();
-        nourishment = Resources.Load<Material>("nourishment");
-        origin = Resources.Load<Material>("player");
-        hyponosis = Resources.Load<Material>("Hyponosis");
-        inverse = Resources.Load<Material>("inverse");
+        nourishment = Resources.Load<Material>("Materials/Player/nourishment");
+        origin = Resources.Load<Material>("Materials/Player/player");
+        hyponosis = Resources.Load<Material>("Materials/Player/Hyponosis");
+        inverse = Resources.Load<Material>("Materials/Player/inverse");
         
     }
 
@@ -109,16 +109,16 @@ public class Controller : MonoBehaviour
             MeshRenderer sporeRenderer = go.GetComponent<MeshRenderer>();
             Material mat;
             if(sporeType == 1){
-                mat = Resources.Load<Material>("Catalysis");
+                mat = Resources.Load<Material>("Materials/Spores/Catalysis");
                 sporeRenderer.material = mat;
             }else if(sporeType == 2) {
-                mat = Resources.Load<Material>("Nourishment_spore");
+                mat = Resources.Load<Material>("Materials/Spores/Nourishment_spore");
                 sporeRenderer.material = mat;
             }else if(sporeType == 3) {
-                mat = Resources.Load<Material>("Hypnosis_spore");
+                mat = Resources.Load<Material>("Materials/Spores/Hypnosis_spore");
                 sporeRenderer.material = mat;
             }else if (sporeType == 4) {
-                mat = Resources.Load<Material>("Inverse_spore");
+                mat = Resources.Load<Material>("Materials/Spores/Inverse_spore");
                 sporeRenderer.material = mat;
             }
             
