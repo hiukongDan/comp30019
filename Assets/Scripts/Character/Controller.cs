@@ -75,20 +75,23 @@ public class Controller : MonoBehaviour
         // change material when change spore type
         if (Input.GetKeyDown(KeyCode.Keypad2) || Input.GetKey(KeyCode.Alpha2))
         {   
-            Debug.Log("change 2");
             ChangeMaterial(nourishment);
+            sporeType = 2;
         }
         if (Input.GetKey(KeyCode.Keypad1) || Input.GetKey(KeyCode.Alpha1)) 
         {
             ChangeMaterial(origin);
+            sporeType = 1;
         }
         if (Input.GetKey(KeyCode.Keypad3) || Input.GetKey(KeyCode.Alpha3)) 
         {
             ChangeMaterial(hyponosis);
+            sporeType = 3;
         }
         if (Input.GetKey(KeyCode.Keypad4) || Input.GetKey(KeyCode.Alpha4)) 
         {
             ChangeMaterial(inverse);
+            sporeType = 4;
         }
         
         if (Input.GetMouseButtonDown(0))
@@ -101,6 +104,22 @@ public class Controller : MonoBehaviour
             MovingForward mf = go.GetComponent<MovingForward>();
             mf.speed = sporeSpeed;
             mf.direction = transform.forward;
+            MeshRenderer sporeRenderer = go.GetComponent<MeshRenderer>();
+            Material mat;
+            if(sporeType == 1){
+                mat = Resources.Load<Material>("Catalysis");
+                sporeRenderer.material = mat;
+            }else if(sporeType == 2) {
+                mat = Resources.Load<Material>("Nourishment_spore");
+                sporeRenderer.material = mat;
+            }else if(sporeType == 3) {
+                mat = Resources.Load<Material>("Hypnosis_spore");
+                sporeRenderer.material = mat;
+            }else if (sporeType == 4) {
+                mat = Resources.Load<Material>("Inverse_spore");
+                sporeRenderer.material = mat;
+            }
+            
 
             go.SetActive(true);
         }
