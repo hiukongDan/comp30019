@@ -15,12 +15,18 @@ public class HornshroomController : MonoBehaviour
     private Material wisdom;
     private Material debris;
 
+    public GameObject replacement;
+
+    private float dropRadius = 1.0f;
+  
+
     void Start()
     {
         origin = Resources.Load<Material>("Materials/Spores/Spore of Hornshroom");
         ps = Resources.Load<Material>("Materials/Spores/Peaceful Sleep");
         wisdom = Resources.Load<Material>("Materials/Spores/Wisdom");
         debris = Resources.Load<Material>("Materials/Spores/Debris");
+
     }
 
     // Update is called once per frame
@@ -50,33 +56,18 @@ public class HornshroomController : MonoBehaviour
             status = 3;
         } else if (sporeTypeCollision == 4) {
             status = 4;
-            Vector3 position = transform.position;
-            Quaternion rotation = transform.rotation;
-            GameObject prefab;
-            if (age == 1) {
-                prefab = Resources.Load<GameObject>("Prefabs/Mushrooms/old_hornshroom");      
-            } else {
-                prefab = Resources.Load<GameObject>("Prefabs/Mushrooms/youth");
-            }
-            GameObject drop_item = Resources.Load<GameObject>("Prefabs/Props/ItemSpore");
             gameObject.SetActive(false);
-            GameObject replacement = Instantiate(prefab, position, rotation);
-            replacement.SetActive(false);
-            HornshroomController c = replacement.GetComponent<HornshroomController>();
-            c.status = status;
-            c.ItemSpore = drop_item;
-            if (age == 1) {
-                c.age = 2;
-            } else if (age == 2) {
-                c.age = 1;
-            }
             replacement.SetActive(true);
-            Destroy(this.gameObject);
         }
     }
 
     private void SetUpDropItem (Material m) {
-        GameObject drop_item = Instantiate(ItemSpore);
+
+        float randomX = Random.Range(-dropRadius, dropRadius);
+        float randomZ = Random.Range(-dropRadius, dropRadius);
+        Vector3 loc = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
+
+        GameObject drop_item = Instantiate(ItemSpore, loc, Quaternion.identity);
         drop_item.SetActive(false);
         drop_item.tag = "item";
 
