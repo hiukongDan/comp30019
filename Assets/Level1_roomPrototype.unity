@@ -11407,11 +11407,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4125129780005256808, guid: d7a754e9c175c9a45bfb73d60bd67c0e, type: 3}
   m_PrefabInstance: {fileID: 759895778}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &778893795 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1609061342361092735, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
-  m_PrefabInstance: {fileID: 6659169511493228716}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &880975021
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14235,11 +14230,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4755344668644019163, guid: 5b8321472cf05ed4d88b9943afff8c0a, type: 3}
   m_PrefabInstance: {fileID: 1523199469}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &1550176691 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8292963380780300630, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
-  m_PrefabInstance: {fileID: 2371457181493059636}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1583308192
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16227,23 +16217,12 @@ PrefabInstance:
       propertyPath: m_Center.y
       value: 0.3
       objectReference: {fileID: 0}
-    - target: {fileID: 2763668533938049468, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 5050839196817716190, guid: 12ab770369de40349b1ece19ea92bf56, type: 3}
-    - target: {fileID: 2763668533938049468, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
-      propertyPath: m_RootBone
-      value: 
-      objectReference: {fileID: 1550176691}
-    - target: {fileID: 2763668533938049468, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 1886820026795636259, guid: 12ab770369de40349b1ece19ea92bf56, type: 3}
     - target: {fileID: 7604693090410705692, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
       propertyPath: m_Name
       value: young_bone
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -16374,10 +16353,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2013608582}
     m_Modifications:
-    - target: {fileID: 5291015005940596713, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
-      propertyPath: m_RootBone
-      value: 
-      objectReference: {fileID: 778893795}
     - target: {fileID: 6700208798069049845, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
       propertyPath: ItemSpore
       value: 
