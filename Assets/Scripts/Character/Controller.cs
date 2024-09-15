@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Controller : MonoBehaviour
 {
-    private float walkspeed = 1;
+    // private float walkspeed = 1;
     public float turnSpeed = 300;
     public float verticalInput;
     public float horizontalInput;

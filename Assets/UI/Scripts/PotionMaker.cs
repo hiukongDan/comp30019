@@ -1,3 +1,4 @@
+using ExtremeExperiments;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,6 +12,8 @@ public class PotionMaker : MonoBehaviour
     private Button confirmBtn;
 
     public float potionMakingSpeed = 1f;
+
+    public PotionData[] potions;
 
     private float progress = 0;
 
@@ -44,6 +47,8 @@ public class PotionMaker : MonoBehaviour
                 }
             }
         }
+
+        PotionRecipes.Test();
     }
 
     private void OnEnable()

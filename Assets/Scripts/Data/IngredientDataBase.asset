@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52b6f2305fb56f041b45432af1236992, type: 3}
+  m_Name: IngredientDataBase
+  m_EditorClassIdentifier: 
+  ingredientTypes: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e0000000f00000010000000110000001200000013000000
+  ingredientSprites:
+  - {fileID: -559196812, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: -508679815, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: 410886812, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: -392064892, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: -183475726, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: -2121915219, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: -1055019394, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: -1322756271, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: 1497605155, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: -496625910, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: 973493876, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: 2110431272, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: -2064850905, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: 1740230589, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: -1851823618, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: -557144360, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: -1550279078, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: 848816326, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: -1426541429, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - {fileID: 456996628, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}

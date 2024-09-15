@@ -23,7 +23,7 @@ public class CommandMenu : MonoBehaviour
     {
         _hintMessage = transform.Find("Active/Hint")?.GetComponent<TMP_Text>();
         _updateHintMessage("");
-        Debug.Log($"Find Hint?{transform.Find("Active/Hint").GetComponent<TMP_Text>()}");
+        // Debug.Log($"Find Hint?{transform.Find("Active/Hint").GetComponent<TMP_Text>()}");
         _active = transform.Find("Active").gameObject.activeSelf;
         _updateInteractable("All", true);
     }
@@ -65,7 +65,7 @@ public class CommandMenu : MonoBehaviour
         if (_hintMessage != null)
         {
             _hintMessage.text = msg;
-            Debug.Log($"hint message: {msg}");
+            // Debug.Log($"hint message: {msg}");
         }
     }
 

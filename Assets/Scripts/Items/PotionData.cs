@@ -1,15 +1,18 @@
-using ExtremeExperiments;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using System;
 
 namespace ExtremeExperiments
 {
-    [CreateAssetMenu(fileName = "newPotionData", menuName = "ItemData/PotionData")]
-    public class PotionData : ScriptableObject
+    [Serializable]
+    public class PotionData
     {
-        public PotionType type;
-        
+        public string potionType;
+        public Ingredient[] ingredients;
+    }
 
+    [Serializable]
+    public struct Ingredient
+    {
+        public string name;
+        public int count;
     }
 }
