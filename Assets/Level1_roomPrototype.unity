@@ -11046,7 +11046,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   potionMakingSpeed: 1
-  potions: []
+  inventory: {fileID: 0}
 --- !u!114 &229363835
 MonoBehaviour:
   m_ObjectHideFlags: 0
