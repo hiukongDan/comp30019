@@ -13,7 +13,9 @@ public class PotionMaker : MonoBehaviour
 
     public float potionMakingSpeed = 1f;
 
-    public PotionData[] potions;
+    public Inventory inventory;
+
+    private Dictionary<PotionType, PotionData> potionData;
 
     private float progress = 0;
 
@@ -29,6 +31,14 @@ public class PotionMaker : MonoBehaviour
 
     private void Start()
     {
+        // potion data
+        potionData = new Dictionary<PotionType, PotionData>();
+        for (int i = 0; i < (int)PotionType.TOTAL_POTION_NUM; i++)
+        {
+            potionData.Add((PotionType)i, new PotionData((PotionType)i));
+        }
+
+        // buttons
         potionMakerView = GetComponent<PotionMakerView>();
         confirmBtn = transform.Find("Active/Confirm")?.GetComponent<Button>();
 
@@ -47,8 +57,6 @@ public class PotionMaker : MonoBehaviour
                 }
             }
         }
-
-        PotionRecipes.Test();
     }
 
     private void OnEnable()
