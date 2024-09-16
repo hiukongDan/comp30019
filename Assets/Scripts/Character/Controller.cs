@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using ExtremeExperiments;
 
 public class Controller : MonoBehaviour
 {
@@ -9,7 +10,7 @@ public class Controller : MonoBehaviour
     public float verticalInput;
     public float horizontalInput;
     public GameObject spore;
-    public int sporeType = 1; // 1-catalysis(origin) 2-Nourishment 3-Hypnosis 4-Inverse
+    public MushroomStatus sporeType = MushroomStatus.INITIAL; 
     public Transform sporeSpawnPoint;
     public float sporeSpeed;
     private Vector3 currentPosition;
@@ -76,22 +77,22 @@ public class Controller : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Keypad2) || Input.GetKey(KeyCode.Alpha2))
         {   
             ChangeMaterial(nourishment);
-            sporeType = 2;
+            sporeType = MushroomStatus.NOURISHMENT;
         }
         if (Input.GetKey(KeyCode.Keypad1) || Input.GetKey(KeyCode.Alpha1)) 
         {
             ChangeMaterial(origin);
-            sporeType = 1;
+            sporeType = MushroomStatus.INITIAL;
         }
         if (Input.GetKey(KeyCode.Keypad3) || Input.GetKey(KeyCode.Alpha3)) 
         {
             ChangeMaterial(hyponosis);
-            sporeType = 3;
+            sporeType = MushroomStatus.HYPNOSIS;
         }
         if (Input.GetKey(KeyCode.Keypad4) || Input.GetKey(KeyCode.Alpha4)) 
         {
             ChangeMaterial(inverse);
-            sporeType = 4;
+            sporeType = MushroomStatus.INVERSE;
         }
         
         if (Input.GetMouseButtonDown(0))
@@ -108,16 +109,16 @@ public class Controller : MonoBehaviour
             mf.SporeType = sporeType;
             MeshRenderer sporeRenderer = go.GetComponent<MeshRenderer>();
             Material mat;
-            if(sporeType == 1){
+            if(sporeType == MushroomStatus.INITIAL){
                 mat = Resources.Load<Material>("Materials/Spores/Catalysis");
                 sporeRenderer.material = mat;
-            }else if(sporeType == 2) {
+            }else if(sporeType == MushroomStatus.NOURISHMENT) {
                 mat = Resources.Load<Material>("Materials/Spores/Nourishment_spore");
                 sporeRenderer.material = mat;
-            }else if(sporeType == 3) {
+            }else if(sporeType == MushroomStatus.HYPNOSIS) {
                 mat = Resources.Load<Material>("Materials/Spores/Hypnosis_spore");
                 sporeRenderer.material = mat;
-            }else if (sporeType == 4) {
+            }else if (sporeType == MushroomStatus.INVERSE) {
                 mat = Resources.Load<Material>("Materials/Spores/Inverse_spore");
                 sporeRenderer.material = mat;
             }

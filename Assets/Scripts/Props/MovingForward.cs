@@ -3,6 +3,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using ExtremeExperiments;
 
 public class MovingForward : MonoBehaviour
 {
@@ -12,7 +13,7 @@ public class MovingForward : MonoBehaviour
     public GameObject hitEffect;
     public AnimationCurve speedCurve;
 
-    public int SporeType = 1;
+    public MushroomStatus SporeType = MushroomStatus.INITIAL;
 
     private Vector3 _startPosition;
     private float _duration;

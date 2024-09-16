@@ -1,14 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using ExtremeExperiments;
 
 public class HornshroomController : MonoBehaviour
 {
     public int age = 1; // 1 for young, 2 for old
-    private int status = 1; // 1-catalysis(origin) 2-Nourishment 3-Hypnosis 4-Inverse
+    private MushroomStatus status = MushroomStatus.INITIAL;
     public GameObject ItemSpore;
 
-    public int sporeTypeCollision = 1;
+    private MushroomStatus sporeTypeCollision = MushroomStatus.INITIAL;
 
     private Material origin;
     private Material ps;
@@ -16,16 +17,14 @@ public class HornshroomController : MonoBehaviour
     private Material debris;
 
     public GameObject replacement;
-
-    private float dropRadius = 1.0f;
   
 
     void Start()
     {
         origin = Resources.Load<Material>("Materials/Spores/Spore of Hornshroom");
-        ps = Resources.Load<Material>("Materials/Spores/Peaceful Sleep");
-        wisdom = Resources.Load<Material>("Materials/Spores/Wisdom");
-        debris = Resources.Load<Material>("Materials/Spores/Debris");
+        ps = Resources.Load<Material>("Materials/Spores/Hypnosis_spore");
+        wisdom = Resources.Load<Material>("Materials/Spores/Nourishment_spore");
+        debris = Resources.Load<Material>("Materials/Spores/Inverse_spore");
 
     }
 
@@ -40,43 +39,24 @@ public class HornshroomController : MonoBehaviour
             sporeTypeCollision = other.gameObject.GetComponent<MovingForward>().SporeType;
         }
 
-        if (sporeTypeCollision == 1) {
-            if (status == 1) {
-                SetUpDropItem(origin);
-            } else if (status == 2) {
-                SetUpDropItem(wisdom);
-            } else if (status == 3) {
-                SetUpDropItem(ps);
-            } else if (status == 4) {
-                SetUpDropItem(debris);
+        if (sporeTypeCollision == MushroomStatus.INITIAL) {
+            if (status == MushroomStatus.INITIAL) {
+                DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.HORNSHROOM_SPORE);
+            } else if (status == MushroomStatus.NOURISHMENT) {
+                DropItem.SetUpDropItem(wisdom, gameObject, ItemSpore, IngredientType.WISDOM);
+            } else if (status == MushroomStatus.HYPNOSIS) {
+                DropItem.SetUpDropItem(ps, gameObject, ItemSpore, IngredientType.PEACEFUL_SLEEP);
+            } else if (status == MushroomStatus.INVERSE) {
+                DropItem.SetUpDropItem(debris, gameObject, ItemSpore, IngredientType.DEBRIS);
             }
-        } else if (sporeTypeCollision == 2) {
-            status = 2;
-        } else if (sporeTypeCollision == 3) {
-            status = 3;
-        } else if (sporeTypeCollision == 4) {
-            status = 4;
+        } else if (sporeTypeCollision == MushroomStatus.NOURISHMENT) {
+            status = MushroomStatus.NOURISHMENT;
+        } else if (sporeTypeCollision == MushroomStatus.HYPNOSIS) {
+            status = MushroomStatus.HYPNOSIS;
+        } else if (sporeTypeCollision == MushroomStatus.INVERSE) {
+            status = MushroomStatus.INVERSE;
             gameObject.SetActive(false);
             replacement.SetActive(true);
         }
-    }
-
-    private void SetUpDropItem (Material m) {
-
-        float randomX = Random.Range(-dropRadius, dropRadius);
-        float randomZ = Random.Range(-dropRadius, dropRadius);
-        Vector3 loc = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
-
-        GameObject drop_item = Instantiate(ItemSpore, loc, Quaternion.identity);
-        drop_item.SetActive(false);
-        drop_item.tag = "item";
-
-        Renderer dropRenderer = drop_item.GetComponent<Renderer>();
-
-        if (dropRenderer != null) {
-            dropRenderer.material = m; 
-        } 
-
-        drop_item.SetActive(true);
     }
 }

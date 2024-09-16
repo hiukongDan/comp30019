@@ -103,7 +103,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   age: 1
-  ItemSpore: {fileID: 893558891366064624, guid: 64515b3a59cb8af418e59eda562937a8, type: 3}
+  ItemSpore: {fileID: 2338572408111667304, guid: 568a942792bba0c4b8d9a9985a2612ad, type: 3}
   sporeTypeCollision: 1
   replacement: {fileID: 7039000024614996059, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
 --- !u!136 &2024763971040758165
