@@ -27,6 +27,8 @@ public class Controller : MonoBehaviour
 
     private AudioSource audioSource;  
     private AudioClip walkingSound;
+    private AudioClip sporeShootingSound;
+    private AudioSource sporeAudioSource;  
 
     void Start()
     {
@@ -52,14 +54,24 @@ public class Controller : MonoBehaviour
             audioSource = player.AddComponent<AudioSource>();
         }
 
-        // load audio 'floor-walking'
+        // load floor-walking sound
         walkingSound = Resources.Load<AudioClip>("Sound Effect/floor-walking");
         if (walkingSound == null)
         {
             Debug.LogError("Failed to load floor-walking.wav from Resources/Sound Effect folder");
         }
 
-        audioSource.loop = true;  // loop playback 
+        // add new audio source for spore-shooting
+        sporeAudioSource = gameObject.AddComponent<AudioSource>();
+
+        // Load spore-shooting sound
+        sporeShootingSound = Resources.Load<AudioClip>("Sound Effect/spore-shooting");
+        if (sporeShootingSound == null)
+        {
+            Debug.LogError("Failed to load spore-shooting.wav from Resources/Sound Effect folder");
+        }
+
+        audioSource.loop = true;  // walking sound loop playback 
         
     }
 
@@ -164,23 +176,31 @@ public class Controller : MonoBehaviour
         
         if(sporeType == MushroomStatus.INITIAL){
             mat = Resources.Load<Material>("Materials/Spores/Catalysis");
-            sporeRenderer.material = mat;
         }else if(sporeType == MushroomStatus.NOURISHMENT) {
             mat = Resources.Load<Material>("Materials/Spores/Nourishment_spore");
-            sporeRenderer.material = mat;
         }else if(sporeType == MushroomStatus.HYPNOSIS) {
             mat = Resources.Load<Material>("Materials/Spores/Hypnosis_spore");
-            sporeRenderer.material = mat;
         }else if (sporeType == MushroomStatus.INVERSE) {
             mat = Resources.Load<Material>("Materials/Spores/Inverse_spore");
-            sporeRenderer.material = mat;
         }
         if (mat != null)
         {
             sporeRenderer.material = mat;
         }
+
+        // play spore-shooting sound
+        PlaySporeShootingSound();
             
         go.SetActive(true);
+    }
+
+
+    void PlaySporeShootingSound()
+    {
+        if (sporeShootingSound != null && sporeAudioSource != null)
+        {
+            sporeAudioSource.PlayOneShot(sporeShootingSound);  // play once
+        }
     }
 
     
