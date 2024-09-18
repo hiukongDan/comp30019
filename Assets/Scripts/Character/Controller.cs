@@ -165,9 +165,6 @@ public class Controller : MonoBehaviour
         go.SetActive(false);
         go.tag = "projectile";
         go.transform.position = sporeSpawnPoint.position;
-
-        // add rigidbody and collider for spores
-        SporeInitializer initializer = go.AddComponent<SporeInitializer>();
         
         MovingForward mf = go.GetComponent<MovingForward>();
         mf.speed = sporeSpeed;
@@ -195,11 +192,6 @@ public class Controller : MonoBehaviour
         PlaySporeShootingSound();
             
         go.SetActive(true);
-        Rigidbody rb = go.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.velocity = (transform.forward + transform.up * 0.5f).normalized * sporeSpeed; // set upward curve  
-        }
     }
 
 
