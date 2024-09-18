@@ -11212,67 +11212,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -0.000015258789}
   m_SizeDelta: {x: 0.00012207, y: 0.000068665}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1001 &410858025
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -1731240202736721661, guid: 4346ee5b61f432c49a253800e1d44096, type: 3}
-      propertyPath: m_Convex
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 132826246133801687, guid: 4346ee5b61f432c49a253800e1d44096, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.30879164
-      objectReference: {fileID: 0}
-    - target: {fileID: 132826246133801687, guid: 4346ee5b61f432c49a253800e1d44096, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.17
-      objectReference: {fileID: 0}
-    - target: {fileID: 132826246133801687, guid: 4346ee5b61f432c49a253800e1d44096, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 9.254332
-      objectReference: {fileID: 0}
-    - target: {fileID: 132826246133801687, guid: 4346ee5b61f432c49a253800e1d44096, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 132826246133801687, guid: 4346ee5b61f432c49a253800e1d44096, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 132826246133801687, guid: 4346ee5b61f432c49a253800e1d44096, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 132826246133801687, guid: 4346ee5b61f432c49a253800e1d44096, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 132826246133801687, guid: 4346ee5b61f432c49a253800e1d44096, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 132826246133801687, guid: 4346ee5b61f432c49a253800e1d44096, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 132826246133801687, guid: 4346ee5b61f432c49a253800e1d44096, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 764543662239987821, guid: 4346ee5b61f432c49a253800e1d44096, type: 3}
-      propertyPath: m_Name
-      value: ladybug
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 4346ee5b61f432c49a253800e1d44096, type: 3}
 --- !u!1 &428043223
 GameObject:
   m_ObjectHideFlags: 0
@@ -12023,7 +11962,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4289139388001991509, guid: 0a2a00f109887d44b8a159f6e0a7c14c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2090538053}
   m_SourcePrefab: {fileID: 100100000, guid: 0a2a00f109887d44b8a159f6e0a7c14c, type: 3}
 --- !u!4 &710040169 stripped
 Transform:
@@ -12348,6 +12290,7 @@ MonoBehaviour:
   sporeType: 0
   sporeSpawnPoint: {fileID: 616473098}
   sporeSpeed: 10
+  HP: 3
   player: {fileID: 2090538049}
   playerInside: {fileID: 1208691582}
 --- !u!1001 &906540865
@@ -17328,6 +17271,29 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3516683629424992751, guid: 0a2a00f109887d44b8a159f6e0a7c14c, type: 3}
   m_PrefabInstance: {fileID: 708424713}
   m_PrefabAsset: {fileID: 0}
+--- !u!136 &2090538053
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090538049}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 6
+  m_Height: 25
+  m_Direction: 1
+  m_Center: {x: 16, y: 15, z: 1}
 --- !u!1001 &2128402761
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17906,4 +17872,3 @@ SceneRoots:
   - {fileID: 2037944721}
   - {fileID: 2019862604}
   - {fileID: 650185593}
-  - {fileID: 410858025}

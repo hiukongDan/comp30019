@@ -15,6 +15,8 @@ public class Controller : MonoBehaviour
     public float sporeSpeed;
     private Vector3 currentPosition;
 
+    public float HP = 3;
+
     public GameObject player;
     public GameObject playerInside;
     private Animator animator;

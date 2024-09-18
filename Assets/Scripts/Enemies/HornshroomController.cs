@@ -44,8 +44,15 @@ public class HornshroomController : MonoBehaviour
     {
         
     }
+    void OnCollisionEnter(Collision other) {
+        Debug.Log(other.gameObject.tag);
+    }
 
     void OnTriggerEnter(Collider other) {
+        
+        if (other.CompareTag("Player")) {
+            Debug.Log(other.transform.parent.name);
+        }
         if(other.CompareTag("projectile")) {
             sporeTypeCollision = other.gameObject.GetComponent<MovingForward>().SporeType;
         }
