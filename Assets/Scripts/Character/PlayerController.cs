@@ -19,13 +19,18 @@ public class PlayerController : MonoBehaviour
     public float gravity;
     public bool isApplyGravity;
 
+    public float cameraTransitionGracePeriod = 1f;
+
     private CharacterController m_characterController;
 
     private Quaternion m_rotationTarget;
 
     private float _delta = 0.001f;
 
+    private float cameraTransitionEventTimestamp = 0;
 
+    private Vector3 prevMovementIntent;
+    private Vector3 prevLookDir;
 
     
 
@@ -34,40 +39,21 @@ public class PlayerController : MonoBehaviour
     {
         m_characterController = GetComponent<CharacterController>();
         m_rotationTarget = transform.rotation;
+
+        // Add listener to camera transition event
+        Camera.main.GetComponent<CameraFollow>().cameraTransitionEvent.AddListener(OnCameraTransition);
     }
 
     // Update is called once per frame
     void Update()
     {
-        Vector3 movementIntent = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
-        float speedMultiplier = Input.GetKey(speedUpKey) ? speedUpMultiplier : 1;
-        if (movementIntent.magnitude > controllerDeadZone && currentCamera != null)
+        if (cameraTransitionEventTimestamp + cameraTransitionGracePeriod > Time.time)
         {
-
-            Vector3 lookDir = transform.position - currentCamera.transform.position;
-            lookDir.y = 0;
-            // player is underneath the camera
-            if (lookDir.x == 0 && lookDir.z == 0)
-            {
-                lookDir = currentCamera.transform.forward;
-                lookDir.y = 0;
-            }
-
-            movementIntent = Matrix4x4.Rotate(Quaternion.LookRotation(lookDir, Vector3.up)) * movementIntent;
-            Vector3 moveDelta = movementIntent * Time.deltaTime * speed * speedMultiplier;
-            m_characterController.Move(moveDelta);
-
-            m_rotationTarget = Quaternion.LookRotation(moveDelta.normalized, Vector3.up);
-        }
-        
-        // movement smoothness improvement
-        if (Mathf.Abs(Quaternion.Dot(m_rotationTarget, transform.rotation)) < 1 - _delta)
+            UpdateMovementOnCameraTransition();
+        } else
         {
-            transform.rotation = Quaternion.Slerp(transform.rotation, m_rotationTarget, Time.deltaTime * rotationSmoothness);
+            UpdateMovement();
         }
-        // transform.rotation = m_rotationTarget;
-
-        // gravity
         
     }
 
@@ -77,6 +63,69 @@ public class PlayerController : MonoBehaviour
         {
             m_characterController.Move(Vector3.down * Time.deltaTime * gravity);
         }
+    }
+
+    private void UpdateMovement()
+    {
+        Vector3 movementIntent = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
+        prevMovementIntent = movementIntent;
+        float speedMultiplier = Input.GetKey(speedUpKey) ? speedUpMultiplier : 1;
+        if (movementIntent.magnitude > controllerDeadZone && currentCamera != null)
+        {
+
+            Vector3 lookDir = transform.position - currentCamera.transform.position;
+            lookDir.y = 0;
+            // player is underneath the camera, use obstacles to prevent player moving underneath the camera
+            if (lookDir.x == 0 && lookDir.z == 0)
+            {
+                lookDir = currentCamera.transform.forward;
+                lookDir.y = 0;
+            }
+            prevLookDir = lookDir;
+
+            movementIntent = Matrix4x4.Rotate(Quaternion.LookRotation(lookDir, Vector3.up)) * movementIntent;
+            Vector3 moveDelta = movementIntent * Time.deltaTime * speed * speedMultiplier;
+            m_characterController.Move(moveDelta);
+
+            m_rotationTarget = Quaternion.LookRotation(moveDelta.normalized, Vector3.up);
+        }
+
+        // movement smoothness improvement
+        if (Mathf.Abs(Quaternion.Dot(m_rotationTarget, transform.rotation)) < 1 - _delta)
+        {
+            transform.rotation = Quaternion.Slerp(transform.rotation, m_rotationTarget, Time.deltaTime * rotationSmoothness);
+        }
+        // transform.rotation = m_rotationTarget;
+
+        // gravity
+    }
+
+    private void UpdateMovementOnCameraTransition()
+    {
+        // no rotation applied 
+        Vector3 movementIntent = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
+        float speedMultiplier = Input.GetKey(speedUpKey) ? speedUpMultiplier : 1;
+        if (movementIntent.magnitude > controllerDeadZone 
+            && currentCamera != null 
+            && Vector3.Distance(movementIntent, prevMovementIntent) < _delta)
+        {
+            Vector3 lookDir = prevLookDir;
+
+            movementIntent = Matrix4x4.Rotate(Quaternion.LookRotation(lookDir, Vector3.up)) * movementIntent;
+            Vector3 moveDelta = movementIntent * Time.deltaTime * speed * speedMultiplier;
+            m_characterController.Move(moveDelta);
+
+            // extending grace period
+            cameraTransitionGracePeriod = Time.time;
+        } else
+        {
+            cameraTransitionEventTimestamp -= cameraTransitionGracePeriod;  // end of grace period
+        }
+    }
+
+    private void OnCameraTransition()
+    {
+        cameraTransitionEventTimestamp = Time.time;
     }
 
 }
