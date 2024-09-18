@@ -29,6 +29,13 @@ public class DropItemProperty : MonoBehaviour
         {
             // Move towards the target
             transform.position = Vector3.MoveTowards(transform.position, target.transform.position, speed * Time.deltaTime);
+            
+            if (Vector3.Distance(gameObject.transform.position, target.transform.position) < 0.1f) {
+                InventoryManager inventoryManager = target.GetComponent<InventoryManager>();
+                Inventory inventory = inventoryManager.inventory;
+                inventory.AddIngredient(type, 1);
+                Destroy(gameObject);
+            }
         }
     }
 }

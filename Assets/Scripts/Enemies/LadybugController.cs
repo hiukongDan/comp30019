@@ -5,9 +5,9 @@ using ExtremeExperiments;
 
 public class LadybugController : MonoBehaviour
 {
-    public GameObject player;
+    private GameObject player;
 
-    public Animator animator;
+    private Animator animator;
 
     private float speed = 2.0f;
 
@@ -33,12 +33,21 @@ public class LadybugController : MonoBehaviour
     private AudioClip hitMushroomSound;
     private AudioClip fastCrawlingSound; 
 
+
+    private const int o_limit = 1;
+    private int o_num = 0;
+    private const int n_limit = 2;
+    private int n_num = 0;
+    private const int i_limit = 3;
+    private int i_num = 0;
+
     void Start() {
         animator = gameObject.GetComponent<Animator>();
         origin = Resources.Load<Material>("Materials/Spores/Spore of Ladybug Mushroom");
         fd = Resources.Load<Material>("Materials/Spores/Hypnosis_spore");
         stronger = Resources.Load<Material>("Materials/Spores/Nourishment_spore");
         herbicide = Resources.Load<Material>("Materials/Spores/Inverse_spore");
+        player = GameObject.FindWithTag("Player");
 
         // add audio
         audioSource = GetComponent<AudioSource>();
@@ -120,13 +129,20 @@ public class LadybugController : MonoBehaviour
 
         if (sporeTypeCollision == MushroomStatus.INITIAL) {
             if (status == MushroomStatus.INITIAL) {
-                DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.LADYBUG_SPORE);
+                if (o_num < o_limit) {
+                    DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.LADYBUG_SPORE);
+                    o_num += 1;
+                }
             } else if (status == MushroomStatus.NOURISHMENT) {
-                DropItem.SetUpDropItem(stronger, gameObject, ItemSpore, IngredientType.STRONGER);
-            } else if (status == MushroomStatus.HYPNOSIS) {
-                DropItem.SetUpDropItem(fd, gameObject, ItemSpore, IngredientType.FEIGN_DEATH);
+                if (n_num < n_limit) {
+                    DropItem.SetUpDropItem(stronger, gameObject, ItemSpore, IngredientType.STRONGER);
+                    n_num += 1;
+                }
             } else if (status == MushroomStatus.INVERSE) {
-                DropItem.SetUpDropItem(herbicide, gameObject, ItemSpore, IngredientType.HERBICIDE);
+                if (i_num < i_limit) {
+                    DropItem.SetUpDropItem(herbicide, gameObject, ItemSpore, IngredientType.HERBICIDE);
+                    i_num += 1;
+                }        
             }
         } else if (sporeTypeCollision == MushroomStatus.NOURISHMENT) {
             status = MushroomStatus.NOURISHMENT;

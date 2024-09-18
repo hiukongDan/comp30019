@@ -17,6 +17,17 @@ public class HornshroomController : MonoBehaviour
     private Material debris;
 
     public GameObject replacement;
+
+
+    // number of sopre that can be generated in each state
+    private const int o_limit = 3;
+    private int o_num = 0;
+    private const int h_limit = 1;
+    private int h_num = 0;
+    private const int n_limit = 5;
+    private int n_num = 0;
+    private const int i_limit = 2;
+    private int i_num = 0;
   
 
     void Start()
@@ -41,13 +52,25 @@ public class HornshroomController : MonoBehaviour
 
         if (sporeTypeCollision == MushroomStatus.INITIAL) {
             if (status == MushroomStatus.INITIAL) {
-                DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.HORNSHROOM_SPORE);
-            } else if (status == MushroomStatus.NOURISHMENT) {
-                DropItem.SetUpDropItem(wisdom, gameObject, ItemSpore, IngredientType.WISDOM);
+                if (o_num < o_limit) {
+                    DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.HORNSHROOM_SPORE);
+                    o_num += 1;
+                }
             } else if (status == MushroomStatus.HYPNOSIS) {
-                DropItem.SetUpDropItem(ps, gameObject, ItemSpore, IngredientType.PEACEFUL_SLEEP);
+                if (h_num < h_limit) {
+                    DropItem.SetUpDropItem(ps, gameObject, ItemSpore, IngredientType.PEACEFUL_SLEEP);
+                    h_num += 1;
+                }
+            } else if (status == MushroomStatus.NOURISHMENT) {
+                if (n_num < n_limit) {
+                    DropItem.SetUpDropItem(wisdom, gameObject, ItemSpore, IngredientType.WISDOM);
+                    n_num += 1;
+                } 
             } else if (status == MushroomStatus.INVERSE) {
-                DropItem.SetUpDropItem(debris, gameObject, ItemSpore, IngredientType.DEBRIS);
+                if (i_num < i_limit) {
+                    DropItem.SetUpDropItem(debris, gameObject, ItemSpore, IngredientType.DEBRIS);
+                    i_num += 1;
+                }      
             }
         } else if (sporeTypeCollision == MushroomStatus.NOURISHMENT) {
             status = MushroomStatus.NOURISHMENT;

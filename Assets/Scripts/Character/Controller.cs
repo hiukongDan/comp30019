@@ -17,7 +17,7 @@ public class Controller : MonoBehaviour
 
     public GameObject player;
     public GameObject playerInside;
-    public Animator animator;
+    private Animator animator;
     private SkinnedMeshRenderer objRenderer;
 
     private Material nourishment;
@@ -216,4 +216,5 @@ public class Controller : MonoBehaviour
     {
         objRenderer.material = m;
     }
+
 }
