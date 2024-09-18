@@ -104,8 +104,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   age: 2
   ItemSpore: {fileID: 2338572408111667304, guid: 568a942792bba0c4b8d9a9985a2612ad, type: 3}
-  sporeTypeCollision: 1
   replacement: {fileID: 355084805527892850, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
+  player: {fileID: 0}
 --- !u!136 &4327232161354589966
 CapsuleCollider:
   m_ObjectHideFlags: 0

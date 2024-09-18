@@ -5,9 +5,9 @@ using ExtremeExperiments;
 
 public class LadybugController : MonoBehaviour
 {
-    public GameObject player;
+    private GameObject player;
 
-    public Animator animator;
+    private Animator animator;
 
     private float speed = 2.0f;
 
@@ -28,12 +28,50 @@ public class LadybugController : MonoBehaviour
 
     private MushroomStatus status = MushroomStatus.INITIAL;
 
+    
+    private AudioSource audioSource;
+    private AudioClip hitMushroomSound;
+    private AudioClip fastCrawlingSound; 
+
+
+    private const int o_limit = 1;
+    private int o_num = 0;
+    private const int n_limit = 2;
+    private int n_num = 0;
+    private const int i_limit = 3;
+    private int i_num = 0;
+
     void Start() {
         animator = gameObject.GetComponent<Animator>();
         origin = Resources.Load<Material>("Materials/Spores/Spore of Ladybug Mushroom");
         fd = Resources.Load<Material>("Materials/Spores/Hypnosis_spore");
         stronger = Resources.Load<Material>("Materials/Spores/Nourishment_spore");
         herbicide = Resources.Load<Material>("Materials/Spores/Inverse_spore");
+        player = GameObject.FindWithTag("Player");
+
+        // add audio
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
+
+        // load hit mushroom sound (single play)
+        hitMushroomSound = Resources.Load<AudioClip>("Sound Effect/hit-mushroom");
+        if (hitMushroomSound == null)
+        {
+            Debug.LogError("Failed to load hit-mushroom.wav from Resources/Sound Effect folder");
+        }
+
+        // load the ladybug crawling sound (loop play)
+        fastCrawlingSound = Resources.Load<AudioClip>("Sound Effect/fast-crawling");
+        if (fastCrawlingSound == null)
+        {
+            Debug.LogError("Failed to load fast-crawling.wav from Resources/Sound Effect folder");
+        }
+
+        // set crawling sound to loop
+        audioSource.loop = true;
     }
 
     void Update()
@@ -52,6 +90,9 @@ public class LadybugController : MonoBehaviour
             {
                 animator.SetBool("moving", false);
             }
+
+            // stop crawling sound when not moving
+            StopCrawlingSound();
         }
     }
 
@@ -64,6 +105,9 @@ public class LadybugController : MonoBehaviour
             {
                 animator.SetBool("moving", true);
             }
+
+            // play crawling sound when moving
+            PlayCrawlingSound();
         }
 
         Vector3 directionAwayFromPlayer = (transform.position - player.transform.position).normalized;
@@ -78,17 +122,27 @@ public class LadybugController : MonoBehaviour
     void OnTriggerEnter(Collider other) {
         if(other.CompareTag("projectile")) {
             sporeTypeCollision = other.gameObject.GetComponent<MovingForward>().SporeType;
+            
+            // play hit mushroom sound
+            PlayHitMushroomSound();
         }
 
         if (sporeTypeCollision == MushroomStatus.INITIAL) {
             if (status == MushroomStatus.INITIAL) {
-                DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.LADYBUG_SPORE);
+                if (o_num < o_limit) {
+                    DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.LADYBUG_SPORE);
+                    o_num += 1;
+                }
             } else if (status == MushroomStatus.NOURISHMENT) {
-                DropItem.SetUpDropItem(stronger, gameObject, ItemSpore, IngredientType.STRONGER);
-            } else if (status == MushroomStatus.HYPNOSIS) {
-                DropItem.SetUpDropItem(fd, gameObject, ItemSpore, IngredientType.FEIGN_DEATH);
+                if (n_num < n_limit) {
+                    DropItem.SetUpDropItem(stronger, gameObject, ItemSpore, IngredientType.STRONGER);
+                    n_num += 1;
+                }
             } else if (status == MushroomStatus.INVERSE) {
-                DropItem.SetUpDropItem(herbicide, gameObject, ItemSpore, IngredientType.HERBICIDE);
+                if (i_num < i_limit) {
+                    DropItem.SetUpDropItem(herbicide, gameObject, ItemSpore, IngredientType.HERBICIDE);
+                    i_num += 1;
+                }        
             }
         } else if (sporeTypeCollision == MushroomStatus.NOURISHMENT) {
             status = MushroomStatus.NOURISHMENT;
@@ -99,6 +153,34 @@ public class LadybugController : MonoBehaviour
         } else if (sporeTypeCollision == MushroomStatus.INVERSE) {
             status = MushroomStatus.INVERSE;
             speed = speed / 2;
+        }
+    }
+
+    // play the hitting sound
+    void PlayHitMushroomSound()
+    {
+        if (hitMushroomSound != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(hitMushroomSound);  // play once
+        }
+    }
+
+    // play the crawling sound 
+    void PlayCrawlingSound()
+    {
+        if (fastCrawlingSound != null && audioSource != null && !audioSource.isPlaying)
+        {
+            audioSource.clip = fastCrawlingSound;
+            audioSource.Play();  
+        }
+    }
+
+    // stop the crawling sound
+    void StopCrawlingSound()
+    {
+        if (audioSource != null && audioSource.isPlaying && audioSource.clip == fastCrawlingSound)
+        {
+            audioSource.Stop();  
         }
     }
 }

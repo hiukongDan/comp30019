@@ -2,10 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DropItemProperty : MonoBehaviour
+public class InventoryManager : MonoBehaviour
 {
-    public IngredientType type;
-    
+
+    public Inventory inventory;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -17,4 +18,6 @@ public class DropItemProperty : MonoBehaviour
     {
         
     }
+
+    
 }

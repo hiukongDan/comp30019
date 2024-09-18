@@ -2,6 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+// initialize a drop item around the enemy
+
+
 public class DropItem : MonoBehaviour
 {   
     private static float dropRadius = 1.0f;
