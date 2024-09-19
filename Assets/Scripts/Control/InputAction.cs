@@ -1,0 +1,35 @@
+public enum InputAction
+{
+    FIRE,
+    SPEED_UP,
+    JUMP,
+    CHANGE_POTION_LEFT,
+    CHANGE_POTION_RIGHT,
+    USE_ITEM,
+    INTERACTION,
+    CHANGE_SPORE_LEFT,
+    CHANGE_SPORE_RIGHT,
+    PAUSE,
+    ZOOM,
+    ACTION_1,
+    ACTION_2,
+    ACTION_3,
+    ACTION_4,
+    ACTION_5,
+    ACTION_6,
+    ACTION_7,
+    ACTION_8,
+    ACTION_9,
+    ACTION_10,
+
+    // UI
+    UI_SELECT_LEFT,
+    UI_SELECT_RIGHT,
+    UI_SELECT_UP,
+    UI_SELECT_DOWN,
+    UI_CONFIRM,
+    UI_CANCEL,
+    UI_RETURN,
+
+    TOTAL_ACTION,
+}

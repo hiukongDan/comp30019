@@ -1,0 +1,114 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+
+public class InputController : MonoBehaviour
+{
+    public enum InputProfileType
+    {
+        KEYBOARD_MOUSE,
+        XBOX_CONTROLLER,
+        PS_CONTROLLER,
+        NINTENDO_CONTROLLER,
+
+        TOTAL_COUNT,
+    }
+
+    public enum InputLayerType
+    {
+        PLAY_LAYER,
+        UI_LAYER,
+
+        TOTAL_COUNT,
+    }
+
+    [SerializeField]
+    public struct InputProfilePair
+    {
+        public InputProfileType type;
+        public InputMapping mapping;
+    }
+
+    [SerializeField]
+    public struct InputLayerPair
+    {
+        public InputLayerType type;
+        public InputLayer layer;
+    }
+
+    public InputProfilePair[] inputProfiles;
+    public InputLayerPair[] inputLayers;
+
+    public InputProfileType initProfile;
+    public InputLayerType initLayer;
+
+    private Dictionary<InputProfileType, InputMapping> inputProfileDict;
+    private Dictionary<InputLayerType, InputLayer> inputLayerDict;
+
+    private InputProfileType currentProfile;
+    private InputLayerType currentInputLayer;
+
+    private void Awake()
+    {
+        if (inputProfileDict == null)
+        {
+            inputProfileDict = new Dictionary<InputProfileType, InputMapping>();
+            for (int i = 0; i < inputProfiles.Length; i++)
+            {
+                inputProfileDict[inputProfiles[i].type] = inputProfiles[i].mapping;
+            }
+            currentProfile = initProfile;
+        }
+
+        if (inputLayerDict == null)
+        {
+            inputLayerDict = new Dictionary<InputLayerType, InputLayer>();
+            for (int i = 0; i < inputLayers.Length; i++)
+            {
+                inputLayerDict[inputLayers[i].type] =(inputLayers[i].layer);
+            }
+            currentInputLayer = initLayer;
+        }
+
+        // preseve input controller on scene loading
+        DontDestroyOnLoad(gameObject);
+    }
+
+    public bool GetKey(InputAction action)
+    {
+        return inputProfileDict[currentProfile].GetKey(action);
+    }
+
+    public bool GetKeyUp(InputAction action)
+    {
+        return inputProfileDict[currentProfile].GetKeyUp(action);
+    }
+
+    public bool GetKeyDown(InputAction action)
+    {
+        return inputProfileDict[currentProfile].GetKeyDown(action);
+    }
+
+    public float GetAxis(InputAxis axis)
+    {
+        return inputProfileDict[currentProfile].GetAxis(axis);
+    }
+
+    // Listener callback
+    public void OnSwitchProfile(InputProfileType profile)
+    {
+        if (inputProfileDict.ContainsKey(profile))
+        {
+            Debug.Log($"Change to profile id={profile}");
+            currentProfile = profile;
+        }
+    }
+
+    public void OnSwitchInputLayer(InputLayerType layer)
+    {
+        currentInputLayer = layer;
+    }
+
+    
+}
