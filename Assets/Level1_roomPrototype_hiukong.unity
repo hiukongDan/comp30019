@@ -11624,8 +11624,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_SendPointerHoverToParent: 1
-  m_HorizontalAxis: Horizontal
-  m_VerticalAxis: Vertical
+  m_HorizontalAxis: Key X axis
+  m_VerticalAxis: Key Y axis
   m_SubmitButton: Submit
   m_CancelButton: Cancel
   m_InputActionsPerSecond: 10
@@ -14442,8 +14442,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc6d33c1ea248e84fa483c0cfd23f809, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  startKey: 330
+  startKey: 0
   endKey: 349
+  axes:
+  - Key X axis
+  - Key Y axis
+  - Mouse X axis
+  - Mouse Y axis
+  - X axis
+  - Y axis
+  - 4th axis
+  - 5th axis
+  - 6th axis
+  - 7th axis
+  - 8th axis
+  - 9th axis
+  - 10th axis
+  - 3rd axis
 --- !u!43 &1304624913
 Mesh:
   m_ObjectHideFlags: 0

@@ -49,3 +49,12 @@ MonoBehaviour:
     key: 9
   - action: 27
     key: 9
+  axes:
+  - axis: 0
+    axisName: Key X axis
+  - axis: 1
+    axisName: Key Y axis
+  - axis: 2
+    axisName: Mouse X axis
+  - axis: 3
+    axisName: Mouse Y axis

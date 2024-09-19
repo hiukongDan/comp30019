@@ -23,6 +23,7 @@ public class PlayerController : MonoBehaviour
     private float cameraTransitionEventTimestamp = 0;
     private Vector3 prevMovementIntent;
     private Vector3 prevLookDir;
+    private InputController inputController;
 
     
 
@@ -34,6 +35,8 @@ public class PlayerController : MonoBehaviour
 
         // Add listener to camera transition event
         Camera.main.GetComponent<CameraFollow>().cameraTransitionEvent.AddListener(OnCameraTransition);
+
+        inputController = InputController.GetInstance();
     }
 
     // Update is called once per frame
@@ -59,7 +62,7 @@ public class PlayerController : MonoBehaviour
 
     private void UpdateMovement()
     {
-        Vector3 movementIntent = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
+        Vector3 movementIntent = new Vector3(inputController.GetAxis(InputAxis.Horizontal), 0, inputController.GetAxis(InputAxis.Vertical));
         prevMovementIntent = movementIntent;
         float speedMultiplier = Input.GetKey(speedUpKey) ? speedUpMultiplier : 1;
         if (movementIntent.magnitude > controllerDeadZone && currentCamera != null)
@@ -99,7 +102,7 @@ public class PlayerController : MonoBehaviour
     private void UpdateMovementOnCameraTransition()
     {
         // no rotation applied 
-        Vector3 movementIntent = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
+        Vector3 movementIntent = new Vector3(inputController.GetAxis(InputAxis.Horizontal), 0, inputController.GetAxis(InputAxis.Vertical));
         float speedMultiplier = Input.GetKey(speedUpKey) ? speedUpMultiplier : 1;
         if (movementIntent.magnitude > controllerDeadZone 
             && currentCamera != null 

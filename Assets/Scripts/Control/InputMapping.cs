@@ -7,6 +7,7 @@ using UnityEngine;
 public class InputMapping : ScriptableObject
 {
     public InputElement[] inputs;
+    public AxisElement[] axes;
 
     private Dictionary<InputAction, KeyCode> _inputDict;
     private Dictionary<InputAction, KeyCode> InputDict
@@ -25,11 +26,35 @@ public class InputMapping : ScriptableObject
         }
     }
 
+    private Dictionary<InputAxis, string> _inputAxisDict;
+    private Dictionary<InputAxis, string> InputAxisDict
+    {
+        get
+        {
+            if (_inputAxisDict == null)
+            {
+                _inputAxisDict = new Dictionary<InputAxis, string>();
+                for (int i = 0; i < axes.Length; i++)
+                {
+                    _inputAxisDict.Add(axes[i].axis, axes[i].axisName);
+                }
+            }
+            return _inputAxisDict;
+        }
+    }
+
     [Serializable]
     public struct InputElement
     {
         public InputAction action;
         public KeyCode key;
+    }
+
+    [Serializable]
+    public struct AxisElement
+    {
+        public InputAxis axis;
+        public string axisName;
     }
     
 
@@ -50,7 +75,7 @@ public class InputMapping : ScriptableObject
 
     public float GetAxis(InputAxis axis)
     {
-        return Input.GetAxis(axis.ToString());
+        return Input.GetAxis(InputAxisDict[axis]);
     }
 
 }
