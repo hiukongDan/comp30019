@@ -10,12 +10,12 @@ public class InputLayer : ScriptableObject
     public InputAction[] inputMask;
     public InputAxis[] inputAxes;
 
-    public bool isContainsAction(InputAction action)
+    public bool ContainsAction(InputAction action)
     {
         return (inputMask.Length > 0 && inputMask.Contains<InputAction>(action));
     }
 
-    public bool isContainsAxis(InputAxis axis)
+    public bool ContainsAxis(InputAxis axis)
     {
         return (inputAxes.Length > 0 && inputAxes.Contains<InputAxis>(axis));
     }

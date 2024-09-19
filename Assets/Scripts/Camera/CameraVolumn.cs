@@ -24,7 +24,7 @@ public class CameraVolumn : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Enter trigger camera");
+        // Debug.Log("Enter trigger camera");
         if (isTransitOnEnter && other.tag == "Player" && Camera.main.transform.position != targetPosition.position)
         {
             TransformCameraPosition(targetPosition.position, other.transform.position);

@@ -4,15 +4,18 @@ using UnityEngine;
 
 public class ControllerKeyTester : MonoBehaviour
 {
+    // public KeyCode[] keyCodes;
+    public KeyCode startKey;
+    public KeyCode endKey;
     // Start is called before the first frame update
-    void Start()
+    public void Update()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        for (int i = (int)startKey; i < (int)endKey; i++)
+        {
+            if (Input.GetKeyDown((KeyCode)i))
+            {
+                Debug.Log($"KeyCode={(KeyCode)i}");
+            }
+        }
     }
 }

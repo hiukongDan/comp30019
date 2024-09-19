@@ -21,18 +21,23 @@ public class CameraTargetConstraint : MonoBehaviour
 
     private float radius2;
 
+    private InputController inputController;
+
     // private float _delta = 0.01f;
 
     void Start()
     {
         m_targetPos = transform.position + offset;
         radius2 = radius * radius;
+
+        inputController = InputController.GetInstance();
     }
 
     void Update()
     {
-        Vector3 playerInput = new Vector3(Input.GetAxis("Mouse X"), 0, Input.GetAxis("Mouse Y"));
-        Vector3 playerMovementIntent = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
+
+        Vector3 playerInput = new Vector3(inputController.GetAxis(InputAxis.R_Horizontal), 0, inputController.GetAxis(InputAxis.R_Vertical));
+        Vector3 playerMovementIntent = new Vector3(inputController.GetAxis(InputAxis.Horizontal), 0, inputController.GetAxis(InputAxis.Vertical));
         Vector3 camDir = currentCamera.transform.forward;
         Vector3 transformCenter = transform.position + offset;
 

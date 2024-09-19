@@ -67,7 +67,7 @@ public class PlayerController : MonoBehaviour
 
             Vector3 lookDir = transform.position - currentCamera.transform.position;
             float angle = Vector3.Angle(lookDir, Vector3.up);
-            Debug.Log(angle);
+            // Debug.Log(angle);
             lookDir.y = 0;
             bool isUnderDeadZone = angle < rotationDeadZone || angle > 180 - rotationDeadZone;
             // player is underneath the camera

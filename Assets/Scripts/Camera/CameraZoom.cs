@@ -8,8 +8,6 @@ public class CameraZoom : MonoBehaviour
 {
     public Camera currentCamera;
 
-    public float deadZone = 0.1f;
-
     public float smoothness;
     public float backSpeed;
 
@@ -20,22 +18,26 @@ public class CameraZoom : MonoBehaviour
 
     private float m_zoomPov;
 
+    private InputController inputController;
+
     // Start is called before the first frame update
     void Start()
     {
         m_zoomPov = normalPoV;
+
+        inputController = InputController.GetInstance();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetAxis("Zoom") > deadZone)
+        if (inputController.GetKey(InputAction.ZOOM))
         {
-            m_zoomPov = Mathf.Clamp(Mathf.Lerp(m_zoomPov, maxZoomPov, Input.GetAxis("Zoom") * Time.deltaTime * smoothness) - minStep,
+            m_zoomPov = Mathf.Clamp(Mathf.Lerp(m_zoomPov, maxZoomPov, Time.deltaTime * smoothness) - minStep,
                 maxZoomPov, normalPoV);
         } else
         {
-            m_zoomPov = Mathf.Clamp(Mathf.Lerp(m_zoomPov, normalPoV, Input.GetAxis("Zoom") * Time.deltaTime * backSpeed) + minStep,
+            m_zoomPov = Mathf.Clamp(Mathf.Lerp(m_zoomPov, normalPoV, Time.deltaTime * backSpeed) + minStep,
                 maxZoomPov, normalPoV);
         }
     }

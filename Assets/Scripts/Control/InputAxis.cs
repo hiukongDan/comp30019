@@ -1,9 +1,9 @@
 public enum InputAxis
 {
-    HORIZONTAL,
-    VERTICAL,
-    R_HORIZONTAL,
-    R_VERTICAL,
+    Horizontal,
+    Vertical,
+    R_Horizontal,
+    R_Vertical,
 
     TOTAL,
 }
