@@ -9,7 +9,7 @@ public class CameraFollow : MonoBehaviour, ICameraEventListener
 {
     public CameraTargetConstraint target;
     public float smoothness = 0.5f;
-    public float followDeadZone = 1f;
+    public float followDeadZone = 5f;   // prevent gimbol lock
 
     public UnityEvent cameraTransitionEvent;
     

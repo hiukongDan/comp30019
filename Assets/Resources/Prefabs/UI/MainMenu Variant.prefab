@@ -70,11 +70,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8795733199784811477, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 798.71655
+      value: 800
       objectReference: {fileID: 0}
     - target: {fileID: 8795733199784811477, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 139
+      value: 140
       objectReference: {fileID: 0}
     - target: {fileID: 8795733199784811477, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_LocalPosition.x
@@ -149,3 +149,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba8b75539251814498c5e87304756633, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startScene: StartScene
+  levelSelection: LevelSelection

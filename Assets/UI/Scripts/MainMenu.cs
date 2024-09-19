@@ -9,6 +9,8 @@ using UnityEngine.UI;
 public class MainMenu : CommandMenu
 {
     public string startScene;
+    public string levelSelection;
+    public SettingsMenu settingsMenu;
     public void OnResumeEnter()
     {
         _updateHintMessage("RESUME");
@@ -55,7 +57,8 @@ public class MainMenu : CommandMenu
 
     public void OnLevelSelectionPress()
     {
-        //_updateHintMessage("LevelSelection Pressed");
+        SceneManager.LoadSceneAsync(levelSelection);
+        _updateInteractable("All", false);
     }
     public void OnSettingsEnter()
     {
@@ -69,7 +72,8 @@ public class MainMenu : CommandMenu
 
     public void OnSettingsPress()
     {
-        //_updateHintMessage("Settings Pressed");
+        _updateActive(false);
+        settingsMenu?.SendMessage("OnActivate", true);
     }
 
     public void OnQuitEnter()
@@ -84,7 +88,7 @@ public class MainMenu : CommandMenu
 
     public void OnQuitPress()
     {
-        //_updateHintMessage("QUIT Pressed");
+        Application.Quit();
     }
 
     public void OnIconEnter()

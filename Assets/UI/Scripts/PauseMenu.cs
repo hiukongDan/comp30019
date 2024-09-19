@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 
 public class PauseMenu : CommandMenu
 {
+    public SettingsMenu settingsMenu;
     private void OnDisable()
     {
 
@@ -38,19 +39,20 @@ public class PauseMenu : CommandMenu
 
     }
 
-    public void OnOptionsEnter()
+    public void OnSettingsEnter()
     {
-        _updateHintMessage("OPTIONS");
+        _updateHintMessage("SETTINGS");
     }
 
-    public void OnOptionsExit()
+    public void OnSettingsExit()
     {
         _updateHintMessage("");
     }
 
-    public void OnOptionsPress()
+    public void OnSettingsPress()
     {
-
+        _updateActive(false);
+        settingsMenu?.SendMessage("OnActivate", true);
     }
 
     public void OnMainMenuEnter()

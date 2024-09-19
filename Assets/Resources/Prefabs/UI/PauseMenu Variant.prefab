@@ -66,7 +66,7 @@ PrefabInstance:
       objectReference: {fileID: 1664164913, guid: 597f1c01c6de7bb40bc2f1a05cde9d44, type: 3}
     - target: {fileID: 2290714416731770530, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_Name
-      value: Options
+      value: Settings
       objectReference: {fileID: 0}
     - target: {fileID: 2781844104421218619, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_Sprite
@@ -104,13 +104,37 @@ PrefabInstance:
       propertyPath: m_SpriteState.m_HighlightedSprite
       value: 
       objectReference: {fileID: -608966362, guid: 597f1c01c6de7bb40bc2f1a05cde9d44, type: 3}
+    - target: {fileID: 4215714035865620596, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4215714035865620596, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4215714035865620596, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4215714035865620596, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4215714035865620596, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 4215714035865620596, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 4534989064773059458, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -1528067122, guid: 597f1c01c6de7bb40bc2f1a05cde9d44, type: 3}
     - target: {fileID: 5571453357304982963, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5742593252211974828, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_Sprite
@@ -178,7 +202,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8795733199784811477, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 795.7166
+      value: 800
       objectReference: {fileID: 0}
     - target: {fileID: 8795733199784811477, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_SizeDelta.y
@@ -262,3 +286,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 951d331ac1c68244e9e6bd1c086f83a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  settingsMenu: {fileID: 0}

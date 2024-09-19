@@ -103,4 +103,9 @@ public class CommandMenu : MonoBehaviour
             }
         }
     }
+
+    public void OnActivate(bool active)
+    {
+        _updateActive(active);
+    }
 }

@@ -9,26 +9,18 @@ public class PlayerController : MonoBehaviour
     public float speed = 1;
     public float speedUpMultiplier = 2.0f;
     public KeyCode speedUpKey = KeyCode.LeftShift;
-
     public float controllerDeadZone = 0.2f;
-
     public float rotationSmoothness = 1;
-
     public Camera currentCamera;
-
     public float gravity;
     public bool isApplyGravity;
-
     public float cameraTransitionGracePeriod = 1f;
+    public float rotationDeadZone = 1f;
 
     private CharacterController m_characterController;
-
     private Quaternion m_rotationTarget;
-
     private float _delta = 0.001f;
-
     private float cameraTransitionEventTimestamp = 0;
-
     private Vector3 prevMovementIntent;
     private Vector3 prevLookDir;
 
@@ -74,9 +66,12 @@ public class PlayerController : MonoBehaviour
         {
 
             Vector3 lookDir = transform.position - currentCamera.transform.position;
+            float angle = Vector3.Angle(lookDir, Vector3.up);
+            Debug.Log(angle);
             lookDir.y = 0;
-            // player is underneath the camera, use obstacles to prevent player moving underneath the camera
-            if (lookDir.x == 0 && lookDir.z == 0)
+            bool isUnderDeadZone = angle < rotationDeadZone || angle > 180 - rotationDeadZone;
+            // player is underneath the camera
+            if (isUnderDeadZone)
             {
                 lookDir = currentCamera.transform.forward;
                 lookDir.y = 0;
@@ -87,6 +82,7 @@ public class PlayerController : MonoBehaviour
             Vector3 moveDelta = movementIntent * Time.deltaTime * speed * speedMultiplier;
             m_characterController.Move(moveDelta);
 
+            // rotate when player is out side of camera dead zone
             m_rotationTarget = Quaternion.LookRotation(moveDelta.normalized, Vector3.up);
         }
 
@@ -109,9 +105,7 @@ public class PlayerController : MonoBehaviour
             && currentCamera != null 
             && Vector3.Distance(movementIntent, prevMovementIntent) < _delta)
         {
-            Vector3 lookDir = prevLookDir;
-
-            movementIntent = Matrix4x4.Rotate(Quaternion.LookRotation(lookDir, Vector3.up)) * movementIntent;
+            movementIntent = Matrix4x4.Rotate(Quaternion.LookRotation(prevLookDir, Vector3.up)) * movementIntent;
             Vector3 moveDelta = movementIntent * Time.deltaTime * speed * speedMultiplier;
             m_characterController.Move(moveDelta);
 
