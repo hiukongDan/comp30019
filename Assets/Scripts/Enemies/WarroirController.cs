@@ -121,37 +121,41 @@ public class WarroirController : MonoBehaviour
             Controller c = playerParent.GetComponent<Controller>();
             c.HP = c.HP - atk;
         }
-        if (sporeTypeCollision == MushroomStatus.INITIAL) {
-            if (status == MushroomStatus.INITIAL) {
-                if (o_num < o_limit) {
-                    DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.HORNSHROOM_SPORE);
-                    o_num += 1;
+        if (other.tag == "projectile") {
+            MushroomStatus sporeType = other.gameObject.GetComponent<MovingForward>().SporeType;
+            if (sporeType == MushroomStatus.INITIAL) {
+                if (status == MushroomStatus.INITIAL) {
+                    if (o_num < o_limit) {
+                        DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.HORNSHROOM_SPORE);
+                        o_num += 1;
+                    }
+                } else if (status == MushroomStatus.HYPNOSIS) {
+                    if (h_num < h_limit) {
+                        DropItem.SetUpDropItem(tardiness, gameObject, ItemSpore, IngredientType.TARDINESS);
+                        h_num += 1;
+                    }
+                } else if (status == MushroomStatus.NOURISHMENT) {
+                    if (n_num < n_limit) {
+                        DropItem.SetUpDropItem(anger, gameObject, ItemSpore, IngredientType.ANGER);
+                        n_num += 1;
+                    } 
+                } else if (status == MushroomStatus.INVERSE) {
+                    if (i_num < i_limit) {
+                        DropItem.SetUpDropItem(deserter, gameObject, ItemSpore, IngredientType.DESERTER);
+                        i_num += 1;
+                    }      
                 }
-            } else if (status == MushroomStatus.HYPNOSIS) {
-                if (h_num < h_limit) {
-                    DropItem.SetUpDropItem(tardiness, gameObject, ItemSpore, IngredientType.TARDINESS);
-                    h_num += 1;
-                }
-            } else if (status == MushroomStatus.NOURISHMENT) {
-                if (n_num < n_limit) {
-                    DropItem.SetUpDropItem(anger, gameObject, ItemSpore, IngredientType.ANGER);
-                    n_num += 1;
-                } 
-            } else if (status == MushroomStatus.INVERSE) {
-                if (i_num < i_limit) {
-                    DropItem.SetUpDropItem(deserter, gameObject, ItemSpore, IngredientType.DESERTER);
-                    i_num += 1;
-                }      
+            } else if (sporeType == MushroomStatus.NOURISHMENT) {
+                status = MushroomStatus.NOURISHMENT;
+                atk = atk*2;
+            } else if (sporeType == MushroomStatus.HYPNOSIS) {
+                status = MushroomStatus.HYPNOSIS;
+                speed = speed/2;
+            } else if (sporeType == MushroomStatus.INVERSE) {
+                status = MushroomStatus.INVERSE;
+                atk = atk/2;
             }
-        } else if (sporeTypeCollision == MushroomStatus.NOURISHMENT) {
-            status = MushroomStatus.NOURISHMENT;
-            atk = atk*2;
-        } else if (sporeTypeCollision == MushroomStatus.HYPNOSIS) {
-            status = MushroomStatus.HYPNOSIS;
-            speed = speed/2;
-        } else if (sporeTypeCollision == MushroomStatus.INVERSE) {
-            status = MushroomStatus.INVERSE;
-            atk = atk/2;
         }
+        
     }
 }
