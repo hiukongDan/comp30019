@@ -10,6 +10,7 @@ public class WarroirController : MonoBehaviour
     private GameObject player;
     private Animator animator;
     private GameObject playerParent;
+    private NavMeshAgent agent;
     
 
 
@@ -18,8 +19,6 @@ public class WarroirController : MonoBehaviour
     public float atk = 1.5f;
     public float trackingDistance = 10.0f;
     private float attackDistance = 1.1f;
-    private bool isAttacking = false;
-    private bool isMoving = false;
     public Vector3 directionOffset = new Vector3(-1f, 0, -1f);
     public float rotationSpeed = 4.0f;
 
@@ -47,6 +46,8 @@ public class WarroirController : MonoBehaviour
         
         player = GameObject.FindWithTag("Player");
 
+        agent = GetComponent<NavMeshAgent>();
+
         Transform parentTransform = player.transform.parent;
 
         if (parentTransform != null)
@@ -57,6 +58,9 @@ public class WarroirController : MonoBehaviour
         tardiness = Resources.Load<Material>("Materials/Spores/Hypnosis_spore");
         anger = Resources.Load<Material>("Materials/Spores/Nourishment_spore");
         deserter = Resources.Load<Material>("Materials/Spores/Inverse_spore");
+        
+        Rigidbody rb = gameObject.GetComponent<Rigidbody>();
+        rb.constraints = RigidbodyConstraints.FreezeRotationY;
     }
 
     // Update is called once per frame
@@ -65,59 +69,31 @@ public class WarroirController : MonoBehaviour
         
         float distance = Vector3.Distance(gameObject.transform.position, player.transform.position);
         if (distance <= (trackingDistance + attackDistance) && distance > attackDistance) {
-            isAttacking = false;
+            agent.isStopped = false;
             animator.SetBool("isAttacking", false);
-            moving();
+            animator.SetBool("isMoving", true);
+            agent.SetDestination(player.transform.position);
         } else if (distance <= attackDistance) {
-            isMoving = false;
             animator.SetBool("isMoving", false);
+            agent.isStopped = true;
             attacking();
         }
-        Debug.Log("isMoving:"+isMoving);
-        Debug.Log("isAttacking"+isAttacking);
     }
 
-    void moving() {
-        if (!isMoving) {
-            isMoving = true;
-            if (animator != null){
-                animator.SetBool("isMoving", true);
-            }
-        }
-        Vector3 direction = (player.transform.position - transform.position).normalized;
-        direction.y = 0;
-        
-        direction = direction + directionOffset;
-        direction = direction.normalized;
-
-        Quaternion lookRotation = Quaternion.LookRotation(direction);
-        transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * rotationSpeed);
-        // Vector3 direction = (player.transform.position - transform.position).normalized;
-        // direction.y = 0;
-        // Rigidbody rb = gameObject.GetComponent<Rigidbody>();
-        // rb.MovePosition(transform.position + direction * speed * Time.fixedDeltaTime);
-
-        transform.position = Vector3.MoveTowards(transform.position, player.transform.position, speed * Time.deltaTime);
-    }
 
     void attacking() {
-        if (!isAttacking) {
-            isAttacking = true;
-            if (animator != null){
-                animator.SetBool("isAttacking", true);
-            }
-        }
-        Vector3 direction = (player.transform.position - transform.position).normalized;
+        Vector3 direction = (transform.position - player.transform.position).normalized;
         direction.y = 0;
-        direction = direction + directionOffset + directionOffset + directionOffset;
+        direction = direction - directionOffset - directionOffset;
         direction = direction.normalized;
         Quaternion lookRotation = Quaternion.LookRotation(direction);
         transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * rotationSpeed);
-        
+        animator.SetBool("isAttacking", true);
     }
 
     void OnTriggerEnter(Collider other) {
         if (other.tag == "Player") {
+            Debug.Log("collide with player");
             Controller c = playerParent.GetComponent<Controller>();
             c.HP = c.HP - atk;
         }

@@ -81,6 +81,7 @@ public class Controller : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Debug.Log("HP: "+HP);
         //verticalInput = Input.GetAxis("Vertical");
         //horizontalInput = Input.GetAxis("Horizontal");
         
