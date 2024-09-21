@@ -11,6 +11,7 @@ public class WarroirController : MonoBehaviour
     private Animator animator;
     private GameObject playerParent;
     private NavMeshAgent agent;
+    private Controller c;
     
 
 
@@ -53,6 +54,8 @@ public class WarroirController : MonoBehaviour
         if (parentTransform != null)
         {
             playerParent = parentTransform.gameObject;
+            c = playerParent.GetComponent<Controller>();
+
         }
         origin = Resources.Load<Material>("Materials/Spores/Spore of Warrior Mushroom");
         tardiness = Resources.Load<Material>("Materials/Spores/Hypnosis_spore");
@@ -82,19 +85,28 @@ public class WarroirController : MonoBehaviour
 
 
     void attacking() {
-        Vector3 direction = (transform.position - player.transform.position).normalized;
+        Rigidbody rb = gameObject.GetComponent<Rigidbody>();
+        rb.isKinematic = true;
+        Vector3 direction = (player.transform.position - transform.position).normalized;
         direction.y = 0;
         direction = direction - directionOffset - directionOffset;
         direction = direction.normalized;
         Quaternion lookRotation = Quaternion.LookRotation(direction);
         transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * rotationSpeed);
         animator.SetBool("isAttacking", true);
+        rb.isKinematic = false;
+    }
+
+    void OnCollisionEnter(Collision other) {
+        if (other.gameObject.tag == "Player" || other.gameObject.tag == "PlayerBodyPart") {
+            Debug.Log("collide with player");
+            c.HP = c.HP - atk;
+        }
     }
 
     void OnTriggerEnter(Collider other) {
-        if (other.tag == "Player") {
-            Debug.Log("collide with player");
-            Controller c = playerParent.GetComponent<Controller>();
+        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
+            Debug.Log("collide with player(trigger)");
             c.HP = c.HP - atk;
         }
         if (other.tag == "projectile") {
@@ -134,4 +146,5 @@ public class WarroirController : MonoBehaviour
         }
         
     }
+
 }
