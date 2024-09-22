@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1569780832790146045
+--- !u!1 &5278400920033439823
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,39 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6053363321797931098}
-  m_Layer: 10
-  m_Name: Old Hornshroom
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6053363321797931098
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1569780832790146045}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.9426818, y: -3.489059, z: -8.500401}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2769844052182299849}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &3379070487203527446
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2769844052182299849}
+  - component: {fileID: 8653739736421643723}
   m_Layer: 10
   m_Name: Active
   m_TagString: Untagged
@@ -48,30 +16,62 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2769844052182299849
+--- !u!4 &8653739736421643723
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3379070487203527446}
+  m_GameObject: {fileID: 5278400920033439823}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7535195410610425922}
-  - {fileID: 7015558231902543245}
-  m_Father: {fileID: 6053363321797931098}
+  - {fileID: 8756330282862604251}
+  - {fileID: 5238269323277322828}
+  m_Father: {fileID: 6350510549383764064}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &177392849984307875
+--- !u!1 &8962575270789751109
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6350510549383764064}
+  m_Layer: 10
+  m_Name: Old Hornshroom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6350510549383764064
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8962575270789751109}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.9426818, y: -3.489059, z: -8.500401}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8653739736421643723}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1396369224163769658
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 2769844052182299849}
+    m_TransformParent: {fileID: 8653739736421643723}
     m_Modifications:
     - target: {fileID: 6700208798069049845, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
       propertyPath: ItemSpore
@@ -80,7 +80,7 @@ PrefabInstance:
     - target: {fileID: 6700208798069049845, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
       propertyPath: replacement
       value: 
-      objectReference: {fileID: 7644743433272035127}
+      objectReference: {fileID: 4898160056579985654}
     - target: {fileID: 7039000024614996059, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
       propertyPath: m_Name
       value: old_o
@@ -130,23 +130,23 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
---- !u!1 &7194980758566914808 stripped
+--- !u!1 &8272949046150509921 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7039000024614996059, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
-  m_PrefabInstance: {fileID: 177392849984307875}
+  m_PrefabInstance: {fileID: 1396369224163769658}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &7535195410610425922 stripped
+--- !u!4 &8756330282862604251 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7702384165623485153, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
-  m_PrefabInstance: {fileID: 177392849984307875}
+  m_PrefabInstance: {fileID: 1396369224163769658}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &7996728389032408133
+--- !u!1001 &5121790287891784580
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 2769844052182299849}
+    m_TransformParent: {fileID: 8653739736421643723}
     m_Modifications:
     - target: {fileID: 355084805527892850, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
       propertyPath: m_Name
@@ -203,19 +203,19 @@ PrefabInstance:
     - target: {fileID: 1307500283332815519, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
       propertyPath: replacement
       value: 
-      objectReference: {fileID: 7194980758566914808}
+      objectReference: {fileID: 8272949046150509921}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
---- !u!4 &7015558231902543245 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1127680098981423560, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
-  m_PrefabInstance: {fileID: 7996728389032408133}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &7644743433272035127 stripped
+--- !u!1 &4898160056579985654 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 355084805527892850, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
-  m_PrefabInstance: {fileID: 7996728389032408133}
+  m_PrefabInstance: {fileID: 5121790287891784580}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5238269323277322828 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1127680098981423560, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
+  m_PrefabInstance: {fileID: 5121790287891784580}
   m_PrefabAsset: {fileID: 0}

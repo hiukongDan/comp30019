@@ -97,24 +97,23 @@ public class WarroirController : MonoBehaviour
         rb.isKinematic = false;
     }
 
-    void OnCollisionEnter(Collision other) {
-        if (other.gameObject.tag == "Player" || other.gameObject.tag == "PlayerBodyPart") {
-            Debug.Log("collide with player");
-            c.HP = c.HP - atk;
-        }
-    }
 
     void OnTriggerEnter(Collider other) {
+        Debug.Log("collider with: "+ other.tag);
         if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
-            Debug.Log("collide with player(trigger)");
-            c.HP = c.HP - atk;
+            if (c.isInvulnerable == false) {
+                c.HP = c.HP - atk;
+                StartCoroutine(c.Invulnerable());
+            }else {
+                return;
+            }    
         }
         if (other.tag == "projectile") {
             MushroomStatus sporeType = other.gameObject.GetComponent<MovingForward>().SporeType;
             if (sporeType == MushroomStatus.INITIAL) {
                 if (status == MushroomStatus.INITIAL) {
                     if (o_num < o_limit) {
-                        DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.HORNSHROOM_SPORE);
+                        DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.WARRIOR_SPORE);
                         o_num += 1;
                     }
                 } else if (status == MushroomStatus.HYPNOSIS) {

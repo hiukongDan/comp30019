@@ -16,6 +16,10 @@ public class Inventory : ScriptableObject
         if (!ingredients.TryAdd(ingredientType, count))
         {
             ingredients[ingredientType] += count;
+            foreach (KeyValuePair<IngredientType, int> ingredient in ingredients)
+            {
+                Debug.Log("Ingredient: " + ingredient.Key + ", Quantity: " + ingredient.Value);
+            }
         }
     }
 

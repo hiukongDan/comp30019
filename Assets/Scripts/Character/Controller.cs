@@ -16,6 +16,8 @@ public class Controller : MonoBehaviour
     private Vector3 currentPosition;
 
     public float HP = 3;
+    public float invulnerableTime = 1.5f;
+    public bool isInvulnerable = false;
 
     public GameObject player;
     public GameObject playerInside;
@@ -34,15 +36,8 @@ public class Controller : MonoBehaviour
 
     void Start()
     {
-        if (player != null)
-        {
-            animator = player.GetComponent<Animator>();
-        }
-        else
-        {
-            Debug.LogError("Player missing");
-        }
-        
+
+        animator = player.GetComponent<Animator>();
         objRenderer = playerInside.GetComponent<SkinnedMeshRenderer>();
         nourishment = Resources.Load<Material>("Materials/Player/nourishment");
         origin = Resources.Load<Material>("Materials/Player/player");
@@ -81,7 +76,7 @@ public class Controller : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log("HP: "+HP);
+        // Debug.Log("HP: "+HP);
         //verticalInput = Input.GetAxis("Vertical");
         //horizontalInput = Input.GetAxis("Horizontal");
         
@@ -218,6 +213,18 @@ public class Controller : MonoBehaviour
     void ChangeMaterial(Material m)
     {
         objRenderer.material = m;
+    }
+
+    public IEnumerator Invulnerable()
+    {
+        // Make the player invulnerable
+        isInvulnerable = true;
+
+        // Wait for the invulnerable time to pass
+        yield return new WaitForSeconds(invulnerableTime);
+
+        // Make the player vulnerable again
+        isInvulnerable = false;
     }
 
 }

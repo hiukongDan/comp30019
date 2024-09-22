@@ -38,6 +38,9 @@ public class MovingForward : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
+            return;
+        }
         // instantiate hit effect
         Instantiate(hitEffect, transform.position, transform.rotation);
 
