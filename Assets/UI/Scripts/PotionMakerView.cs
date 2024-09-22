@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class PotionMakerView : MonoBehaviour
 {
@@ -37,4 +38,6 @@ public class PotionMakerView : MonoBehaviour
         Debug.Log("Potion Complete !");
         SetProgress(initProgress);
     }
+
+
 }

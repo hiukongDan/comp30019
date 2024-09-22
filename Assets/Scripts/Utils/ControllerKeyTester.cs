@@ -9,7 +9,6 @@ public class ControllerKeyTester : MonoBehaviour
     public KeyCode endKey;
     public string[] axes;
 
-    private float prev = 0;
     // Start is called before the first frame update
     public void Update()
     {
