@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: MatVar_TauntPotionBottle
+  m_Name: MatVar_StQuentinPotionBottle
   m_Shader: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}
   m_Parent: {fileID: 2100000, guid: 1b9c6eca3b6355f42a00f983b5cea8f3, type: 2}
   m_ModifiedSerializedProperties: 0
@@ -28,5 +28,5 @@ Material:
     m_Ints: []
     m_Floats: []
     m_Colors:
-    - _Color: {r: 0.21176472, g: 0.10980393, b: 0.30588236, a: 0.24705882}
+    - _Color: {r: 0.98039216, g: 0.96862745, b: 0, a: 0.24705882}
   m_BuildTextureStacks: []

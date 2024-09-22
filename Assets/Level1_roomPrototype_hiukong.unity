@@ -11902,6 +11902,8 @@ MonoBehaviour:
   sporeSpawnPoint: {fileID: 616473098}
   sporeSpeed: 10
   HP: 3
+  invulnerableTime: 1.5
+  isInvulnerable: 0
   player: {fileID: 2067226984}
   playerInside: {fileID: 30419635}
 --- !u!1001 &906540865
@@ -16151,10 +16153,74 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1402605699251232488, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Name
+      value: FearPotion
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358438320401019868, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Name
+      value: StQuentin
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670156574267407658, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Name
+      value: Baylock
+      objectReference: {fileID: 0}
     - target: {fileID: 2793953450479629842, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
       propertyPath: m_Name
       value: Workbench
       objectReference: {fileID: 0}
+    - target: {fileID: 2856829310461460446, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Name
+      value: HealingPotion
+      objectReference: {fileID: 0}
+    - target: {fileID: 3634056551683344671, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Name
+      value: FreezingPotion
+      objectReference: {fileID: 0}
+    - target: {fileID: 4569469621168143692, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Name
+      value: PoisonPotion
+      objectReference: {fileID: 0}
+    - target: {fileID: 4746173332170850166, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 6767d301270fb854b84b1641ad1807de, type: 2}
+    - target: {fileID: 4861346768666951042, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 8d071e36494ac9b4d9f583a3f36153a9, type: 2}
+    - target: {fileID: 4890847459444789244, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 4af0c99ccb7197b4f9643d790215632b, type: 2}
+    - target: {fileID: 4954069468239447038, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: d150e7b2d03ac53469ce2f8c56a3328b, type: 2}
+    - target: {fileID: 5074239221537833226, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: ff92bc5aae94ec24c846a95bd50a98bd, type: 2}
+    - target: {fileID: 5098760086716216180, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9d4ad79c689fcf14a9373ebe60b90b35, type: 2}
+    - target: {fileID: 5840007494280918335, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 1d67e9177c2e7734e954776582284296, type: 2}
+    - target: {fileID: 6059161529780488631, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 3bafbf6781b351a45bb805b99b8eac82, type: 2}
+    - target: {fileID: 8075537433148596936, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 962f0195c1e4dee47ae2a017b2565b3a, type: 2}
+    - target: {fileID: 8435165219001327168, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: de83c335a16c51c4599cb84e3b0523d6, type: 2}
     - target: {fileID: 8917895890089928462, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.34
