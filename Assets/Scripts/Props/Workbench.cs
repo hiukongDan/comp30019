@@ -7,6 +7,7 @@ public class Workbench : MonoBehaviour
     public float CameraTransitionSpeed = 1.0f;
 
     private bool playerInside = false;
+    private bool transitioning = false;
     private InputController inputController;
     private GameHUD gameHUD;
     private PotionMaker potionMaker;
@@ -38,10 +39,12 @@ public class Workbench : MonoBehaviour
 
     private void Update()
     {
-        if (playerInside 
+        if (playerInside
+            && !transitioning
             && inputController.currentInputLayer==InputController.InputLayerType.PLAY_LAYER
             && inputController.GetKeyDown(InputAction.INTERACTION))
         {
+            transitioning = true;
             StartCoroutine(doTransitToWorkbench());
         } else if(playerInside
             && inputController.currentInputLayer==InputController.InputLayerType.UI_LAYER
@@ -51,6 +54,7 @@ public class Workbench : MonoBehaviour
             setPotionCameraActive(false);
             potionMaker.transform.Find("Active").gameObject.SetActive(false);
             inputController.OnSwitchInputLayer(InputController.InputLayerType.PLAY_LAYER);
+            transitioning = false;
         }
     }
 
