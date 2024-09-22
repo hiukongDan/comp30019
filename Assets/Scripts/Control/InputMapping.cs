@@ -78,4 +78,22 @@ public class InputMapping : ScriptableObject
         return Input.GetAxis(InputAxisDict[axis]);
     }
 
+    public KeyCode GetKeyCode(InputAction action)
+    {
+        if (InputDict.ContainsKey(action))
+        {
+            return InputDict[action];
+        }
+        return KeyCode.None;
+    }
+
+    public string GetAxisName(InputAxis axis)
+    {
+        if (InputAxisDict.ContainsKey(axis))
+        {
+            return InputAxisDict[axis];
+        }
+        return "N/A";
+    }
+
 }

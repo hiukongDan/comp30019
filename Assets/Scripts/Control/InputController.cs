@@ -47,8 +47,11 @@ public class InputController : MonoBehaviour
     private Dictionary<InputProfileType, InputMapping> inputProfileDict;
     private Dictionary<InputLayerType, InputLayer> inputLayerDict;
 
-    private InputProfileType currentProfile;
-    private InputLayerType currentInputLayer;
+    public InputProfileType currentProfile { get; private set; }
+    public InputLayerType currentInputLayer { get; private set; }
+
+    public bool enableInput { get; private set; } = true;
+    
 
     private void Awake()
     {
@@ -78,7 +81,7 @@ public class InputController : MonoBehaviour
 
     public bool GetKey(InputAction action)
     {
-        if (inputLayerDict[currentInputLayer].ContainsAction(action))
+        if (enableInput && inputLayerDict[currentInputLayer].ContainsAction(action))
         {
             return inputProfileDict[currentProfile].GetKey(action);
         }
@@ -87,7 +90,7 @@ public class InputController : MonoBehaviour
 
     public bool GetKeyUp(InputAction action)
     {
-        if (inputLayerDict[currentInputLayer].ContainsAction(action))
+        if (enableInput && inputLayerDict[currentInputLayer].ContainsAction(action))
         {
             return inputProfileDict[currentProfile].GetKeyUp(action);
         }
@@ -105,7 +108,7 @@ public class InputController : MonoBehaviour
 
     public float GetAxis(InputAxis axis)
     {
-        if (inputLayerDict[currentInputLayer].ContainsAxis(axis))
+        if (enableInput && inputLayerDict[currentInputLayer].ContainsAxis(axis))
         {
             return inputProfileDict[currentProfile].GetAxis(axis);
         }
@@ -143,6 +146,21 @@ public class InputController : MonoBehaviour
         }
 
         return controller;
+    }
+
+    public KeyCode GetInputActionKeyCode(InputAction action)
+    {
+        return inputProfileDict[currentProfile].GetKeyCode(action);
+    }
+
+    public string GetInputAxisName(InputAxis axis)
+    {
+        return inputProfileDict[currentProfile].GetAxisName(axis);
+    }
+
+    public void SetEnableInput(bool enable)
+    {
+        enableInput = enable;
     }
 
     
