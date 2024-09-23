@@ -4965,7 +4965,7 @@ GameObject:
   - component: {fileID: 1881411744236450977}
   - component: {fileID: 913666253608401527}
   m_Layer: 6
-  m_Name: PS_Seam
+  m_Name: PS_Beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -3,8 +3,10 @@ namespace ExtremeExperiments
     public enum MushroomStatus
     {
         INITIAL,
-        HYPNOSIS,
         NOURISHMENT,
+        HYPNOSIS,
         INVERSE,
+
+        TOTAL,
     };
 };

@@ -136,7 +136,11 @@ MonoBehaviour:
   speed: 0.1
   direction: {x: 0, y: 0, z: 0}
   destroyDistanceThreshold: 300
-  hitEffect: {fileID: 4754473838241062825, guid: e285115594ea1a047a0dff917a29014e, type: 3}
+  hitEffects:
+  - {fileID: 3394548374122876275, guid: ea0c812f920252a4695057109db8d5fb, type: 3}
+  - {fileID: 3433955971889033972, guid: ba24f0dc2686834479d0cc2cb2aef4f2, type: 3}
+  - {fileID: 2190276617839723616, guid: bbc46f46f595c784eab484dc87d6d4ba, type: 3}
+  - {fileID: 3444638717090592423, guid: ad1433b01c2270d4583f15203f48a93d, type: 3}
   speedCurve:
     serializedVersion: 2
     m_Curve:

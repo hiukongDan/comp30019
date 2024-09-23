@@ -16173,6 +16173,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: HealingPotion
       objectReference: {fileID: 0}
+    - target: {fileID: 3166324677578303846, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.566
+      objectReference: {fileID: 0}
+    - target: {fileID: 3166324677578303846, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.972
+      objectReference: {fileID: 0}
+    - target: {fileID: 3166324677578303846, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.042
+      objectReference: {fileID: 0}
     - target: {fileID: 3634056551683344671, guid: 1a98621f38445534ab9689fd59e173ca, type: 3}
       propertyPath: m_Name
       value: FreezingPotion

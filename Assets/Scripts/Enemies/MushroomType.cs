@@ -6,5 +6,7 @@ namespace ExtremeExperiments
         WARRIOR_MUSHROOM,
         HORNSHROOM,
         INVERSHROOM,
+
+        TOTAL,
     };
 };

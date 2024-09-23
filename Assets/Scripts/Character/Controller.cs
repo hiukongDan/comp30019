@@ -32,7 +32,9 @@ public class Controller : MonoBehaviour
     private AudioSource audioSource;  
     private AudioClip walkingSound;
     private AudioClip sporeShootingSound;
-    private AudioSource sporeAudioSource;  
+    private AudioSource sporeAudioSource;
+
+    private InputController inputController;
 
     void Start()
     {
@@ -69,7 +71,8 @@ public class Controller : MonoBehaviour
         }
 
         audioSource.loop = true;  // walking sound loop playback 
-        
+
+        inputController = InputController.GetInstance();
     }
 
 
@@ -88,10 +91,13 @@ public class Controller : MonoBehaviour
         //transform.Translate(Vector3.right  * walkspeed * -verticalInput);
     
 
-        bool isAnyKeyPressed = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) || 
-                               Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D) ||
-                               Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.DownArrow) ||
-                               Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.RightArrow);
+        //bool isAnyKeyPressed = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) || 
+        //                       Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D) ||
+        //                       Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.DownArrow) ||
+        //                       Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.RightArrow);
+
+        bool isAnyKeyPressed = inputController.GetAxis(InputAxis.Horizontal) != 0 ||
+                          inputController.GetAxis(InputAxis.Vertical) != 0;
 
 
         if (animator != null)
@@ -110,30 +116,61 @@ public class Controller : MonoBehaviour
         }
 
         // change material when change spore type
-        if (Input.GetKeyDown(KeyCode.Keypad2) || Input.GetKey(KeyCode.Alpha2))
-        {   
-            ChangeMaterial(nourishment);
-            sporeType = MushroomStatus.NOURISHMENT;
-        }
-        if (Input.GetKey(KeyCode.Keypad1) || Input.GetKey(KeyCode.Alpha1)) 
+        //if (Input.GetKeyDown(KeyCode.Keypad2) || Input.GetKey(KeyCode.Alpha2))
+        //{   
+        //    ChangeMaterial(nourishment);
+        //    sporeType = MushroomStatus.NOURISHMENT;
+        //}
+        //if (Input.GetKey(KeyCode.Keypad1) || Input.GetKey(KeyCode.Alpha1)) 
+        //{
+        //    ChangeMaterial(origin);
+        //    sporeType = MushroomStatus.INITIAL;
+        //}
+        //if (Input.GetKey(KeyCode.Keypad3) || Input.GetKey(KeyCode.Alpha3)) 
+        //{
+        //    ChangeMaterial(hyponosis);
+        //    sporeType = MushroomStatus.HYPNOSIS;
+        //}
+        //if (Input.GetKey(KeyCode.Keypad4) || Input.GetKey(KeyCode.Alpha4)) 
+        //{
+        //    ChangeMaterial(inverse);
+        //    sporeType = MushroomStatus.INVERSE;
+        //}
+
+        if (inputController.GetKeyDown(InputAction.CHANGE_SPORE_LEFT))
         {
-            ChangeMaterial(origin);
-            sporeType = MushroomStatus.INITIAL;
-        }
-        if (Input.GetKey(KeyCode.Keypad3) || Input.GetKey(KeyCode.Alpha3)) 
+            sporeType = (MushroomStatus)(((int)sporeType - 1 + (int)MushroomStatus.TOTAL) % (int)MushroomStatus.TOTAL);
+            changeCharacterMaterial(sporeType);
+        } else if(inputController.GetKeyDown(InputAction.CHANGE_SPORE_RIGHT))
         {
-            ChangeMaterial(hyponosis);
-            sporeType = MushroomStatus.HYPNOSIS;
-        }
-        if (Input.GetKey(KeyCode.Keypad4) || Input.GetKey(KeyCode.Alpha4)) 
-        {
-            ChangeMaterial(inverse);
-            sporeType = MushroomStatus.INVERSE;
+            sporeType = (MushroomStatus)(((int)sporeType + 1) % (int)MushroomStatus.TOTAL);
+            changeCharacterMaterial(sporeType);
         }
         
-        if (Input.GetMouseButtonDown(0))
+        if (inputController.GetKeyDown(InputAction.FIRE))
         {
             SpawnSpore();
+        }
+    }
+
+    private void changeCharacterMaterial(MushroomStatus sporeType)
+    {
+        switch(sporeType)
+        {
+            case MushroomStatus.INITIAL:
+                ChangeMaterial(origin);
+                break;
+            case MushroomStatus.NOURISHMENT:
+                ChangeMaterial(nourishment);
+                break;
+            case MushroomStatus.HYPNOSIS:
+                ChangeMaterial(hyponosis);
+                break;
+            case MushroomStatus.INVERSE:
+                ChangeMaterial(inverse);
+                break;
+            default:
+                break;
         }
     }
 

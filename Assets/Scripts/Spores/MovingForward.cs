@@ -10,7 +10,7 @@ public class MovingForward : MonoBehaviour
     public float speed = 0.5f;
     public Vector3 direction;
     public float destroyDistanceThreshold = 300;
-    public GameObject hitEffect;
+    public GameObject[] hitEffects;
     public AnimationCurve speedCurve;
 
     public MushroomStatus SporeType = MushroomStatus.INITIAL;
@@ -42,7 +42,7 @@ public class MovingForward : MonoBehaviour
             return;
         }
         // instantiate hit effect
-        Instantiate(hitEffect, transform.position, transform.rotation);
+        Instantiate(hitEffects[(int)SporeType], transform.position, transform.rotation);
 
         Destroy(gameObject);
     }

@@ -8,7 +8,6 @@ public class PlayerController : MonoBehaviour
 {
     public float speed = 1;
     public float speedUpMultiplier = 2.0f;
-    public KeyCode speedUpKey = KeyCode.LeftShift;
     public float controllerDeadZone = 0.2f;
     public float rotationSmoothness = 1;
     public Camera currentCamera;
@@ -64,7 +63,7 @@ public class PlayerController : MonoBehaviour
     {
         Vector3 movementIntent = new Vector3(inputController.GetAxis(InputAxis.Horizontal), 0, inputController.GetAxis(InputAxis.Vertical));
         prevMovementIntent = movementIntent;
-        float speedMultiplier = Input.GetKey(speedUpKey) ? speedUpMultiplier : 1;
+        float speedMultiplier = inputController.GetKey(InputAction.SPEED_UP) ? speedUpMultiplier : 1;
         if (movementIntent.magnitude > controllerDeadZone && currentCamera != null)
         {
 
@@ -103,7 +102,7 @@ public class PlayerController : MonoBehaviour
     {
         // no rotation applied 
         Vector3 movementIntent = new Vector3(inputController.GetAxis(InputAxis.Horizontal), 0, inputController.GetAxis(InputAxis.Vertical));
-        float speedMultiplier = Input.GetKey(speedUpKey) ? speedUpMultiplier : 1;
+        float speedMultiplier = inputController.GetKey(InputAction.SPEED_UP) ? speedUpMultiplier : 1;
         if (movementIntent.magnitude > controllerDeadZone 
             && currentCamera != null 
             && Vector3.Distance(movementIntent, prevMovementIntent) < _delta)
