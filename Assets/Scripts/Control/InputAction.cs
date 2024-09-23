@@ -30,6 +30,7 @@ public enum InputAction
     UI_CONFIRM,
     UI_CANCEL,
     UI_RETURN,
+    UI_SELECT,
 
     TOTAL_ACTION,
 }

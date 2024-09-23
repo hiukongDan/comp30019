@@ -3,15 +3,19 @@ Shader "Unlit/VFX_Lighten"
     Properties
     {
         _MainTex ("Texture", 2D) = "white" {}
+        _Color ("Lighten Color", Color) = (255,255,255,255)
+        _Degree ("Lighten Degree", Range(0, 1)) = 0
     }
     SubShader
     {
-        Tags { "RenderType"="Opaque" }
+        Tags { "RenderType"="Transparent" }
         LOD 100
 
         Pass
         {
+            Blend One Zero
             CGPROGRAM
+
             #pragma vertex vert
             #pragma fragment frag
             // make fog work
@@ -34,6 +38,8 @@ Shader "Unlit/VFX_Lighten"
 
             sampler2D _MainTex;
             float4 _MainTex_ST;
+            fixed4 _Color;
+            float _Degree;
 
             v2f vert (appdata v)
             {
@@ -48,6 +54,9 @@ Shader "Unlit/VFX_Lighten"
             {
                 // sample the texture
                 fixed4 col = tex2D(_MainTex, i.uv);
+
+                col += _Color * _Degree;
+
                 // apply fog
                 UNITY_APPLY_FOG(i.fogCoord, col);
                 return col;

@@ -1,3 +1,4 @@
+using ExtremeExperiments;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -52,7 +53,7 @@ public class Workbench : MonoBehaviour
         {
             setInteractionHint();
             setPotionCameraActive(false);
-            potionMaker.transform.Find("Active").gameObject.SetActive(false);
+            setPotionMakerUI(true);
             inputController.OnSwitchInputLayer(InputController.InputLayerType.PLAY_LAYER);
             transitioning = false;
         }
@@ -71,6 +72,12 @@ public class Workbench : MonoBehaviour
     private void setPotionCameraActive(bool active)
     {
         transform.Find("Alive/Camera").gameObject.SetActive(active);
+    }
+
+    private void setPotionMakerUI(bool active)
+    {
+        potionMaker.transform.Find("Active").gameObject.SetActive(active);
+        potionMaker.transform.Find("Active").GetComponent<PotionMakerBehaviour>().SetCurrentWorkbench(active?this:null);
     }
 
     private IEnumerator doTransitToWorkbench()
@@ -99,7 +106,13 @@ public class Workbench : MonoBehaviour
         setPotionBrewHint();
         inputController.OnSwitchInputLayer(InputController.InputLayerType.UI_LAYER);
         inputController.SetEnableInput(true);
-        potionMaker.transform.Find("Active").gameObject.SetActive(true);
+        setPotionMakerUI(true);
+    }
+
+    public void OnSelectPotion(PotionType potionType)
+    {
+        Transform potion = transform.Find($"Alive/{potionType.ToString()}");
+        Debug.Log("Selected potion: " + potion.name);
     }
 
 }

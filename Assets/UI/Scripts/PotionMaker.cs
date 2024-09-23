@@ -111,4 +111,9 @@ public class PotionMaker : MonoBehaviour
         progress = 0;
     }
 
+    public void OnSelectPotion(PotionType potionType)
+    {
+        Debug.Log($"Select potion {potionType.ToString()}");
+    }
+
 }
