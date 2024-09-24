@@ -8,6 +8,7 @@ public class HornshroomController : MonoBehaviour
     public int age = 1; // 1 for young, 2 for old
     private MushroomStatus status = MushroomStatus.INITIAL;
     public GameObject ItemSpore;
+    private Animator animator;
 
     private MushroomStatus sporeTypeCollision = MushroomStatus.INITIAL;
 
@@ -36,16 +37,17 @@ public class HornshroomController : MonoBehaviour
         ps = Resources.Load<Material>("Materials/Spores/Hypnosis_spore");
         wisdom = Resources.Load<Material>("Materials/Spores/Nourishment_spore");
         debris = Resources.Load<Material>("Materials/Spores/Inverse_spore");
-
+        animator = gameObject.GetComponent<Animator>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
-    }
-    void OnCollisionEnter(Collision other) {
-        Debug.Log(other.gameObject.tag);
+        if (status == MushroomStatus.HYPNOSIS) {
+            animator.SetBool("active", false);
+        } else {
+            animator.SetBool("active", true);
+        }
     }
 
     void OnTriggerEnter(Collider other) {
