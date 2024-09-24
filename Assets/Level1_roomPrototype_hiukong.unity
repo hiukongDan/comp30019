@@ -11905,7 +11905,7 @@ MonoBehaviour:
   verticalInput: 0
   horizontalInput: 0
   spore: {fileID: 5552217099961781235, guid: 3318474d0e7071c4193df93fcc79d148, type: 3}
-  sporeType: 1
+  sporeType: 0
   sporeSpawnPoint: {fileID: 616473098}
   sporeSpeed: 10
   HP: 3
