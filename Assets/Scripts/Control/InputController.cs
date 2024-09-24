@@ -47,6 +47,39 @@ public class InputController : MonoBehaviour
     private Dictionary<InputProfileType, InputMapping> inputProfileDict;
     private Dictionary<InputLayerType, InputLayer> inputLayerDict;
 
+    public Dictionary<InputProfileType, InputMapping> InputProfileDict
+    {
+        get {
+            if (inputProfileDict == null)
+            {
+                inputProfileDict = new Dictionary<InputProfileType, InputMapping>();
+                for (int i = 0; i < inputProfiles.Length; i++)
+                {
+                    inputProfileDict[inputProfiles[i].type] = inputProfiles[i].mapping;
+                }
+                currentProfile = initProfile;
+            }
+            return inputProfileDict;
+        }
+    }
+
+    public Dictionary<InputLayerType, InputLayer> InputLayerDict
+    {
+        get
+        {
+            if (inputLayerDict == null)
+            {
+                inputLayerDict = new Dictionary<InputLayerType, InputLayer>();
+                for (int i = 0; i < inputLayers.Length; i++)
+                {
+                    inputLayerDict[inputLayers[i].type] = (inputLayers[i].layer);
+                }
+                currentInputLayer = initLayer;
+            }
+            return inputLayerDict;
+        }
+    }
+
     public InputProfileType currentProfile { get; private set; }
     public InputLayerType currentInputLayer { get; private set; }
 
@@ -55,33 +88,13 @@ public class InputController : MonoBehaviour
 
     private void Awake()
     {
-        if (inputProfileDict == null)
-        {
-            inputProfileDict = new Dictionary<InputProfileType, InputMapping>();
-            for (int i = 0; i < inputProfiles.Length; i++)
-            {
-                inputProfileDict[inputProfiles[i].type] = inputProfiles[i].mapping;
-            }
-            currentProfile = initProfile;
-        }
-
-        if (inputLayerDict == null)
-        {
-            inputLayerDict = new Dictionary<InputLayerType, InputLayer>();
-            for (int i = 0; i < inputLayers.Length; i++)
-            {
-                inputLayerDict[inputLayers[i].type] = (inputLayers[i].layer);
-            }
-            currentInputLayer = initLayer;
-        }
-
         // preseve input controller on scene loading
         DontDestroyOnLoad(gameObject);
     }
 
     public bool GetKey(InputAction action)
     {
-        if (enableInput && inputLayerDict[currentInputLayer].ContainsAction(action))
+        if (enableInput && InputLayerDict[currentInputLayer].ContainsAction(action))
         {
             return inputProfileDict[currentProfile].GetKey(action);
         }
@@ -90,7 +103,7 @@ public class InputController : MonoBehaviour
 
     public bool GetKeyUp(InputAction action)
     {
-        if (enableInput && inputLayerDict[currentInputLayer].ContainsAction(action))
+        if (enableInput && InputLayerDict[currentInputLayer].ContainsAction(action))
         {
             return inputProfileDict[currentProfile].GetKeyUp(action);
         }
@@ -99,7 +112,7 @@ public class InputController : MonoBehaviour
 
     public bool GetKeyDown(InputAction action)
     {
-        if (inputLayerDict[currentInputLayer].ContainsAction(action))
+        if (InputLayerDict[currentInputLayer].ContainsAction(action))
         {
             return inputProfileDict[currentProfile].GetKeyDown(action);
         }
@@ -108,7 +121,7 @@ public class InputController : MonoBehaviour
 
     public float GetAxis(InputAxis axis)
     {
-        if (enableInput && inputLayerDict[currentInputLayer].ContainsAxis(axis))
+        if (enableInput && InputLayerDict[currentInputLayer].ContainsAxis(axis))
         {
             return inputProfileDict[currentProfile].GetAxis(axis);
         }
@@ -118,7 +131,7 @@ public class InputController : MonoBehaviour
     // Listener callback
     public void OnSwitchProfile(InputProfileType profile)
     {
-        if (inputProfileDict.ContainsKey(profile))
+        if (InputProfileDict.ContainsKey(profile))
         {
             Debug.Log($"Change to profile id={profile}");
             currentProfile = profile;
@@ -150,12 +163,12 @@ public class InputController : MonoBehaviour
 
     public KeyCode GetInputActionKeyCode(InputAction action)
     {
-        return inputProfileDict[currentProfile].GetKeyCode(action);
+        return InputProfileDict[currentProfile].GetKeyCode(action);
     }
 
     public string GetInputAxisName(InputAxis axis)
     {
-        return inputProfileDict[currentProfile].GetAxisName(axis);
+        return InputProfileDict[currentProfile].GetAxisName(axis);
     }
 
     public void SetEnableInput(bool enable)

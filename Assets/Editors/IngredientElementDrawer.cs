@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
 
-[CustomPropertyDrawer(typeof(IngredientData.IngredientElement))]
+[CustomPropertyDrawer(typeof(IngredientDisplayData.IngredientElement))]
 public class IngredientElementDrawer : PropertyDrawer
 {
     // Draw the property inside the given rect

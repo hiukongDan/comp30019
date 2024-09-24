@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 52b6f2305fb56f041b45432af1236992, type: 3}
-  m_Name: IngredientDataBase
+  m_Name: IngredientDisplayData
   m_EditorClassIdentifier: 
   ingredients:
   - type: 0

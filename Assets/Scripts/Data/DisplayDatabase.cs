@@ -32,7 +32,7 @@ public class DisplayDatabase : MonoBehaviour
         { IngredientType.ROUTER, "Router" },
     };
 
-    private static Dictionary<PotionType, string> _potionTypeDisply = new Dictionary<PotionType, string>
+    private static Dictionary<PotionType, string> _potionTypeDisplay = new Dictionary<PotionType, string>
     {
         { PotionType.HEALING_POTION, "Healing Potion" },
         { PotionType.POISON_POTION, "Poison Potion" },
@@ -75,5 +75,49 @@ public class DisplayDatabase : MonoBehaviour
         { MushroomType.INVERSHROOM, "Invershroom" }
     };
 
+    public static string GetIngredientNameDisplay(IngredientType type)
+    {
+        if (_ingredientTypeDisplay.ContainsKey(type))
+        {
+            return _ingredientTypeDisplay[type];
+        }
+        return "Unknown Ingredient";
+    }
+
+    public static string GetPotionNameDisplay(PotionType type)
+    {
+        if (_potionTypeDisplay.ContainsKey(type))
+        {
+            return _potionTypeDisplay[type];
+        }
+        return "Unknown Potion";
+    }
+
+    public static string GetPotionDescriptionDisplay(PotionType type)
+    {
+        if (_potionDescriptionDisplay.ContainsKey(type))
+        {
+            return _potionDescriptionDisplay[type];
+        }
+        return "Unknown Potion";
+    }
+
+    public static string GetMushroomStatusDisplay(MushroomStatus status)
+    {
+        if (_mushroomStatusDisplay.ContainsKey(status))
+        {
+            return _mushroomStatusDisplay[status];
+        }
+        return "Unknown Status";
+    }
+
+    public static string GetMushroomNameDisplay(MushroomType type)
+    {
+        if (_mushroomTypeDisplay.ContainsKey(type))
+        {
+            return _mushroomTypeDisplay[type];
+        }
+        return "Unknown mushroom";
+    }
 
 }

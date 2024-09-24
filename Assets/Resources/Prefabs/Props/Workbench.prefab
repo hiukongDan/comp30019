@@ -38,6 +38,7 @@ Transform:
   - {fileID: 8483620433683575794}
   - {fileID: 4992946660584162028}
   - {fileID: 8096903014991856985}
+  - {fileID: 5441904252473949468}
   m_Father: {fileID: 8917895890089928462}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2793953450479629842
@@ -108,6 +109,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CameraTransitionSpeed: 2
+  ArrowOffset: {x: 0, y: 0.7, z: 0}
+  WorkbenchEnterEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  WorkbenchExitEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &5904153728466846069
 GameObject:
   m_ObjectHideFlags: 0
@@ -322,6 +330,76 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7196615077382279177, guid: fd4276dbdcdaf124ca470a8326c6f2bb, type: 3}
   m_PrefabInstance: {fileID: 2780130269888303845}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5480667890897705719
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4954039956237268579}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.6427024
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.665
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.08941729
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.99996
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.0089444015
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 58ecc57bb30bd654ebc1a3bd07beab5c, type: 2}
+    - target: {fileID: 919132149155446097, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+      propertyPath: m_Name
+      value: Arrow
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+--- !u!4 &5441904252473949468 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5c3b12bb856ffb545af8bfbf2e13c448, type: 3}
+  m_PrefabInstance: {fileID: 5480667890897705719}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6467941028810559369
 PrefabInstance:

@@ -4,11 +4,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using ExtremeExperiments;
 
 public class PotionMakerView : MonoBehaviour
 {
+    public IngredientDisplayData ingredientDisplayData;
+    public Sprite[] checks;
+
     private Slider progressSlider;
     private float initProgress = 0f;
+    private TMP_Text potionName;
 
     private void Start()
     {
@@ -18,6 +23,7 @@ public class PotionMakerView : MonoBehaviour
             progressSlider = prog.GetComponent<Slider>();
             progressSlider.value = initProgress;
         }
+        potionName = transform.Find("Active/PotionName").GetComponent<TMP_Text>();
     }
 
     private void OnEnable()
@@ -25,6 +31,22 @@ public class PotionMakerView : MonoBehaviour
         if (progressSlider != null)
         {
             progressSlider.value = initProgress;
+        }
+
+        setLeftRightKeyHint();
+    }
+
+    private void setLeftRightKeyHint()
+    {
+        Transform leftKey = transform.Find("Active/LeftKey");
+        Transform rightKey = transform.Find("Active/RightKey");
+        InputController inputCtl = InputController.GetInstance();
+        if (inputCtl != null)
+        {
+            KeyCode leftKeyCode = inputCtl.GetInputActionKeyCode(InputAction.UI_SELECT_LEFT);
+            KeyCode rightKeyCode = inputCtl.GetInputActionKeyCode(InputAction.UI_SELECT_RIGHT);
+            leftKey.GetComponent<TMP_Text>().text = $"Select Left: {leftKeyCode.ToString()}";
+            rightKey.GetComponent<TMP_Text>().text = $"Select Right: {rightKeyCode.ToString()}";
         }
     }
 
@@ -37,6 +59,31 @@ public class PotionMakerView : MonoBehaviour
     {
         Debug.Log("Potion Complete !");
         SetProgress(initProgress);
+    }
+
+    public void SetPreview(PotionData potionData, Inventory inventory)
+    {
+        potionName.text = inventory.potions.ContainsKey(potionData.type) ? DisplayDatabase.GetPotionNameDisplay(potionData.type) : "???";
+        Transform itemParent = transform.Find("Active/Items");
+        int i = 0;
+        foreach (Ingredient ing in potionData.ingredients)
+        {
+            for (int j = 0; j < ing.count; j++)
+            {
+                Transform item = itemParent.GetChild(j+i);
+                Transform check = item.Find("Check");
+                item.GetComponent<Image>().sprite = ingredientDisplayData.GetSprite(ing.type);
+                item.gameObject.SetActive(true);
+                check.GetComponent<Image>().sprite = checks[inventory.IsIngredientAvailable(ing.type, j+1) ? 0 : 1];
+            }
+            i += ing.count;
+        }
+        while(i < itemParent.childCount)
+        {
+            Transform item = itemParent.GetChild(i);
+            item.gameObject.SetActive(false);
+            i++;
+        }
     }
 
 

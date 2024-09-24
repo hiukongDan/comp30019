@@ -33,13 +33,7 @@ public class Inventory : ScriptableObject
 
     public void ConsumeIngredient(IngredientType ingredientType, int amount)
     {
-        if (ingredients.TryAdd(ingredientType, amount))
-        {
-            if (ingredients[ingredientType] <= 0)
-            {
-                ingredients.Remove(ingredientType);
-            }
-        }
+        ingredients.TryAdd(ingredientType, -amount);
     }
 
     /// <summary>
@@ -69,24 +63,32 @@ public class Inventory : ScriptableObject
 
     public void ConsumePotion(PotionType potionType, int amount)
     {
-        if (potions.TryAdd(potionType, -amount))
-        {
-            if (potions[potionType] <= 0)
-            {
-                potions.Remove(potionType);
-            }
-        }
+        potions.TryAdd(potionType, -amount);
+    }
+
+    public bool IsIngredientAvailable(IngredientType ingredient, int amount)
+    {
+        return (ingredients.ContainsKey(ingredient) && ingredients[ingredient] >= amount);
     }
 
     public bool IsIngredientAvailable(PotionData data, int amount)
     {
         foreach (Ingredient ing in data.ingredients)
         {
-            if (!ingredients.ContainsKey(ing.type) || ingredients[ing.type] < amount * ing.count)
+            if (!IsIngredientAvailable(ing.type, amount * ing.count))
             {
                 return false;
             }
         }
         return true;
+    }
+
+    public bool IsPotionAvailable(PotionType potionType, int amount)
+    {
+        if (potions.ContainsKey(potionType) && potions[potionType] >= amount)
+        {
+            return true;
+        }
+        return false;
     }
 }
