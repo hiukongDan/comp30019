@@ -9,6 +9,7 @@ Remember that you must also continue to maintain the Game Design Document (GDD)
 in the `GDD.md` file (as discussed in the specification). We've provided a
 placeholder for it [here](GDD.md).
 
+
 ## Table of Contents
 
 - [Evaluation Plan](#evaluation-plan)
@@ -18,8 +19,79 @@ placeholder for it [here](GDD.md).
 - [References and External Resources](#references-and-external-resources)
 
 ## Evaluation Plan
+### Overview
+- **Game Name:** *Echoes of Mushroom Lab*
+- **Used Techniques:** Think aloud & Post-task walkthrough, Interview & Questionnaires
+- **Participants:** Players who enjoy puzzle-solving games
+- **Target:** Find and address issues in our game
 
-TODO (due milestone 1) - see specification for details
+### Evaluation techniques
+<p> Based on features on different evaluation techniques, we decided to combine observation methods and querying techniques together. For each combination, we will find 5 or more participants to evaluate our game.</p>
+
+- **Think aloud & Post-task walkthrough**
+    <p> The theme of our game is errieness. Therefore, the atmosphere during playing is important. If experimenter can ask questions during the play, this will be harmful to the atmosphere. Think aloud and post-task walkthrough would be useful for evaluating our game. Think aloud can inform us participants' first impression of the game, especially in visual design, which can provide very insightful opinions. Post-task walkthrough can avoid interruptions, and also provide more time and space for player to think. Despite the first impression, the intention behind evey action of participants is also important. This will show how we did in guidance, UI and so on.
+    </p>
+
+- **Interview & Questionnaires**
+    <p> Interview can provide valuable insights and potential suggestions of the game while questionnaires can provide quantitative data which is easy to analyze and have great scalability. </p>
+    <p> Questions for intervies: </p>
+    
+
+### Participants
+<p> Our target audience consists of individuals who enjoy puzzle-solving games with action elements. These players appreciate challenging puzzles, engaging shooting mechanics, and an immersive storyline that keeps them intrigued and invested in uncovering the mysteries of the game. Additionally, they enjoy making choices that influence the direction and outcome of the story. </p>
+<p> To ensure the participants is the audience we want to find, we can: <br>
+1. reach people and ask them if they like this kind of game. <br>
+2. find our target audiences in the gathering of a specific type. (eg. puzzle solving game club). <br>
+3. send out links of our game, if someone is interested in our game, they can play it.
+</p>
+
+
+### Data Collections
+- **From Observation Methods**
+    <p>While participants are playing the game, our experimenters will be around participants. During or after the observation, notes will be taken by experimenters and voice or video maybe recorded if it is allowed. </p>
+- **From Querying Techniques**
+    <p> During the interview, text note (questions of experimenters and answers from participants) will be written down and collected by experimenters. The conversation may also be recorded and convert to text if it possible. </p>
+    <p> For uestionnaire, we will use Microsoft Forms to create questionnaire and collect responses. </p>
+    <p> Link to the questionnaire: https://forms.office.com/Pages/ResponsePage.aspx?id=z_NbDvQft0aRdlLFOMIqTQnUd_51E75FkQh64xC2mPBUM0lEVE9MM0FEWEVWMVBJVkpWVUpBUUUzVC4u </p>
+
+
+### Data Analysis
+- **Qualitative Data Analysis**
+    - Think Aloud & Post-Task Walkthrough: <br>
+        <p> Thematic Analysis: Responses and observations from the think aloud sessions and post-task walkthroughs will be transcribed and analyzed for recurring themes. These might include comments on the game's visual design, atmosphere, UI/UX, and puzzle mechanics.</p>
+        <p> Coding: Using a coding system, qualitative data will be categorized into distinct themes such as 'Game Atmosphere', 'User Interface', 'Player Guidance', and 'Visual Appeal'. Each category will be analyzed to identify commonalities and variances in player reactions and behaviors.</p>
+    - Interviews: <br>
+        <p> Content Analysis: Interview transcripts will be examined to extract detailed feedback, player experiences, and suggestions for improvements. This analysis will also focus on understanding the story engagement and decision-making processes of the players.</p>
+        <p> If possible, sentiment analysis tools may be used to gauge the emotional responses of the participants, providing insights into the emotional impact of the game.</p>
+- **Quantitative Data Analysis (for questionnaires)**
+    - Statistical Analysis: <br>
+        <p> Responses from questionnaires will be compiled and analyzed using statistical tools to quantify player satisfaction, usability issues, and the overall gaming experience. </p>
+    - Some Metrics to Evaluate: <br>
+        <p> Player Engagement Score: Measured by questions related to time spent playing and willingness to continue playing. <br>
+        Usability Index: Based on responses to the UI and ease of navigation. <br>
+        Puzzle Satisfaction Level: Derived from direct questions about the puzzle elements and their difficulty. </p>
+
+- **Integration of Data**
+    <p> The qualitative insights will help explain the quantitative findings, providing a deep understanding of the data. For instance, low scores in the usability index can be further explored through thematic analysis of interview transcripts to pinpoint specific areas for improvement. </p>
+    <p> Data-driven decisions will be made based on a combination of both sets of data. For example, if a significant number of participants mention a specific issue in the think aloud sessions, and this is mirrored by low scores in related areas in the questionnaire, this will be prioritized for immediate improvement. </p>
+
+### Timeline
+- **First Half (7 October to 14 October)**
+    <p> Find participants and invite them to play the game, while performing evaluation techniques. </p>
+- **Second Half (14 October to 29 October)**
+    <p> Analysis data collected and perform modifications based on the evaluation </p>
+
+
+### Responsibilities
+- **Find Participants**
+    <p> Everyone in the group is responsible for find participants. Every group member should find 2-3 participants. </p>
+- **Process and Organize Data**
+    <p> One group member will be responsible for dealing with the data collected </p>
+- **Analyze Data**
+    <p> One group member will focus on qualitative data analysis while one group member focusing on quantitative data analysis. </p>
+- **Modification and Improvements**
+    <p> Based on the evaluation results, everyone is responsible for improve their parts in the game. </p>
+
 
 ## Evaluation Report
 
