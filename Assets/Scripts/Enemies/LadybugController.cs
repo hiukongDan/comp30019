@@ -16,6 +16,8 @@ public class LadybugController : MonoBehaviour
     public bool runningAway = false;
 
     public float rotationSpeed = 5.0f;
+    private Vector3 bigger = new Vector3(0.5f, 0.5f, 0.5f);  
+    private Vector3 normal = new Vector3(0.2f, 0.2f, 0.2f); 
 
     public GameObject ItemSpore;
 
@@ -94,10 +96,17 @@ public class LadybugController : MonoBehaviour
             // stop crawling sound when not moving
             StopCrawlingSound();
         }
+
+        if (status == MushroomStatus.NOURISHMENT) {
+            transform.localScale = Vector3.Lerp(transform.localScale, bigger, speed * Time.deltaTime);
+        }else {
+            transform.localScale = Vector3.Lerp(transform.localScale, normal, speed * Time.deltaTime);
+        }
     }
 
     void RunAway()
     {
+        Debug.Log("called");
         if (!runningAway)
         {
             runningAway = true;
@@ -147,6 +156,7 @@ public class LadybugController : MonoBehaviour
         } else if (sporeTypeCollision == MushroomStatus.NOURISHMENT) {
             status = MushroomStatus.NOURISHMENT;
             speed = speed * 2;
+            
         } else if (sporeTypeCollision == MushroomStatus.HYPNOSIS) {
             status = MushroomStatus.HYPNOSIS;
             speed = 0;
