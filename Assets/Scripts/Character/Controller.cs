@@ -75,14 +75,14 @@ public class Controller : MonoBehaviour
         }
 
         // play or stop walking audio clip using SoundManager
-        if (isAnyKeyPressed)
-        {
-            SoundManager.Instance.PlayWalkingSound();
-        }
-        else
-        {
-            SoundManager.Instance.StopWalkingSound();
-        }
+        //if (isAnyKeyPressed)
+        //{
+        //    SoundManager.Instance.PlayWalkingSound();
+       // }
+        //else
+        //{
+        //    SoundManager.Instance.StopWalkingSound();
+        //}
 
         // change material when change spore type
         //if (Input.GetKeyDown(KeyCode.Keypad2) || Input.GetKey(KeyCode.Alpha2))

@@ -10,7 +10,6 @@ public class SoundManager : MonoBehaviour
     public AudioClip shootingSound;
     public AudioClip hitMushroomSound;
     public AudioClip fastCrawlingSound;
-    public AudioClip buttonClickSound;
     public AudioClip flipNoteSound;
     //public AudioClip potionSynSound;
     //public AudioClip drinkPotionSound;
@@ -40,7 +39,6 @@ public class SoundManager : MonoBehaviour
      void Start()
     {
         // load all audio files
-        buttonClickSound = Resources.Load<AudioClip>("Sound Effect/button-click");
         hitMushroomSound = Resources.Load<AudioClip>("Sound Effect/hit-mushroom");
         fastCrawlingSound = Resources.Load<AudioClip>("Sound Effect/fast-crawling");
         walkingSound = Resources.Load<AudioClip>("Sound Effect/floor-walking");
@@ -51,7 +49,6 @@ public class SoundManager : MonoBehaviour
         shootingSound = Resources.Load<AudioClip>("Sound Effect/spore-shooting");
 
         // check if the audio are loaded
-        CheckAudioClip(buttonClickSound, "button-click");
         CheckAudioClip(hitMushroomSound, "hit-mushroom");
         CheckAudioClip(fastCrawlingSound, "fast-crawling");
         CheckAudioClip(walkingSound, "floor-walking");
@@ -69,12 +66,6 @@ public class SoundManager : MonoBehaviour
         {
             Debug.LogError($"Failed to load {clipName} from Resources/Sound Effect folder");
         }
-    }
-
-    // play button click sound 
-    public void PlayButtonClickSound()
-    {
-        PlaySound(buttonClickSound);
     }
 
     // play hit mushroom sound
