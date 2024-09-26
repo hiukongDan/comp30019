@@ -68,7 +68,7 @@ public class PlayerController : MonoBehaviour
         {
 
             // play walking sound
-            SoundManager.Instance.PlayWalkingSound();
+            //SoundManager.Instance.PlayWalkingSound();
 
             Vector3 lookDir = transform.position - currentCamera.transform.position;
             float angle = Vector3.Angle(lookDir, Vector3.up);
@@ -93,7 +93,7 @@ public class PlayerController : MonoBehaviour
         else
         {
             // stop walking sound
-            SoundManager.Instance.StopWalkingSound();
+            //SoundManager.Instance.StopWalkingSound();
         }
 
         // movement smoothness improvement

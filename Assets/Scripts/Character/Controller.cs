@@ -174,7 +174,7 @@ public class Controller : MonoBehaviour
         }
 
         // play spore-shooting sound using SoundManager
-        SoundManager.Instance.PlayShootingSound();
+        //SoundManager.Instance.PlayShootingSound();
             
         go.SetActive(true);
     }
