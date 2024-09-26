@@ -9,6 +9,7 @@ public class SoundManager : MonoBehaviour
     public AudioClip walkingSound;
     public AudioClip shootingSound;
     public AudioClip hitMushroomSound;
+    public AudioClip fastCrawlingSound;
     public AudioClip buttonClickSound;
     public AudioClip flipNoteSound;
     //public AudioClip potionSynSound;
@@ -41,6 +42,7 @@ public class SoundManager : MonoBehaviour
         // load all audio files
         buttonClickSound = Resources.Load<AudioClip>("Sound Effect/button-click");
         hitMushroomSound = Resources.Load<AudioClip>("Sound Effect/hit-mushroom");
+        fastCrawlingSound = Resources.Load<AudioClip>("Sound Effect/fast-crawling")
         walkingSound = Resources.Load<AudioClip>("Sound Effect/floor-walking");
         flipNoteSound = Resources.Load<AudioClip>("Sound Effect/paper");
         //potionSynSound = Resources.Load<AudioClip>("Sound Effect/potionCraftSound");
@@ -51,6 +53,7 @@ public class SoundManager : MonoBehaviour
         // check if the audio are loaded
         CheckAudioClip(buttonClickSound, "button-click");
         CheckAudioClip(hitMushroomSound, "hit-mushroom");
+        CheckAudioClip(fastCrawlingSound, 'fast-crawling');
         CheckAudioClip(walkingSound, "floor-walking");
         CheckAudioClip(flipNoteSound, "paper");
         //CheckAudioClip(potionSynSound, "potionSynSound");
@@ -77,7 +80,10 @@ public class SoundManager : MonoBehaviour
     // play hit mushroom sound
     public void PlayHitMushroomSound()
     {
-        PlaySound(hitMushroomSound);
+        if (hitMushroomSound != null)
+        {
+            audioSource.PlayOneShot(hitMushroomSound);  
+        }
     }
 
     // play walking sound
@@ -96,6 +102,26 @@ public class SoundManager : MonoBehaviour
             audioSource.Stop();
         }
     }
+
+    // play ladybug crawling sound
+    public void PlayCrawlingSound()
+    {
+        if (fastCrawlingSound != null && !audioSource.isPlaying)
+        {
+            audioSource.clip = fastCrawlingSound;
+            audioSource.loop = true;  //loop?
+            audioSource.Play();
+        }
+    }
+
+    public void StopCrawlingSound()
+    {
+        if (audioSource.isPlaying && audioSource.clip == fastCrawlingSound)
+        {
+            audioSource.Stop();
+        }
+    }
+
 
     // play note sound
     public void PlayFlipNoteSound()
