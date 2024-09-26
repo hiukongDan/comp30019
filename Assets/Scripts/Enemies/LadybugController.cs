@@ -30,12 +30,6 @@ public class LadybugController : MonoBehaviour
 
     private MushroomStatus status = MushroomStatus.INITIAL;
 
-    
-    private AudioSource audioSource;
-    private AudioClip hitMushroomSound;
-    private AudioClip fastCrawlingSound; 
-
-
     private const int o_limit = 1;
     private int o_num = 0;
     private const int n_limit = 2;
@@ -50,30 +44,6 @@ public class LadybugController : MonoBehaviour
         stronger = Resources.Load<Material>("Materials/Spores/Nourishment_spore");
         herbicide = Resources.Load<Material>("Materials/Spores/Inverse_spore");
         player = GameObject.FindWithTag("Player");
-
-        // add audio
-        audioSource = GetComponent<AudioSource>();
-        if (audioSource == null)
-        {
-            audioSource = gameObject.AddComponent<AudioSource>();
-        }
-
-        // load hit mushroom sound (single play)
-        hitMushroomSound = Resources.Load<AudioClip>("Sound Effect/hit-mushroom");
-        if (hitMushroomSound == null)
-        {
-            Debug.LogError("Failed to load hit-mushroom.wav from Resources/Sound Effect folder");
-        }
-
-        // load the ladybug crawling sound (loop play)
-        fastCrawlingSound = Resources.Load<AudioClip>("Sound Effect/fast-crawling");
-        if (fastCrawlingSound == null)
-        {
-            Debug.LogError("Failed to load fast-crawling.wav from Resources/Sound Effect folder");
-        }
-
-        // set crawling sound to loop
-        audioSource.loop = true;
     }
 
     void Update()
@@ -94,7 +64,7 @@ public class LadybugController : MonoBehaviour
             }
 
             // stop crawling sound when not moving
-            StopCrawlingSound();
+            SoundManager.Instance.StopCrawlingSound();
         }
 
         if (status == MushroomStatus.NOURISHMENT) {
@@ -116,7 +86,7 @@ public class LadybugController : MonoBehaviour
             }
 
             // play crawling sound when moving
-            PlayCrawlingSound();
+            SoundManager.Instance.PlayCrawlingSound();
         }
 
         Vector3 directionAwayFromPlayer = (transform.position - player.transform.position).normalized;
@@ -132,8 +102,8 @@ public class LadybugController : MonoBehaviour
         if(other.CompareTag("projectile")) {
             sporeTypeCollision = other.gameObject.GetComponent<MovingForward>().SporeType;
             
-            // play hit mushroom sound
-            PlayHitMushroomSound();
+            // play hit mushroom sound using SoundManager 
+            SoundManager.Instance.PlayHitMushroomSound();
         }
 
         if (sporeTypeCollision == MushroomStatus.INITIAL) {
