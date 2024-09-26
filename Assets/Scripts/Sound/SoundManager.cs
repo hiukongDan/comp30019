@@ -42,7 +42,7 @@ public class SoundManager : MonoBehaviour
         // load all audio files
         buttonClickSound = Resources.Load<AudioClip>("Sound Effect/button-click");
         hitMushroomSound = Resources.Load<AudioClip>("Sound Effect/hit-mushroom");
-        fastCrawlingSound = Resources.Load<AudioClip>("Sound Effect/fast-crawling")
+        fastCrawlingSound = Resources.Load<AudioClip>("Sound Effect/fast-crawling");
         walkingSound = Resources.Load<AudioClip>("Sound Effect/floor-walking");
         flipNoteSound = Resources.Load<AudioClip>("Sound Effect/paper");
         //potionSynSound = Resources.Load<AudioClip>("Sound Effect/potionCraftSound");
@@ -53,7 +53,7 @@ public class SoundManager : MonoBehaviour
         // check if the audio are loaded
         CheckAudioClip(buttonClickSound, "button-click");
         CheckAudioClip(hitMushroomSound, "hit-mushroom");
-        CheckAudioClip(fastCrawlingSound, 'fast-crawling');
+        CheckAudioClip(fastCrawlingSound, "fast-crawling");
         CheckAudioClip(walkingSound, "floor-walking");
         CheckAudioClip(flipNoteSound, "paper");
         //CheckAudioClip(potionSynSound, "potionSynSound");

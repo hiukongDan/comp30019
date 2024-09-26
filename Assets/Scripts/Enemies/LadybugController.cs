@@ -136,31 +136,4 @@ public class LadybugController : MonoBehaviour
         }
     }
 
-    // play the hitting sound
-    void PlayHitMushroomSound()
-    {
-        if (hitMushroomSound != null && audioSource != null)
-        {
-            audioSource.PlayOneShot(hitMushroomSound);  // play once
-        }
-    }
-
-    // play the crawling sound 
-    void PlayCrawlingSound()
-    {
-        if (fastCrawlingSound != null && audioSource != null && !audioSource.isPlaying)
-        {
-            audioSource.clip = fastCrawlingSound;
-            audioSource.Play();  
-        }
-    }
-
-    // stop the crawling sound
-    void StopCrawlingSound()
-    {
-        if (audioSource != null && audioSource.isPlaying && audioSource.clip == fastCrawlingSound)
-        {
-            audioSource.Stop();  
-        }
-    }
 }
