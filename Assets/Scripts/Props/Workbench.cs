@@ -60,26 +60,16 @@ public class Workbench : MonoBehaviour
             transitioning = true;
             StartCoroutine(doTransitToWorkbench());
         } else if(playerInside
-            && inputController.currentInputLayer==InputController.InputLayerType.UI_LAYER
+            && inputController.currentInputLayer==InputController.InputLayerType.WORKBENCH_LAYER
             && inputController.GetKeyDown(InputAction.UI_RETURN))
         {
-            setInteractionHint();
-            setPotionCameraActive(false);
-            setPotionMakerUI(false);
-            inputController.OnSwitchInputLayer(InputController.InputLayerType.PLAY_LAYER);
-            transitioning = false;
-            WorkbenchExitEvent.Invoke();
+            StartCoroutine(doExitWorkbench());
         }
     }
 
     private void setInteractionHint()
     {
         gameHUD.SendMessage("OnUpdateHint", $"{inputController.GetInputActionKeyCode(InputAction.INTERACTION)} - Use Workbench");
-    }
-
-    private void setPotionBrewHint()
-    {
-        gameHUD.SendMessage("OnUpdateHint", $"{inputController.GetInputActionKeyCode(InputAction.UI_RETURN)} - Exit Workbench");
     }
 
     private void setPotionCameraActive(bool active)
@@ -168,6 +158,18 @@ public class Workbench : MonoBehaviour
         WorkbenchEnterEvent.Invoke();
     }
 
+    private IEnumerator doExitWorkbench()
+    {
+        yield return new WaitForEndOfFrame();
+        setInteractionHint();
+        setPotionCameraActive(false);
+        setPotionMakerUI(false);
+        SetIndicatorActive(false);
+        inputController.OnSwitchInputLayer(InputController.InputLayerType.PLAY_LAYER);
+        transitioning = false;
+        WorkbenchExitEvent.Invoke();
+    }
+
     public void OnSelectPotion(PotionType potionType)
     {
         Transform potion = transform.Find($"Alive/{potionType.ToString()}");
@@ -176,8 +178,7 @@ public class Workbench : MonoBehaviour
 
     public void OnWorkbenchEnter()
     {
-        setPotionBrewHint();
-        inputController.OnSwitchInputLayer(InputController.InputLayerType.UI_LAYER);
+        inputController.OnSwitchInputLayer(InputController.InputLayerType.WORKBENCH_LAYER);
         inputController.SetEnableInput(true);
         setPotionMakerUI(true);
         currentSelectedPotion = null;

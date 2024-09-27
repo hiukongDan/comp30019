@@ -1,37 +1,95 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CameraThirdPerson : MonoBehaviour
 {
-    public float cameraSpeed = 1.0f;
-    public float damping = 1.0f;
     public Vector3 followOffset = new Vector3(1,0,0);
     public Vector3 followRotation = Vector3.zero;
-    private Transform player;
+    public Transform followingPoint;
     private InputController inputController;
+
+    public bool PlayerMovementIntention { get; private set; }
+    public float playerMovementIntentionThreshold = 0.1f;
+    public float playerMovementCameraIntentionThreshold = 0.1f;
+
+    private float playerLastInputTimestamp;
+    [Tooltip("in Seconds")]
+    public float cameraAutoAdjustmentDelay = 2.0f;
+
+    public CameraSettings cameraSettings;
+
+    private CharacterController m_characterController;
+
+    private Vector2 _rotation;
+
+    //public float whiskerAngle = 90;
+    //public int whiskerNumbers = 5;
 
     // Start is called before the first frame update
     void Start()
     {
-        player = GameObject.Find("/Player/Active/Player").transform;
         inputController = InputController.GetInstance();
-        
+
         // initialize posiiton
-        
+        transform.position = followingPoint.position + (Vector3)(followingPoint.localToWorldMatrix * followOffset);
+        transform.rotation = Quaternion.Euler(followRotation);
+
+        playerLastInputTimestamp = Time.time;
+
+        m_characterController = GetComponent<CharacterController>();
+
+        _rotation = Vector2.zero;
+    }
+
+    private void OnEnable()
+    {
+        Cursor.visible = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        transform.position = player.position + followOffset;
-        transform.rotation = Quaternion.Euler(followRotation);
-
         // player input
-        Vector2 intendedMovement = new Vector2(inputController.GetAxis(InputAxis.R_Horizontal), inputController.GetAxis(InputAxis.R_Vertical));
-        if (intendedMovement.magnitude > 0)
-        {
+        Vector2 intendedMovementCamera = new Vector2(inputController.GetAxis(InputAxis.R_Horizontal), inputController.GetAxis(InputAxis.R_Vertical));
+        Vector2 intendedMovement = new Vector2(inputController.GetAxis(InputAxis.Horizontal), inputController.GetAxis(InputAxis.Vertical));
 
+        if (intendedMovementCamera.magnitude > playerMovementCameraIntentionThreshold)
+        {
+            // adjust camera according to player input
+            CameraMovement(intendedMovement, intendedMovementCamera);
+
+            playerLastInputTimestamp = Time.time;
+        } else
+        {
+            // auto adjust camera if no player input for a period of time
+            if (playerLastInputTimestamp + cameraAutoAdjustmentDelay < Time.time 
+                && intendedMovement.magnitude > playerMovementIntentionThreshold)
+            {
+                CameraAutoMovement(intendedMovement);
+            }
         }
     }
+
+    private void CameraAutoMovement(Vector2 playerMovement)
+    {
+
+    }
+
+    private void CameraMovement(Vector2 playerMovement, Vector2 cameraMovement)
+    {
+        float rotY = (cameraSettings.isInverseHorizontal ? -1 : 1) * cameraMovement.x * Time.deltaTime * cameraSettings.cameraVerticalSpeed;
+        _rotation.y += rotY;
+        _rotation.x += (cameraSettings.isInverseVertical ? 1 : -1) * cameraMovement.y * Time.deltaTime * cameraSettings.cameraHorizontalSpeed;
+        _rotation.x = Mathf.Clamp(_rotation.x, cameraSettings.pitchLimits.x, cameraSettings.pitchLimits.y);
+        followingPoint.RotateAround(followingPoint.parent.position, Vector3.up, rotY);
+        transform.position = followingPoint.position + (Vector3)(followingPoint.localToWorldMatrix * followOffset);
+        transform.rotation = Quaternion.Euler(_rotation.x, followingPoint.localRotation.eulerAngles.y, 0);
+    }
+
+    //private void WhiskerDitection()
+    //{
+
+    //}
 }

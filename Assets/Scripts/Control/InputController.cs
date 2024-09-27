@@ -20,6 +20,7 @@ public class InputController : MonoBehaviour
     {
         PLAY_LAYER,
         UI_LAYER,
+        WORKBENCH_LAYER,
 
         TOTAL_COUNT,
     }
@@ -84,6 +85,11 @@ public class InputController : MonoBehaviour
     public InputLayerType currentInputLayer { get; private set; }
 
     public bool enableInput { get; private set; } = true;
+
+    public UnityEvent enableInputEvent;
+    public UnityEvent disableInputEvent;
+    public UnityEvent switchInputLayerEvent;
+    public UnityEvent switchInputProfileEvent;
     
 
     private void Awake()
@@ -135,12 +141,14 @@ public class InputController : MonoBehaviour
         {
             Debug.Log($"Change to profile id={profile}");
             currentProfile = profile;
+            switchInputProfileEvent.Invoke();
         }
     }
 
     public void OnSwitchInputLayer(InputLayerType layer)
     {
         currentInputLayer = layer;
+        switchInputLayerEvent.Invoke();
     }
 
     public static InputController GetInstance()
@@ -166,6 +174,17 @@ public class InputController : MonoBehaviour
         return InputProfileDict[currentProfile].GetKeyCode(action);
     }
 
+    public string GetInputActionKeyCodeName(InputAction action)
+    {
+        KeyCode code = GetInputActionKeyCode(action);
+        // convert number key code to readable format
+        if (code.ToString().StartsWith("Alpha"))
+        {
+            return code.ToString().Substring(5);
+        }
+        return code.ToString();
+    }
+
     public string GetInputAxisName(InputAxis axis)
     {
         return InputProfileDict[currentProfile].GetAxisName(axis);
@@ -174,6 +193,10 @@ public class InputController : MonoBehaviour
     public void SetEnableInput(bool enable)
     {
         enableInput = enable;
+
+        if (enable) { enableInputEvent.Invoke(); }
+        else { disableInputEvent.Invoke(); }
+
     }
 
     

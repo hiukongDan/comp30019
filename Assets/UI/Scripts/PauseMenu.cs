@@ -11,6 +11,7 @@ public class PauseMenu : CommandMenu
     {
 
     }
+    
     public void OnResumeEnter()
     {
         _updateHintMessage("RESUME");
@@ -22,6 +23,7 @@ public class PauseMenu : CommandMenu
     public void OnResumePress()
     {
         _updateActive(false);
+        inputController.OnSwitchInputLayer(InputController.InputLayerType.PLAY_LAYER);
     }
 
     public void OnRestartEnter()
@@ -104,5 +106,6 @@ public class PauseMenu : CommandMenu
     public void OnPauseGame()
     {
         _updateActive(true);
+        inputController.OnSwitchInputLayer(InputController.InputLayerType.UI_LAYER);
     }
 }
