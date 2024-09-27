@@ -8,6 +8,7 @@ public class InputMapping : ScriptableObject
 {
     public InputElement[] inputs;
     public AxisElement[] axes;
+    public ActionAxisMappingElement[] actionAxes; // map InputAction to Axis
 
     private Dictionary<InputAction, KeyCode> _inputDict;
     private Dictionary<InputAction, KeyCode> InputDict
@@ -43,6 +44,23 @@ public class InputMapping : ScriptableObject
         }
     }
 
+    private Dictionary<InputAction, InputAxis> _inputAxisMappingDict;
+    private Dictionary<InputAction, InputAxis> InputAxisMappingDict
+    {
+        get
+        {
+            if (_inputAxisMappingDict == null)
+            {
+                _inputAxisMappingDict = new Dictionary<InputAction, InputAxis>();
+                for (int i = 0; i < actionAxes.Length; i++)
+                {
+                    _inputAxisMappingDict.Add(actionAxes[i].action, actionAxes[i].axis);
+                }
+            }
+            return _inputAxisMappingDict;
+        }
+    }
+
     [Serializable]
     public struct InputElement
     {
@@ -56,7 +74,16 @@ public class InputMapping : ScriptableObject
         public InputAxis axis;
         public string axisName;
     }
-    
+
+    [Serializable]
+    public struct ActionAxisMappingElement
+    {
+        public InputAction action;
+        public InputAxis axis;
+        public float threshold; // the value of the axis representing a pressed action
+        public bool isGreater; // is greater than the threshold for pressed action?
+    }
+
 
     public bool GetKey(InputAction action)
     {

@@ -24,6 +24,9 @@ public class CameraThirdPerson : MonoBehaviour
 
     private Vector2 _rotation;
 
+    private Vector2 intendedMovementCamera;
+    private Vector2 intendedMovement;
+
     //public float whiskerAngle = 90;
     //public int whiskerNumbers = 5;
 
@@ -52,8 +55,12 @@ public class CameraThirdPerson : MonoBehaviour
     void Update()
     {
         // player input
-        Vector2 intendedMovementCamera = new Vector2(inputController.GetAxis(InputAxis.R_Horizontal), inputController.GetAxis(InputAxis.R_Vertical));
-        Vector2 intendedMovement = new Vector2(inputController.GetAxis(InputAxis.Horizontal), inputController.GetAxis(InputAxis.Vertical));
+        intendedMovementCamera.x = inputController.GetAxis(InputAxis.R_Horizontal);
+        intendedMovementCamera.y = inputController.GetAxis(InputAxis.R_Vertical);
+        intendedMovement.x = inputController.GetAxis(InputAxis.Horizontal);
+        intendedMovement.y = inputController.GetAxis(InputAxis.Vertical);
+
+        Debug.Log($"camera={intendedMovementCamera} movement={intendedMovement}");
 
         if (intendedMovementCamera.magnitude > playerMovementCameraIntentionThreshold)
         {

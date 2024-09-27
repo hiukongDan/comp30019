@@ -8,6 +8,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 231747438284302127, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 231747438284302127, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 231747438284302127, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 655.6666
+      objectReference: {fileID: 0}
+    - target: {fileID: 231747438284302127, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -53.9832
+      objectReference: {fileID: 0}
     - target: {fileID: 357456181133258531, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_SpriteState.m_PressedSprite
       value: 
@@ -88,6 +104,22 @@ PrefabInstance:
       propertyPath: m_SpriteState.m_HighlightedSprite
       value: 
       objectReference: {fileID: -589915608, guid: 597f1c01c6de7bb40bc2f1a05cde9d44, type: 3}
+    - target: {fileID: 3061694119523692059, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3061694119523692059, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3061694119523692059, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 383.2361
+      objectReference: {fileID: 0}
+    - target: {fileID: 3061694119523692059, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -53.9832
+      objectReference: {fileID: 0}
     - target: {fileID: 3278937443385981449, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_SpriteState.m_PressedSprite
       value: 
@@ -132,9 +164,25 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -1528067122, guid: 597f1c01c6de7bb40bc2f1a05cde9d44, type: 3}
+    - target: {fileID: 4841620100821180214, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841620100821180214, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841620100821180214, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 492.73215
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841620100821180214, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -53.9832
+      objectReference: {fileID: 0}
     - target: {fileID: 5571453357304982963, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5742593252211974828, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_Sprite
@@ -144,6 +192,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Restart
       objectReference: {fileID: 0}
+    - target: {fileID: 6166190764634076727, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6166190764634076727, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6166190764634076727, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 273.74008
+      objectReference: {fileID: 0}
+    - target: {fileID: 6166190764634076727, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -53.9832
+      objectReference: {fileID: 0}
     - target: {fileID: 6959459792634569136, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -151,6 +215,38 @@ PrefabInstance:
     - target: {fileID: 7094593816130778186, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_Name
       value: MainMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573787319111895619, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573787319111895619, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573787319111895619, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 164.24405
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573787319111895619, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -53.9832
+      objectReference: {fileID: 0}
+    - target: {fileID: 7622430276362939978, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7622430276362939978, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7622430276362939978, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 54.748016
+      objectReference: {fileID: 0}
+    - target: {fileID: 7622430276362939978, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -53.9832
       objectReference: {fileID: 0}
     - target: {fileID: 7785319086733861703, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_Sprite

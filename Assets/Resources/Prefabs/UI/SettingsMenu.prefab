@@ -10,19 +10,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 231747438284302127, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 231747438284302127, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 231747438284302127, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 655.6666
       objectReference: {fileID: 0}
     - target: {fileID: 231747438284302127, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -53.9832
       objectReference: {fileID: 0}
     - target: {fileID: 357456181133258531, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_SpriteState.m_PressedSprite
@@ -102,19 +102,19 @@ PrefabInstance:
       objectReference: {fileID: 737889735, guid: 4bbed0da00c33fc48b6b831b41161b27, type: 3}
     - target: {fileID: 3061694119523692059, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3061694119523692059, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3061694119523692059, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 383.2361
       objectReference: {fileID: 0}
     - target: {fileID: 3061694119523692059, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -53.9832
       objectReference: {fileID: 0}
     - target: {fileID: 3278937443385981449, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_SpriteState.m_PressedSprite
@@ -146,18 +146,22 @@ PrefabInstance:
       objectReference: {fileID: 14265616, guid: 4bbed0da00c33fc48b6b831b41161b27, type: 3}
     - target: {fileID: 4841620100821180214, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4841620100821180214, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4841620100821180214, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 492.73215
       objectReference: {fileID: 0}
     - target: {fileID: 4841620100821180214, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: -53.9832
+      objectReference: {fileID: 0}
+    - target: {fileID: 5571453357304982963, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5742593252211974828, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
@@ -170,19 +174,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6166190764634076727, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6166190764634076727, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6166190764634076727, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 273.74008
       objectReference: {fileID: 0}
     - target: {fileID: 6166190764634076727, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -53.9832
       objectReference: {fileID: 0}
     - target: {fileID: 6959459792634569136, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_Sprite
@@ -194,19 +198,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7573787319111895619, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7573787319111895619, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7573787319111895619, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 164.24405
       objectReference: {fileID: 0}
     - target: {fileID: 7573787319111895619, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -53.9832
       objectReference: {fileID: 0}
     - target: {fileID: 7610872900592546918, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_Name
@@ -214,19 +218,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7622430276362939978, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7622430276362939978, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7622430276362939978, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 54.748016
       objectReference: {fileID: 0}
     - target: {fileID: 7622430276362939978, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -53.9832
       objectReference: {fileID: 0}
     - target: {fileID: 7785319086733861703, guid: 5ef310de7bd79b541a8a12dbe7876a89, type: 3}
       propertyPath: m_Sprite
@@ -357,5 +361,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b88b5515f8ffd26408f935ea684bb7ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  backString: GO BACK
   prevMenu: {fileID: 0}

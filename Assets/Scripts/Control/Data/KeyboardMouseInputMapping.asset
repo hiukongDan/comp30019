@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3a18b60d85dc904889479bb132ca050, type: 3}
-  m_Name: InputMapping
+  m_Name: KeyboardMouseInputMapping
   m_EditorClassIdentifier: 
   inputs:
   - action: 0
