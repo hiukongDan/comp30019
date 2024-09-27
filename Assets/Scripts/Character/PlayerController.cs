@@ -67,6 +67,9 @@ public class PlayerController : MonoBehaviour
         if (movementIntent.magnitude > controllerDeadZone && currentCamera != null)
         {
 
+            // play walking sound
+            //SoundManager.Instance.PlayWalkingSound();
+
             Vector3 lookDir = transform.position - currentCamera.transform.position;
             float angle = Vector3.Angle(lookDir, Vector3.up);
             // Debug.Log(angle);
@@ -86,6 +89,11 @@ public class PlayerController : MonoBehaviour
 
             // rotate when player is out side of camera dead zone
             m_rotationTarget = Quaternion.LookRotation(moveDelta.normalized, Vector3.up);
+        }
+        else
+        {
+            // stop walking sound
+            //SoundManager.Instance.StopWalkingSound();
         }
 
         // movement smoothness improvement

@@ -54,6 +54,8 @@ public class HornshroomController : MonoBehaviour
         
         if(other.CompareTag("projectile")) {
             sporeTypeCollision = other.gameObject.GetComponent<MovingForward>().SporeType;
+            // play hit mushroom sound 
+            SoundManager.Instance.PlayHitMushroomSound();
         }
 
         if (sporeTypeCollision == MushroomStatus.INITIAL) {

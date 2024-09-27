@@ -70,7 +70,6 @@ public class Controller : MonoBehaviour
             Debug.LogError("Failed to load spore-shooting.wav from Resources/Sound Effect folder");
         }
 
-        audioSource.loop = true;  // walking sound loop playback 
 
         inputController = InputController.GetInstance();
     }

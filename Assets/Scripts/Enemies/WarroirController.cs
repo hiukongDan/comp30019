@@ -110,6 +110,8 @@ public class WarroirController : MonoBehaviour
         }
         if (other.tag == "projectile") {
             MushroomStatus sporeType = other.gameObject.GetComponent<MovingForward>().SporeType;
+            // play hit mushroom sound
+            SoundManager.Instance.PlayHitMushroomSound();
             if (sporeType == MushroomStatus.INITIAL) {
                 if (status == MushroomStatus.INITIAL) {
                     if (o_num < o_limit) {
