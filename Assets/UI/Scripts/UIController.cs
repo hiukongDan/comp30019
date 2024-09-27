@@ -6,10 +6,17 @@ public class UIController : MonoBehaviour
 {
     public PauseMenu pauseMenu;
 
+    private InputController inputController;
+
+    private void Start()
+    {
+        inputController = InputController.GetInstance();
+    }
+
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (inputController.GetKeyDown(InputAction.PAUSE))
         {
             pauseMenu?.SendMessage("OnPauseGame");
         }

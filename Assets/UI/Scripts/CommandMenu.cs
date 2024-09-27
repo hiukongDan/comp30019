@@ -19,7 +19,8 @@ public class CommandMenu : MonoBehaviour
 {
     private TMP_Text _hintMessage;
     private bool _active;
-    private void OnEnable()
+    protected InputController inputController;
+    protected void OnEnable()
     {
         _hintMessage = transform.Find("Active/Hint")?.GetComponent<TMP_Text>();
         _updateHintMessage("");
@@ -28,9 +29,10 @@ public class CommandMenu : MonoBehaviour
         _updateInteractable("All", true);
     }
 
-    private void Start()
+    protected void Start()
     {
         Transform buttons = transform.Find("Active/Buttons");
+        inputController = InputController.GetInstance();
         if (buttons != null)
         {
             int childCount = buttons.childCount;
