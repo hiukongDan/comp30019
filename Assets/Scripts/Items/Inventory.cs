@@ -53,6 +53,7 @@ public class Inventory : ScriptableObject
                     ingredients.Remove(ing.type);
                 }
             }
+            AddPotion(data.type, amount);
             return true;
         }
         else

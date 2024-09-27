@@ -41,12 +41,15 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (cameraTransitionEventTimestamp + cameraTransitionGracePeriod > Time.time)
+        if (inputController.currentInputLayer == InputController.InputLayerType.PLAY_LAYER)
         {
-            UpdateMovementOnCameraTransition();
-        } else
-        {
-            UpdateMovement();
+            if (cameraTransitionEventTimestamp + cameraTransitionGracePeriod > Time.time)
+            {
+                UpdateMovementOnCameraTransition();
+            } else
+            {
+                UpdateMovement();
+            }
         }
         
     }

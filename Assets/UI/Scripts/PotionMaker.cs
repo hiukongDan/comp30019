@@ -1,4 +1,5 @@
 using ExtremeExperiments;
+using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -19,7 +20,9 @@ public class PotionMaker : MonoBehaviour
 
     private float progress = 0;
 
-    private bool isMakingPotion = false;
+    public bool isMakingPotion { get; private set; } = false;
+
+    private PotionType currentSelectPotion;
 
     private static Dictionary<EventTriggerType, string> eventRegisters = new Dictionary<EventTriggerType, string>
     {
@@ -78,10 +81,14 @@ public class PotionMaker : MonoBehaviour
     public void OnMakingPotion()
     {
         //Debug.Log("Making Potion...");
-        if (!isMakingPotion)
+        if (!isMakingPotion && inventory.IsIngredientAvailable(potionData[currentSelectPotion], 1))
         {
             isMakingPotion = true;
             StartCoroutine("makingPotion");
+        } else
+        {
+            StopCoroutine("showIngredientNonSufficient");
+            StartCoroutine("showIngredientNonSufficient");
         }
     }
 
@@ -106,13 +113,31 @@ public class PotionMaker : MonoBehaviour
 
             yield return null;
         }
+        inventory.MakePotion(potionData[currentSelectPotion], 1);
         potionMakerView.CompletePotionMaking();
+        potionMakerView.SetPreview(potionData[currentSelectPotion], inventory);
         isMakingPotion = false;
         progress = 0;
     }
 
+    private IEnumerator showIngredientNonSufficient()
+    {
+        Image confirmImg = transform.Find("Active/Confirm").GetComponent<Image>();
+        Color nonSufficientColor = new Color(0.3f, 0.38f, 0.38f);
+        int times = 2;
+        WaitForSeconds interval = new WaitForSeconds(0.1f);
+        for (int i = 0; i < times; i++)
+        {
+            confirmImg.color = nonSufficientColor;
+            yield return interval;
+            confirmImg.color = Color.white;
+            yield return interval;
+        }
+    }
+
     public void OnSelectPotion(PotionType potionType)
     {
+        currentSelectPotion = potionType;
         potionMakerView.SetPreview(potionData[potionType], inventory);
     }
 

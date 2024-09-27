@@ -45,8 +45,8 @@ public class PotionMakerView : MonoBehaviour
         {
             KeyCode leftKeyCode = inputCtl.GetInputActionKeyCode(InputAction.UI_SELECT_LEFT);
             KeyCode rightKeyCode = inputCtl.GetInputActionKeyCode(InputAction.UI_SELECT_RIGHT);
-            leftKey.GetComponent<TMP_Text>().text = $"Select Left: {leftKeyCode.ToString()}";
-            rightKey.GetComponent<TMP_Text>().text = $"Select Right: {rightKeyCode.ToString()}";
+            leftKey.GetComponent<TMP_Text>().text = $"Left: {leftKeyCode.ToString()}";
+            rightKey.GetComponent<TMP_Text>().text = $"Right: {rightKeyCode.ToString()}";
         }
     }
 
