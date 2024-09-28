@@ -4,15 +4,16 @@ using UnityEngine;
 
 public class PlayerControllerThirdPerson : MonoBehaviour
 {
-    public float speed = 1;
-    public float speedUpMultiplier = 2.0f;
+    //public float speed = 1;
+    //public float speedUpMultiplier = 2.0f;
     public float controllerDeadZone = 0.2f;
-    public float rotationSmoothness = 1;
+    //public float rotationSmoothness = 1;
     public Camera currentCamera;
     public float gravity;
     public bool isApplyGravity;
     public float cameraTransitionGracePeriod = 1f;
     public float rotationDeadZone = 1f;
+    public PlayerMovementData playerMovementData;
 
     private CharacterController m_characterController;
     private Quaternion m_rotationTarget;
@@ -48,25 +49,18 @@ public class PlayerControllerThirdPerson : MonoBehaviour
     {
         Vector3 movementIntent = new Vector3(inputController.GetAxis(InputAxis.Horizontal), 0, inputController.GetAxis(InputAxis.Vertical));
         prevMovementIntent = movementIntent;
-        float speedMultiplier = inputController.GetKey(InputAction.SPEED_UP) ? speedUpMultiplier : 1;
+        float speedMultiplier = inputController.GetKey(InputAction.SPEED_UP) ? playerMovementData.speedUpMultiplier : 1;
         if (movementIntent.magnitude > controllerDeadZone && currentCamera != null)
         {
 
-            Vector3 lookDir = transform.position - currentCamera.transform.position;
+            Vector3 lookDir = currentCamera.transform.forward;
             float angle = Vector3.Angle(lookDir, Vector3.up);
             // Debug.Log(angle);
             lookDir.y = 0;
-            bool isUnderDeadZone = angle < rotationDeadZone || angle > 180 - rotationDeadZone;
-            // player is underneath the camera
-            if (isUnderDeadZone)
-            {
-                lookDir = currentCamera.transform.forward;
-                lookDir.y = 0;
-            }
             prevLookDir = lookDir;
 
             movementIntent = Matrix4x4.Rotate(Quaternion.LookRotation(lookDir, Vector3.up)) * movementIntent;
-            Vector3 moveDelta = movementIntent * Time.deltaTime * speed * speedMultiplier;
+            Vector3 moveDelta = movementIntent * Time.deltaTime * playerMovementData.walkSpeed * speedMultiplier;
             m_characterController.Move(moveDelta);
 
             // rotate when player is out side of camera dead zone
@@ -76,7 +70,7 @@ public class PlayerControllerThirdPerson : MonoBehaviour
         // movement smoothness improvement
         if (Mathf.Abs(Quaternion.Dot(m_rotationTarget, transform.rotation)) < 1 - _delta)
         {
-            transform.rotation = Quaternion.Slerp(transform.rotation, m_rotationTarget, Time.deltaTime * rotationSmoothness);
+            transform.rotation = Quaternion.Slerp(transform.rotation, m_rotationTarget, Time.deltaTime * playerMovementData.rotateSpeed);
         }
         // transform.rotation = m_rotationTarget;
 

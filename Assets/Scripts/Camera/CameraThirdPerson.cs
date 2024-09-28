@@ -7,7 +7,7 @@ public class CameraThirdPerson : MonoBehaviour
 {
     public Vector3 followOffset = new Vector3(1,0,0);
     public Vector3 followRotation = Vector3.zero;
-    public Transform followingPoint;
+    public Transform followingCenter;
     private InputController inputController;
 
     public bool PlayerMovementIntention { get; private set; }
@@ -35,15 +35,18 @@ public class CameraThirdPerson : MonoBehaviour
     {
         inputController = InputController.GetInstance();
 
-        // initialize posiiton
-        transform.position = followingPoint.position + (Vector3)(followingPoint.localToWorldMatrix * followOffset);
+        // initialize rotation
+        transform.position = followingCenter.position;
         transform.rotation = Quaternion.Euler(followRotation);
 
         playerLastInputTimestamp = Time.time;
 
         m_characterController = GetComponent<CharacterController>();
 
-        _rotation = Vector2.zero;
+        _rotation = followRotation;
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     private void OnEnable()
@@ -60,7 +63,7 @@ public class CameraThirdPerson : MonoBehaviour
         intendedMovement.x = inputController.GetAxis(InputAxis.Horizontal);
         intendedMovement.y = inputController.GetAxis(InputAxis.Vertical);
 
-        Debug.Log($"camera={intendedMovementCamera} movement={intendedMovement}");
+        // Debug.Log($"camera={intendedMovementCamera} movement={intendedMovement}");
 
         if (intendedMovementCamera.magnitude > playerMovementCameraIntentionThreshold)
         {
@@ -77,6 +80,8 @@ public class CameraThirdPerson : MonoBehaviour
                 CameraAutoMovement(intendedMovement);
             }
         }
+
+        transform.position = followingCenter.position;
     }
 
     private void CameraAutoMovement(Vector2 playerMovement)
@@ -90,9 +95,7 @@ public class CameraThirdPerson : MonoBehaviour
         _rotation.y += rotY;
         _rotation.x += (cameraSettings.isInverseVertical ? 1 : -1) * cameraMovement.y * Time.deltaTime * cameraSettings.cameraHorizontalSpeed;
         _rotation.x = Mathf.Clamp(_rotation.x, cameraSettings.pitchLimits.x, cameraSettings.pitchLimits.y);
-        followingPoint.RotateAround(followingPoint.parent.position, Vector3.up, rotY);
-        transform.position = followingPoint.position + (Vector3)(followingPoint.localToWorldMatrix * followOffset);
-        transform.rotation = Quaternion.Euler(_rotation.x, followingPoint.localRotation.eulerAngles.y, 0);
+        transform.localRotation = Quaternion.Euler(_rotation.x, _rotation.y, 0);
     }
 
     //private void WhiskerDitection()

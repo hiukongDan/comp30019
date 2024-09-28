@@ -11854,15 +11854,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b23e0cb0b8c0fbb42ab1a0245c5a5342, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 2.17
-  speedUpMultiplier: 2
   controllerDeadZone: 0.2
-  rotationSmoothness: 6.36
   currentCamera: {fileID: 972485334}
   gravity: 3.3
   isApplyGravity: 1
   cameraTransitionGracePeriod: 1
   rotationDeadZone: 5
+  playerMovementData: {fileID: 11400000, guid: c89b2b32de1c7c747b1cff0038b46c83, type: 2}
 --- !u!143 &889692920
 CharacterController:
   m_ObjectHideFlags: 0
@@ -14440,7 +14438,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   followOffset: {x: 1, y: 0, z: 0}
   followRotation: {x: 0, y: 0, z: 0}
-  followingPoint: {fileID: 0}
+  followingCenter: {fileID: 0}
   playerMovementIntentionThreshold: 0.1
   playerMovementCameraIntentionThreshold: 0.1
   cameraAutoAdjustmentDelay: 2

@@ -223,15 +223,6 @@ public class InputController : MonoBehaviour
     private void Update()
     {
         updateEmulatedAxisButton();
-
-        //for (int i = 0; i < InputProfileDict[currentProfile].actionAxes.Length; i++)
-        for (int i = 0; i < 1; i++)
-        {
-            InputMapping.ActionAxisMappingElement el = InputProfileDict[currentProfile].actionAxes[i];
-            EmulatedAxisButtonFrameData data = emulatedAxisButtonState[el.action];
-            bool[] states = data.states;
-            // Debug.Log($"Action={el.action.ToString()} Axis={el.axis.ToString()} Pressed?={states[(int)EmulatedAxisButtonState.PRESSED]} Up?={states[(int)EmulatedAxisButtonState.UP]} Down?={states[(int)EmulatedAxisButtonState.DOWN]} prev={data.prevFrameValue} curr={data.currFrameValue}");
-        }
     }
 
     private void buildEmulatedAxisButtonStateDict()
