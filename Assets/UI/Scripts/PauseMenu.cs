@@ -24,6 +24,12 @@ public class PauseMenu : CommandMenu
     {
         _updateActive(false);
         inputController.OnSwitchInputLayer(InputController.InputLayerType.PLAY_LAYER);
+
+        if (inputController.currentProfile == InputController.InputProfileType.KEYBOARD_MOUSE)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
     }
 
     public void OnRestartEnter()
@@ -107,5 +113,10 @@ public class PauseMenu : CommandMenu
     {
         _updateActive(true);
         inputController.OnSwitchInputLayer(InputController.InputLayerType.UI_LAYER);
+        if (inputController.currentProfile == InputController.InputProfileType.KEYBOARD_MOUSE)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
     }
 }

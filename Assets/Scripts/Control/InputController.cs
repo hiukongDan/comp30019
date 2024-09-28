@@ -115,15 +115,29 @@ public class InputController : MonoBehaviour
 
     private void Awake()
     {
-        // preseve input controller on scene loading
-        DontDestroyOnLoad(gameObject);
+        // Destroy game object if there is already one exists
+        InputController[] controllers = FindObjectsOfType<InputController>();
+        if (controllers.Length > 1)
+        {
+            DestroyImmediate(gameObject);
+        } else
+        {
+            // preseve input controller on scene loading
+            DontDestroyOnLoad(gameObject);
+        }
+    }
+
+    private void Start()
+    {
+        currentInputLayer = initLayer;
+        currentProfile = initProfile;
     }
 
     public bool GetKey(InputAction action)
     {
         if (enableInput && InputLayerDict[currentInputLayer].ContainsAction(action))
         {
-            return inputProfileDict[currentProfile].GetKey(action);
+            return InputProfileDict[currentProfile].GetKey(action);
         }
         return false;
     }
@@ -132,7 +146,7 @@ public class InputController : MonoBehaviour
     {
         if (enableInput && InputLayerDict[currentInputLayer].ContainsAction(action))
         {
-            return inputProfileDict[currentProfile].GetKeyUp(action);
+            return InputProfileDict[currentProfile].GetKeyUp(action);
         }
         return false;
     }
@@ -141,7 +155,7 @@ public class InputController : MonoBehaviour
     {
         if (InputLayerDict[currentInputLayer].ContainsAction(action))
         {
-            return inputProfileDict[currentProfile].GetKeyDown(action);
+            return InputProfileDict[currentProfile].GetKeyDown(action);
         }
         return false;
     }
@@ -150,7 +164,7 @@ public class InputController : MonoBehaviour
     {
         if (enableInput && InputLayerDict[currentInputLayer].ContainsAxis(axis))
         {
-            return inputProfileDict[currentProfile].GetAxis(axis);
+            return InputProfileDict[currentProfile].GetAxis(axis);
         }
         return 0f;
     }

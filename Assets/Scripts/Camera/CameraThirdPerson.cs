@@ -64,23 +64,26 @@ public class CameraThirdPerson : MonoBehaviour
 
         // Debug.Log($"camera={intendedMovementCamera} movement={intendedMovement}");
 
-        if (intendedMovementCamera.magnitude > playerMovementCameraIntentionThreshold)
+        if (inputController.currentInputLayer == InputController.InputLayerType.PLAY_LAYER)
         {
-            // adjust camera according to player input
-            CameraMovement(intendedMovementCamera);
-
-            playerLastInputTimestamp = Time.time;
-        } else
-        {
-            // auto adjust camera if no player input for a period of time
-            if (playerLastInputTimestamp + cameraAutoAdjustmentDelay < Time.time 
-                && intendedMovement.magnitude > playerMovementIntentionThreshold)
+            if (intendedMovementCamera.magnitude > playerMovementCameraIntentionThreshold)
             {
-                CameraAutoMovement(intendedMovement);
-            }
-        }
+                // adjust camera according to player input
+                CameraMovement(intendedMovementCamera);
 
-        transform.position = followingCenter.position;
+                playerLastInputTimestamp = Time.time;
+            } else
+            {
+                // auto adjust camera if no player input for a period of time
+                if (playerLastInputTimestamp + cameraAutoAdjustmentDelay < Time.time 
+                    && intendedMovement.magnitude > playerMovementIntentionThreshold)
+                {
+                    CameraAutoMovement(intendedMovement);
+                }
+            }
+
+            transform.position = followingCenter.position;
+        }
     }
 
     private void CameraAutoMovement(Vector2 playerMovement)

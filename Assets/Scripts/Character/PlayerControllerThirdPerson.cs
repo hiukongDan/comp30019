@@ -50,7 +50,8 @@ public class PlayerControllerThirdPerson : MonoBehaviour
         Vector3 movementIntent = new Vector3(inputController.GetAxis(InputAxis.Horizontal), 0, inputController.GetAxis(InputAxis.Vertical));
         prevMovementIntent = movementIntent;
         float speedMultiplier = inputController.GetKey(InputAction.SPEED_UP) ? playerMovementData.speedUpMultiplier : 1;
-        if (movementIntent.magnitude > controllerDeadZone && currentCamera != null)
+        if (inputController.currentInputLayer == InputController.InputLayerType.PLAY_LAYER 
+            && movementIntent.magnitude > controllerDeadZone && currentCamera != null)
         {
 
             Vector3 lookDir = currentCamera.transform.forward;

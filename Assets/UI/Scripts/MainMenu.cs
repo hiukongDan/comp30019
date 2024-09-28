@@ -11,6 +11,7 @@ public class MainMenu : CommandMenu
     public string startScene;
     public string levelSelection;
     public SettingsMenu settingsMenu;
+
     public void OnResumeEnter()
     {
         _updateHintMessage("RESUME");
@@ -43,6 +44,7 @@ public class MainMenu : CommandMenu
 
         SceneManager.LoadSceneAsync(startScene);
         _updateInteractable("All", false);
+        inputController.OnSwitchInputLayer(InputController.InputLayerType.PLAY_LAYER);
     }
 
     public void OnLevelSelectionEnter()
