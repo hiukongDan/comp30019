@@ -9,6 +9,8 @@ public class HornshroomController : MonoBehaviour
     private MushroomStatus status = MushroomStatus.INITIAL;
     public GameObject ItemSpore;
     private Animator animator;
+    private Controller c;
+    public float atk = 1;
 
     private MushroomStatus sporeTypeCollision = MushroomStatus.INITIAL;
 
@@ -19,8 +21,11 @@ public class HornshroomController : MonoBehaviour
 
     public GameObject replacement;
 
+    // Audio components for sound effects
+    private AudioSource audioSource;  
+    private AudioClip hitMushroomSound; 
 
-    // number of sopre that can be generated in each state
+    // number of spores that can be generated in each state
     private const int o_limit = 3;
     private int o_num = 0;
     private const int h_limit = 1;
@@ -38,6 +43,27 @@ public class HornshroomController : MonoBehaviour
         wisdom = Resources.Load<Material>("Materials/Spores/Nourishment_spore");
         debris = Resources.Load<Material>("Materials/Spores/Inverse_spore");
         animator = gameObject.GetComponent<Animator>();
+        GameObject player = GameObject.FindWithTag("Player");
+        Transform parentTransform = player.transform.parent;
+        if (parentTransform != null)
+        {
+            GameObject playerParent = parentTransform.gameObject;
+            c = playerParent.GetComponent<Controller>();
+
+        }
+
+        // Load hit mushroom sound and audio source setup
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
+
+        hitMushroomSound = Resources.Load<AudioClip>("Sound Effect/hit-mushroom");
+        if (hitMushroomSound == null)
+        {
+            Debug.LogError("Failed to load hit-mushroom.wav from Resources/Sound Effect folder");
+        }
     }
 
     // Update is called once per frame
@@ -51,11 +77,20 @@ public class HornshroomController : MonoBehaviour
     }
 
     void OnTriggerEnter(Collider other) {
+        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
+            if (c.isInvulnerable == false) {
+                c.HP = c.HP - atk;
+                StartCoroutine(c.Invulnerable());
+            }else {
+                return;
+            }    
+        }
         
         if(other.CompareTag("projectile")) {
             sporeTypeCollision = other.gameObject.GetComponent<MovingForward>().SporeType;
-            // play hit mushroom sound 
-            SoundManager.Instance.PlayHitMushroomSound();
+            
+            // Play hit mushroom sound effect
+            PlayHitMushroomSound();
         }
 
         if (sporeTypeCollision == MushroomStatus.INITIAL) {
@@ -90,4 +125,25 @@ public class HornshroomController : MonoBehaviour
             replacement.SetActive(true);
         }
     }
+
+    void OnTriggerStay(Collider other) {
+        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
+            if (c.isInvulnerable == false) {
+                c.HP = c.HP - atk;
+                StartCoroutine(c.Invulnerable());
+            }else {
+                return;
+            }    
+        }
+    }
+
+    // Play hit mushroom sound effect
+    void PlayHitMushroomSound()
+    {
+        if (hitMushroomSound != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(hitMushroomSound);
+        }
+    }
 }
+

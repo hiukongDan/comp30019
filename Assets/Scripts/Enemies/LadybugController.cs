@@ -6,6 +6,7 @@ using ExtremeExperiments;
 public class LadybugController : MonoBehaviour
 {
     private GameObject player;
+    private Controller c;
 
     private Animator animator;
 
@@ -16,6 +17,7 @@ public class LadybugController : MonoBehaviour
     public bool runningAway = false;
 
     public float rotationSpeed = 5.0f;
+    private float atk = 0.5f;
     private Vector3 bigger = new Vector3(0.5f, 0.5f, 0.5f);  
     private Vector3 normal = new Vector3(0.2f, 0.2f, 0.2f); 
 
@@ -48,6 +50,13 @@ public class LadybugController : MonoBehaviour
         stronger = Resources.Load<Material>("Materials/Spores/Nourishment_spore");
         herbicide = Resources.Load<Material>("Materials/Spores/Inverse_spore");
         player = GameObject.FindWithTag("Player");
+        Transform parentTransform = player.transform.parent;
+        if (parentTransform != null)
+        {
+            GameObject playerParent = parentTransform.gameObject;
+            c = playerParent.GetComponent<Controller>();
+
+        }
 
         
         audioSource = GetComponent<AudioSource>(); 
@@ -98,7 +107,6 @@ public class LadybugController : MonoBehaviour
 
     void RunAway()
     {
-        Debug.Log("called");
         if (!runningAway)
         {
             runningAway = true;
@@ -142,6 +150,14 @@ public class LadybugController : MonoBehaviour
 
     // check collision
     void OnTriggerEnter(Collider other) {
+        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
+            if (c.isInvulnerable == false) {
+                c.HP = c.HP - atk;
+                StartCoroutine(c.Invulnerable());
+            }else {
+                return;
+            }    
+        }
         if(other.CompareTag("projectile")) {
             sporeTypeCollision = other.gameObject.GetComponent<MovingForward>().SporeType;
             
@@ -185,6 +201,17 @@ public class LadybugController : MonoBehaviour
         if (hitMushroomSound != null && audioSource != null)
         {
             audioSource.PlayOneShot(hitMushroomSound);  
+        }
+    }
+
+    void OnTriggerStay(Collider other) {
+        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
+            if (c.isInvulnerable == false) {
+                c.HP = c.HP - atk;
+                StartCoroutine(c.Invulnerable());
+            }else {
+                return;
+            }    
         }
     }
 }

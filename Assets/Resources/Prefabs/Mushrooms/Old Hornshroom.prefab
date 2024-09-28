@@ -74,6 +74,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 8653739736421643723}
     m_Modifications:
     - target: {fileID: 6700208798069049845, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
+      propertyPath: atk
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6700208798069049845, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
       propertyPath: ItemSpore
       value: 
       objectReference: {fileID: 2338572408111667304, guid: 568a942792bba0c4b8d9a9985a2612ad, type: 3}

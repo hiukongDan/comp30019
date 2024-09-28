@@ -10828,7 +10828,7 @@ PrefabInstance:
     - target: {fileID: 1307500283332815519, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
       propertyPath: ItemSpore
       value: 
-      objectReference: {fileID: 893558891366064624, guid: 64515b3a59cb8af418e59eda562937a8, type: 3}
+      objectReference: {fileID: 2338572408111667304, guid: 568a942792bba0c4b8d9a9985a2612ad, type: 3}
     - target: {fileID: 1307500283332815519, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
       propertyPath: replacement
       value: 
@@ -11404,6 +11404,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 14798583}
     m_Modifications:
     - target: {fileID: 6700208798069049845, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
+      propertyPath: atk
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6700208798069049845, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
       propertyPath: replacement
       value: 
       objectReference: {fileID: 1630771162}
@@ -11817,7 +11821,7 @@ GameObject:
   - component: {fileID: 889692921}
   m_Layer: 7
   m_Name: Active
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15919,7 +15923,7 @@ PrefabInstance:
     - target: {fileID: 1307500283332815519, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
       propertyPath: ItemSpore
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2338572408111667304, guid: 568a942792bba0c4b8d9a9985a2612ad, type: 3}
     - target: {fileID: 1307500283332815519, guid: 2a46bcb81fbd97441af55b458dacac5a, type: 3}
       propertyPath: replacement
       value: 
@@ -16339,9 +16343,13 @@ PrefabInstance:
     m_TransformParent: {fileID: 2013608582}
     m_Modifications:
     - target: {fileID: 6700208798069049845, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
+      propertyPath: atk
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6700208798069049845, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
       propertyPath: ItemSpore
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2338572408111667304, guid: 568a942792bba0c4b8d9a9985a2612ad, type: 3}
     - target: {fileID: 6700208798069049845, guid: 158bce6c6e75be74aa6306f066cc14f0, type: 3}
       propertyPath: replacement
       value: 

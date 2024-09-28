@@ -8,6 +8,8 @@ public class CerebralController : MonoBehaviour
     private MushroomStatus status = MushroomStatus.INITIAL;
     public GameObject ItemSpore;
     private Animator animator;
+    private Controller c;
+    private float atk = 1.0f;
 
     private MushroomStatus sporeTypeCollision = MushroomStatus.INITIAL;
 
@@ -34,7 +36,14 @@ public class CerebralController : MonoBehaviour
         hunter = Resources.Load<Material>("Materials/Spores/Nourishment_spore");
 
         animator = gameObject.GetComponent<Animator>();
+        GameObject player = GameObject.FindWithTag("Player");
+        Transform parentTransform = player.transform.parent;
+        if (parentTransform != null)
+        {
+            GameObject playerParent = parentTransform.gameObject;
+            c = playerParent.GetComponent<Controller>();
 
+        }
     
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null) {
@@ -60,6 +69,14 @@ public class CerebralController : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
+            if (c.isInvulnerable == false) {
+                c.HP = c.HP - atk;
+                StartCoroutine(c.Invulnerable());
+            }else {
+                return;
+            }    
+        }
         if (other.CompareTag("projectile"))
         {
             sporeTypeCollision = other.gameObject.GetComponent<MovingForward>().SporeType;
@@ -114,6 +131,17 @@ public class CerebralController : MonoBehaviour
         if (hitMushroomSound != null && audioSource != null)
         {
             audioSource.PlayOneShot(hitMushroomSound);  
+        }
+    }
+
+    void OnTriggerStay(Collider other) {
+        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
+            if (c.isInvulnerable == false) {
+                c.HP = c.HP - atk;
+                StartCoroutine(c.Invulnerable());
+            }else {
+                return;
+            }    
         }
     }
 }
