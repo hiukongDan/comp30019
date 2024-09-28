@@ -7,8 +7,10 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance { get; private set; } 
     public AudioClip menuMusic;
     public AudioClip buttonClickSound;
+    public AudioClip level1Dialog;  
 
-    private AudioSource audioSource;
+    private AudioSource musicSource;       
+    private AudioSource dialogSource;      
 
     void Awake()
     {
@@ -22,40 +24,50 @@ public class AudioManager : MonoBehaviour
             DontDestroyOnLoad(gameObject);
         }
 
-        audioSource = GetComponent<AudioSource>();
-        if (audioSource == null)
-        {
-            audioSource = gameObject.AddComponent<AudioSource>();
-        }
+        musicSource = gameObject.AddComponent<AudioSource>();
+        dialogSource = gameObject.AddComponent<AudioSource>();
     }
 
     void Start()
     {
         menuMusic = Resources.Load<AudioClip>("Sound Effect/game-menu");
         buttonClickSound = Resources.Load<AudioClip>("Sound Effect/button-click");
+        level1Dialog = Resources.Load<AudioClip>("Sound Effect/level1-dialog");  
 
-        // Play background music
+        // play background music and level1-dialog
         PlayMenuMusic();
+        PlayLevel1Dialog();
     }
 
-    // Play menu background music
+    // play background music
     void PlayMenuMusic()
     {
         if (menuMusic != null)
         {
-            audioSource.clip = menuMusic;
-            audioSource.loop = true;
-            audioSource.Play();
+            musicSource.clip = menuMusic;
+            musicSource.loop = true;  // play in loop
+            musicSource.Play();
         }
     }
 
-    // Play button click sound
+    // play level 1 dialogues
+    void PlayLevel1Dialog()
+    {
+        if (level1Dialog != null)
+        {
+            dialogSource.clip = level1Dialog;
+            dialogSource.loop = false;  // play once
+            dialogSource.Play();
+        }
+    }
+
+    // play button clicking sound
     public void PlayButtonClickSound()
     {
         if (buttonClickSound != null)
         {
-            audioSource.PlayOneShot(buttonClickSound);
+            musicSource.PlayOneShot(buttonClickSound);
         }
     }
-
 }
+
