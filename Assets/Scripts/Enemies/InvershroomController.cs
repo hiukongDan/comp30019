@@ -8,6 +8,8 @@ public class InvershroomController : MonoBehaviour
     private MushroomStatus status = MushroomStatus.INITIAL;
     public GameObject ItemSpore;
     private Animator animator;
+    private Controller c;
+    private float atk = 1.0f;
 
     private MushroomStatus sporeTypeCollision = MushroomStatus.INITIAL;
 
@@ -32,6 +34,14 @@ public class InvershroomController : MonoBehaviour
         noSig = Resources.Load<Material>("Materials/Spores/Hypnosis_spore");
         router = Resources.Load<Material>("Materials/Spores/Inverse_spore");
         animator = gameObject.GetComponent<Animator>();
+        GameObject player = GameObject.FindWithTag("Player");
+        Transform parentTransform = player.transform.parent;
+        if (parentTransform != null)
+        {
+            GameObject playerParent = parentTransform.gameObject;
+            c = playerParent.GetComponent<Controller>();
+
+        }
 
         // Load hit mushroom sound and setup audio source
         audioSource = GetComponent<AudioSource>();
@@ -58,6 +68,14 @@ public class InvershroomController : MonoBehaviour
     }
 
     void OnTriggerEnter(Collider other) {
+        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
+            if (c.isInvulnerable == false) {
+                c.HP = c.HP - atk;
+                StartCoroutine(c.Invulnerable());
+            }else {
+                return;
+            }    
+        }
         
         if(other.CompareTag("projectile")) {
             sporeTypeCollision = other.gameObject.GetComponent<MovingForward>().SporeType;
@@ -95,6 +113,17 @@ public class InvershroomController : MonoBehaviour
         if (hitMushroomSound != null && audioSource != null)
         {
             audioSource.PlayOneShot(hitMushroomSound);
+        }
+    }
+
+    void OnTriggerStay(Collider other) {
+        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
+            if (c.isInvulnerable == false) {
+                c.HP = c.HP - atk;
+                StartCoroutine(c.Invulnerable());
+            }else {
+                return;
+            }    
         }
     }
 }

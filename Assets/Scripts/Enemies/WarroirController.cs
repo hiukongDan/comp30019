@@ -99,7 +99,6 @@ public class WarroirController : MonoBehaviour
 
 
     void OnTriggerEnter(Collider other) {
-        Debug.Log("collider with: "+ other.tag);
         if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
             if (c.isInvulnerable == false) {
                 c.HP = c.HP - atk;
@@ -146,6 +145,17 @@ public class WarroirController : MonoBehaviour
             }
         }
         
+    }
+
+    void OnTriggerStay(Collider other) {
+        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
+            if (c.isInvulnerable == false) {
+                c.HP = c.HP - atk;
+                StartCoroutine(c.Invulnerable());
+            }else {
+                return;
+            }    
+        }
     }
 
 }
