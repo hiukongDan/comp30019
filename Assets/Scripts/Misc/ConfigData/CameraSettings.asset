@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isInverseHorizontal: 0
   isInverseVertical: 0
+  cameraHorizontalSpeed: 50
+  cameraVerticalSpeed: 20
+  pitchLimits: {x: -60, y: 60}
   isAutoRotate: 1

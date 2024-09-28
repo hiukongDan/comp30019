@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class CameraThirdPerson : MonoBehaviour
 {
-    public Vector3 followOffset = new Vector3(1,0,0);
     public Vector3 followRotation = Vector3.zero;
     public Transform followingCenter;
     private InputController inputController;
@@ -68,7 +67,7 @@ public class CameraThirdPerson : MonoBehaviour
         if (intendedMovementCamera.magnitude > playerMovementCameraIntentionThreshold)
         {
             // adjust camera according to player input
-            CameraMovement(intendedMovement, intendedMovementCamera);
+            CameraMovement(intendedMovementCamera);
 
             playerLastInputTimestamp = Time.time;
         } else
@@ -86,14 +85,16 @@ public class CameraThirdPerson : MonoBehaviour
 
     private void CameraAutoMovement(Vector2 playerMovement)
     {
-
+        float rotY = (cameraSettings.isInverseHorizontal ? -1 : 1) * playerMovement.x * Time.deltaTime * cameraSettings.cameraHorizontalSpeed;
+        _rotation.y += rotY;
+        transform.localRotation = Quaternion.Euler(_rotation.x, _rotation.y, 0);
     }
 
-    private void CameraMovement(Vector2 playerMovement, Vector2 cameraMovement)
+    private void CameraMovement(Vector2 cameraMovement)
     {
-        float rotY = (cameraSettings.isInverseHorizontal ? -1 : 1) * cameraMovement.x * Time.deltaTime * cameraSettings.cameraVerticalSpeed;
+        float rotY = (cameraSettings.isInverseHorizontal ? -1 : 1) * cameraMovement.x * Time.deltaTime * cameraSettings.cameraHorizontalSpeed;
         _rotation.y += rotY;
-        _rotation.x += (cameraSettings.isInverseVertical ? 1 : -1) * cameraMovement.y * Time.deltaTime * cameraSettings.cameraHorizontalSpeed;
+        _rotation.x += (cameraSettings.isInverseVertical ? 1 : -1) * cameraMovement.y * Time.deltaTime * cameraSettings.cameraVerticalSpeed;
         _rotation.x = Mathf.Clamp(_rotation.x, cameraSettings.pitchLimits.x, cameraSettings.pitchLimits.y);
         transform.localRotation = Quaternion.Euler(_rotation.x, _rotation.y, 0);
     }
