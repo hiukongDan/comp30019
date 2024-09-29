@@ -49,14 +49,8 @@ public class WarroirController : MonoBehaviour
 
         agent = GetComponent<NavMeshAgent>();
 
-        Transform parentTransform = player.transform.parent;
-
-        if (parentTransform != null)
-        {
-            playerParent = parentTransform.gameObject;
-            c = playerParent.GetComponent<Controller>();
-
-        }
+        c = player.GetComponent<Controller>();
+        
         origin = Resources.Load<Material>("Materials/Spores/Spore of Warrior Mushroom");
         tardiness = Resources.Load<Material>("Materials/Spores/Hypnosis_spore");
         anger = Resources.Load<Material>("Materials/Spores/Nourishment_spore");

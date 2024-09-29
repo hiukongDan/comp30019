@@ -35,13 +35,7 @@ public class InvershroomController : MonoBehaviour
         router = Resources.Load<Material>("Materials/Spores/Inverse_spore");
         animator = gameObject.GetComponent<Animator>();
         GameObject player = GameObject.FindWithTag("Player");
-        Transform parentTransform = player.transform.parent;
-        if (parentTransform != null)
-        {
-            GameObject playerParent = parentTransform.gameObject;
-            c = playerParent.GetComponent<Controller>();
-
-        }
+        c = player.GetComponent<Controller>();
 
         // Load hit mushroom sound and setup audio source
         audioSource = GetComponent<AudioSource>();

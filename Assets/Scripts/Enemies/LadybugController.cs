@@ -50,13 +50,7 @@ public class LadybugController : MonoBehaviour
         stronger = Resources.Load<Material>("Materials/Spores/Nourishment_spore");
         herbicide = Resources.Load<Material>("Materials/Spores/Inverse_spore");
         player = GameObject.FindWithTag("Player");
-        Transform parentTransform = player.transform.parent;
-        if (parentTransform != null)
-        {
-            GameObject playerParent = parentTransform.gameObject;
-            c = playerParent.GetComponent<Controller>();
-
-        }
+        c = player.GetComponent<Controller>();
 
         
         audioSource = GetComponent<AudioSource>(); 
