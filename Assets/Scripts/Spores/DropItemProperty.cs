@@ -13,12 +13,15 @@ public class DropItemProperty : MonoBehaviour
     
     // Start is called before the first frame update
     void Start()
-    {
-        target = GameObject.FindWithTag("Player");
+    {   
         
-        if (target == null)
+        GameObject targetParent = GameObject.FindWithTag("Player");
+        
+        Transform child = targetParent.transform.GetChild(0);
+
+        if (child != null)
         {
-            Debug.LogError("Player not found");
+            target = child.gameObject;
         }
     }
 

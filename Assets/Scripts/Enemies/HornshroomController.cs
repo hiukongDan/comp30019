@@ -44,13 +44,7 @@ public class HornshroomController : MonoBehaviour
         debris = Resources.Load<Material>("Materials/Spores/Inverse_spore");
         animator = gameObject.GetComponent<Animator>();
         GameObject player = GameObject.FindWithTag("Player");
-        Transform parentTransform = player.transform.parent;
-        if (parentTransform != null)
-        {
-            GameObject playerParent = parentTransform.gameObject;
-            c = playerParent.GetComponent<Controller>();
-
-        }
+        c = GetComponent<Controller>();
 
         // Load hit mushroom sound and audio source setup
         audioSource = GetComponent<AudioSource>();

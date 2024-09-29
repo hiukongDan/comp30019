@@ -37,13 +37,7 @@ public class CerebralController : MonoBehaviour
 
         animator = gameObject.GetComponent<Animator>();
         GameObject player = GameObject.FindWithTag("Player");
-        Transform parentTransform = player.transform.parent;
-        if (parentTransform != null)
-        {
-            GameObject playerParent = parentTransform.gameObject;
-            c = playerParent.GetComponent<Controller>();
-
-        }
+        c = player.GetComponent<Controller>();
     
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null) {
