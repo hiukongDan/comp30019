@@ -76,12 +76,19 @@ Shader "PostProcessing/PP_ColorAdjustment"
 
             fixed4 frag (v2f i) : SV_Target
             {
+                // lerp color
                 fixed4 col = tex2D(_MainTex, i.uv);
                 fixed3 _col = lerp(col.rgb, _Tint.rgb, _Tint.a);    // lerp rgb
+
+                // lerp saturation and value
                 fixed3 hsv = RGBtoHSV(col.rgb);
-                fixed3 _hsv = RGBtoHSV(_col.rgb);
-                _hsv.yz = hsv.yz;
+                fixed3 _hsv = RGBtoHSV(_Tint.rgb);
+                _hsv.yz = lerp(hsv.yz, _hsv.yz, _Tint.a);
+
+                // combine
+                _hsv.x = RGBtoHSV(_col).x;
                 col.rgb = HSVtoRGB(_hsv);
+
                 return col;
             }
             ENDCG

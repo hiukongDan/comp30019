@@ -4,9 +4,16 @@ Shader "PostProcessing/PP_ScanLine"
     {
         _MainTex ("Texture", 2D) = "white" {}
         _ScanLineTex ("ScanLine Texture", 2D) = "white" {}
-        _CRTBlackEdgeTex ("CRT Black Edge Texture", 2D) = "white" {}
+        _BlackoutEdgeTex ("Blackout Edge Texture", 2D) = "white" {}
+        _StaticNoiseTex ("Static Noise Texture", 2D) = "white" {}
+        _StaticNoiseDirMap ("Static Noise Direction Map", 2D) = "white" {}
+        _BlackoutDegree ("Blackout Degree", Range(0, 1)) = 0.5
+        _ScanLineDegree ("ScanLine Degree", Range(0, 1)) = 0.5
+        _StaticNoiseDegree ("Static Noise Degree", Range(0, 1)) = 0.5
         _ScanSpeedVertical ("Scan Speed Vertical", Float) = 1.0
         _ScanSpeedHorizontal ("Scan Speed Horizontal", Float) = 1.0
+        _NoiseDirectionStride ("Noise Direction Stride", Range(1, 100)) = 1
+        _StaticNoiseFrequency ("Static Noise Frequency", Range(0.0001, 0.1)) = 0.001
     }
     SubShader
     {
@@ -43,28 +50,43 @@ Shader "PostProcessing/PP_ScanLine"
 
             sampler2D _MainTex;
             sampler2D _ScanLineTex;
-            sampler2D _CRTBlackEdgeTex;
-            float _ScanSpeedVertical;
-            float _ScanSpeedHorizontal;
+            sampler2D _BlackoutEdgeTex;
+            sampler2D _StaticNoiseTex;
+            sampler2D _StaticNoiseDirMap;
+            fixed _BlackoutDegree;
+            fixed _ScanLineDegree;
+            fixed _StaticNoiseDegree;
+            fixed _ScanSpeedVertical;
+            fixed _ScanSpeedHorizontal;
+            fixed _NoiseDirectionStride;
+            fixed _StaticNoiseFrequency;
 
             float4 _MainTex_TexelSize;
 
             fixed4 frag (v2f i) : SV_Target
             {
-                // TODO:
-                // 1. Blackout edge
-                // 2. Bloom
-                // 3. Scan line
-                // 4. Jumpy noise
                 fixed4 col = tex2D(_MainTex, i.uv);
+                // TODO:
+                // offset
+                fixed2 offset = tex2D(_StaticNoiseDirMap, i.uv);
+                offset = offset * 2 - 1;
+                offset = _NoiseDirectionStride * offset * _MainTex_TexelSize.xy * sin(_Time.y/_StaticNoiseFrequency);
+                // 1. Blackout edge
+                fixed4 beCol = tex2D(_BlackoutEdgeTex, i.uv);
+                // 2. Bloom
+
+                // 3. Scan line
                 float2 scanLineUV = i.uv;
                 scanLineUV.x += _MainTex_TexelSize.x * _SinTime.w * _ScanSpeedHorizontal;
                 scanLineUV.y += _MainTex_TexelSize.y * _Time.y * _ScanSpeedVertical;
-                fixed4 scanLine = tex2D(_ScanLineTex, scanLineUV.xy);
-                float4 colOut = lerp(col, col*scanLine, 0.5);
-                // TODO:
-                // 1. Bloom
-                // 2. 
+                fixed4 slCol = tex2D(_ScanLineTex, scanLineUV.xy + offset);
+                // 4. Static noise 
+                fixed4 stCol = tex2D(_StaticNoiseTex, i.uv + offset);
+
+                // 5. Mixed them togethers
+                float4 colOut = lerp(col, col*slCol, _ScanLineDegree);
+                colOut = lerp(colOut, colOut*beCol, _BlackoutDegree);
+                colOut = lerp(colOut, colOut*stCol, _StaticNoiseDegree);
                 
                 return colOut;
             }

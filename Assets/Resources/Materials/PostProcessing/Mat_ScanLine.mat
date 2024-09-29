@@ -23,7 +23,15 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _BlackoutEdgeTex:
+        m_Texture: {fileID: 2800000, guid: c34641e0bebe32e46b02746c0a968354, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CRTBlackEdgeTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -63,8 +71,17 @@ Material:
         m_Texture: {fileID: 2800000, guid: 71c80d73502e2cb4eaff91a49a09a8e6, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _StaticNoiseDirMap:
+        m_Texture: {fileID: 2800000, guid: 485ea37edb5dd784aa4cf4b94b2a5f35, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StaticNoiseTex:
+        m_Texture: {fileID: 2800000, guid: 14c34a1de84e22440ac42bde7ff1fe76, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _BlackoutDegree: 0.65
     - _BumpScale: 1
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
@@ -74,15 +91,21 @@ Material:
     - _GlossyReflections: 1
     - _Metallic: 0
     - _Mode: 0
+    - _NoiseCycle: 1
+    - _NoiseDirectionStride: 40.8
     - _OcclusionStrength: 1
     - _Parallax: 0.02
     - _ScanDirection: 1
+    - _ScanLineDegree: 0.15
     - _ScanSpeed: 10
     - _ScanSpeedHorizontal: 200
     - _ScanSpeedVertical: 150
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
+    - _StaticNoiseDegree: 0.307
+    - _StaticNoiseFrenquency: 0.051
+    - _StaticNoiseFrequency: 0.001
     - _UVSec: 0
     - _ZWrite: 1
     m_Colors:

@@ -11,6 +11,12 @@ public class GameHUD : MonoBehaviour
 
     private InputController inputController;
 
+    public struct UpdateHintEventData
+    {
+        public string hint;
+        public Vector3 screenLocation;
+    }
+
     void Start()
     {
         m_hint = transform.Find("Alive/Hint").GetComponent<TMP_Text>();
@@ -25,9 +31,10 @@ public class GameHUD : MonoBehaviour
         OnSwitchInputLayer();
     }
 
-    void OnUpdateHint(string hint)
+    void OnUpdateHint(UpdateHintEventData eventData)
     {
-        m_hint.text = hint;
+        m_hint.text = eventData.hint;
+        m_hint.rectTransform.position = eventData.screenLocation;
     }
 
     void OnUpdateKeyHint(string keyHint)

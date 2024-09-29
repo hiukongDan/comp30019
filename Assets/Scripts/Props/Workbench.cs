@@ -21,6 +21,7 @@ public class Workbench : MonoBehaviour
     private Material matOutline;
     private List<Material> materialList;
 
+
     private void Start()
     {
         inputController = InputController.GetInstance();
@@ -37,7 +38,6 @@ public class Workbench : MonoBehaviour
         if (other.tag == "Player")
         {
             playerInside = true;
-            setInteractionHint();
         }
     }
 
@@ -46,7 +46,6 @@ public class Workbench : MonoBehaviour
         if (other.tag == "Player")
         {
             playerInside = false;
-            gameHUD.SendMessage("OnUpdateHint", "");
         }
     }
 
@@ -65,11 +64,6 @@ public class Workbench : MonoBehaviour
         {
             StartCoroutine(doExitWorkbench());
         }
-    }
-
-    private void setInteractionHint()
-    {
-        gameHUD.SendMessage("OnUpdateHint", $"{inputController.GetInputActionKeyCode(InputAction.INTERACTION)} - Use Workbench");
     }
 
     private void setPotionCameraActive(bool active)
@@ -141,7 +135,6 @@ public class Workbench : MonoBehaviour
 
         inputController.SetEnableInput(false);
         setPotionCameraActive(true);
-        gameHUD.SendMessage("OnUpdateHint", "");
         potionCamera.position = startPosition;
         potionCamera.rotation = startRotation;
         float elapse = 0;
@@ -161,7 +154,6 @@ public class Workbench : MonoBehaviour
     private IEnumerator doExitWorkbench()
     {
         yield return new WaitForEndOfFrame();
-        setInteractionHint();
         setPotionCameraActive(false);
         setPotionMakerUI(false);
         SetIndicatorActive(false);
