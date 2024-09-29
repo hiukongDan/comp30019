@@ -78,22 +78,6 @@ public class Controller : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Debug.Log("HP: "+HP);
-        //verticalInput = Input.GetAxis("Vertical");
-        //horizontalInput = Input.GetAxis("Horizontal");
-        
-
-        // move the plane forward at a constant rate
-        //transform.Translate(Vector3.forward* walkspeed  * horizontalInput);
-
-        // tilt the plane up/down based on up/down arrow keys
-        //transform.Translate(Vector3.right  * walkspeed * -verticalInput);
-    
-
-        //bool isAnyKeyPressed = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S) || 
-        //                       Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D) ||
-        //                       Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.DownArrow) ||
-        //                       Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.RightArrow);
 
         bool isAnyKeyPressed = inputController.GetAxis(InputAxis.Horizontal) != 0 ||
                           inputController.GetAxis(InputAxis.Vertical) != 0;
@@ -113,28 +97,6 @@ public class Controller : MonoBehaviour
         {
             StopWalkingSound();
         }
-
-        // change material when change spore type
-        //if (Input.GetKeyDown(KeyCode.Keypad2) || Input.GetKey(KeyCode.Alpha2))
-        //{   
-        //    ChangeMaterial(nourishment);
-        //    sporeType = MushroomStatus.NOURISHMENT;
-        //}
-        //if (Input.GetKey(KeyCode.Keypad1) || Input.GetKey(KeyCode.Alpha1)) 
-        //{
-        //    ChangeMaterial(origin);
-        //    sporeType = MushroomStatus.INITIAL;
-        //}
-        //if (Input.GetKey(KeyCode.Keypad3) || Input.GetKey(KeyCode.Alpha3)) 
-        //{
-        //    ChangeMaterial(hyponosis);
-        //    sporeType = MushroomStatus.HYPNOSIS;
-        //}
-        //if (Input.GetKey(KeyCode.Keypad4) || Input.GetKey(KeyCode.Alpha4)) 
-        //{
-        //    ChangeMaterial(inverse);
-        //    sporeType = MushroomStatus.INVERSE;
-        //}
 
         if (inputController.GetKeyDown(InputAction.CHANGE_SPORE_LEFT))
         {
