@@ -75,6 +75,11 @@ public class GameHUD : MonoBehaviour
             string strBrew = $"Brew: Hold {inputController.GetInputActionKeyCodeName(InputAction.UI_CONFIRM)}";
 
             m_keyHint.text = strReturn + "     " + strBrew;
+        } else if(inputController.currentInputLayer == InputController.InputLayerType.WALLNOTE_LAYER)
+        {
+            string strReturn = $"Return: {inputController.GetInputActionKeyCodeName(InputAction.UI_RETURN)}";
+
+            m_keyHint.text = strReturn;
         }
     }
 
