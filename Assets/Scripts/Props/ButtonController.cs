@@ -12,11 +12,15 @@ public class ButtonController : MonoBehaviour
     public GameObject HiddenEnemy;
     private Vector3 PlayerInitialPosition;
 
+    private InputController inputController;
+
     void Start()
     {
         animator = gameObject.GetComponent<Animator>();
         player = GameObject.FindWithTag("Player");
         PlayerInitialPosition = player.transform.localPosition;
+
+        inputController = InputController.GetInstance();
 
     }
 
@@ -29,7 +33,9 @@ public class ButtonController : MonoBehaviour
 
     void OnTriggerStay(Collider other) {
         if(other.tag == "Player" || other.tag == "PlayerBodyPart") {
-            if (Input.GetKeyUp(KeyCode.E)) {
+            if (inputController.currentInputLayer==InputController.InputLayerType.PLAY_LAYER
+                && inputController.GetKey(InputAction.INTERACTION)) 
+            {
                 animator.SetBool("pressed", true);
                 PerformAction(func);
             }else {
