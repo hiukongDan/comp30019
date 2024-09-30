@@ -1036,7 +1036,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4598743678094685810, guid: 2c79be3a9a25c6f49b8f22cbc2a74c33, type: 3}
       propertyPath: startScene
-      value: Level1_roomPrototype_hiukong
+      value: level1_probulider
       objectReference: {fileID: 0}
     - target: {fileID: 4598743678094685810, guid: 2c79be3a9a25c6f49b8f22cbc2a74c33, type: 3}
       propertyPath: settingsMenu
