@@ -53,7 +53,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10302, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 6aa8cce63de47aa4393c0bdb95ef1e92, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -130,10 +130,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9b30790c98f42f4a8d191475e041555, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  action: 6
+  interactAction: 6
+  returnAction: 27
   actionName: Read Note
   playerTag: Player
   hintPosition: {fileID: 5654377956176544822}
+  interactionEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: WallNoteView, Assembly-CSharp
+        m_MethodName: OnShowWallNote
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: This is not real... you are not real...
+          m_BoolArgument: 0
+        m_CallState: 2
+  returnEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: WallNoteView, Assembly-CSharp
+        m_MethodName: OnHideWallNote
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!65 &7002545144928482264
 BoxCollider:
   m_ObjectHideFlags: 0

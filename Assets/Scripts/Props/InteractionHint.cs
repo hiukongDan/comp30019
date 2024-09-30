@@ -1,14 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static GameHUD;
+using UnityEngine.Events;
 
 public class InteractionHint : MonoBehaviour
 {
-    public InputAction action;
+    public InputAction interactAction;
+    public InputAction returnAction;
     public string actionName;
     public string playerTag;
     public Transform hintPosition;
+    public UnityEvent interactionEvent;
+    public UnityEvent returnEvent;
 
     private InputController inputController;
     private GameHUD gameHUD;
@@ -26,6 +29,7 @@ public class InteractionHint : MonoBehaviour
         if (other.tag == playerTag)
         {
             updateHintMessage();
+            StartCoroutine(doListenToPlayerKey());
         }
     }
 
@@ -34,6 +38,7 @@ public class InteractionHint : MonoBehaviour
         if (other.tag == playerTag)
         {
             clearHintMessage();
+            StopAllCoroutines();
         }
     }
 
@@ -51,15 +56,26 @@ public class InteractionHint : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
+    IEnumerator doListenToPlayerKey()
     {
-        
+        while(true)
+        {
+            if (inputController.currentInputLayer == InputController.InputLayerType.PLAY_LAYER
+            && inputController.GetKeyDown(interactAction))
+            {
+                interactionEvent.Invoke();
+            } else if(inputController.currentInputLayer != InputController.InputLayerType.PLAY_LAYER
+            && inputController.GetKeyDown(returnAction))
+            {
+                returnEvent.Invoke();
+            }
+            yield return null;
+        }
     }
 
     protected void updateHintMessage()
     {
-        updateHintEventData.hint = $"{inputController.GetInputActionKeyCodeName(action)}: {actionName}";
+        updateHintEventData.hint = $"{inputController.GetInputActionKeyCodeName(interactAction)}: {actionName}";
         updateHintEventData.screenLocation = Camera.main.WorldToScreenPoint(hintPosition.position);
         gameHUD?.SendMessage("OnUpdateHint", updateHintEventData);
     }

@@ -23,6 +23,7 @@ public class InputController : MonoBehaviour
         PLAY_LAYER,
         UI_LAYER,
         WORKBENCH_LAYER,
+        WALLNOTE_LAYER,
 
         TOTAL_COUNT,
     }
