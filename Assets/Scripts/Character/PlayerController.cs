@@ -20,7 +20,7 @@ public class PlayerController : MonoBehaviour
 
     private CharacterController m_characterController;
     private Quaternion m_rotationTarget;
-    private float _delta = 0.001f;
+    private readonly float _delta = 0.001f;
     private float cameraTransitionEventTimestamp = 0;
     private Vector3 prevMovementIntent;
     private Vector3 prevLookDir;

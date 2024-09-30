@@ -75,7 +75,7 @@ public class InteractionHint : MonoBehaviour
 
     protected void updateHintMessage()
     {
-        updateHintEventData.hint = $"{inputController.GetInputActionKeyCodeName(interactAction)}: {actionName}";
+        updateHintEventData.hint = $"{actionName}: {gameHUD.keyColorTag}{inputController.GetInputActionKeyCodeName(interactAction)}{gameHUD.keyColorTagClose}";
         updateHintEventData.screenLocation = Camera.main.WorldToScreenPoint(hintPosition.position);
         gameHUD?.SendMessage("OnUpdateHint", updateHintEventData);
     }

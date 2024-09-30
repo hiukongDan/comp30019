@@ -3,13 +3,17 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UIElements;
+using Unity.VisualScripting;
 
 public class GameHUD : MonoBehaviour
 {
+    public Color keyColor = new Color(0.2336241f, 0.4716981f, 0.3851258f);
     private TMP_Text m_hint;
     private TMP_Text m_keyHint;
 
     private InputController inputController;
+    public string keyColorTag { get; private set; }
+    public readonly string keyColorTagClose = "</color>";
 
     public struct UpdateHintEventData
     {
@@ -19,8 +23,10 @@ public class GameHUD : MonoBehaviour
 
     void Start()
     {
-        m_hint = transform.Find("Alive/Hint").GetComponent<TMP_Text>();
-        m_keyHint = transform.Find("Alive/KeyHint").GetComponent<TMP_Text>();
+        m_hint = transform.Find("Active/Hint").GetComponent<TMP_Text>();
+        m_keyHint = transform.Find("Active/KeyHint").GetComponent<TMP_Text>();
+
+        keyColorTag = $"<color=#{keyColor.ToHexString()}>";
 
         inputController = InputController.GetInstance();
         inputController.enableInputEvent.AddListener(OnEnableInput);
@@ -59,25 +65,29 @@ public class GameHUD : MonoBehaviour
     {
         if (inputController.currentInputLayer == InputController.InputLayerType.PLAY_LAYER)
         {
-            string switchSpore = $"Switch Spore: {inputController.GetInputActionKeyCodeName(InputAction.CHANGE_SPORE_LEFT)}, {inputController.GetInputActionKeyCodeName(InputAction.CHANGE_SPORE_RIGHT)}";
-            string switchPotion = $"Switch Potion: {inputController.GetInputActionKeyCodeName(InputAction.CHANGE_POTION_LEFT)}, {inputController.GetInputActionKeyCodeName(InputAction.CHANGE_POTION_RIGHT)}";
-            m_keyHint.text = switchSpore + "     " + switchPotion;
+            string switchSpore  = $"Switch Spore: {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.CHANGE_SPORE_LEFT)}, {inputController.GetInputActionKeyCodeName(InputAction.CHANGE_SPORE_RIGHT)}{keyColorTagClose}";
+            string switchPotion = $"Switch Potion: {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.CHANGE_POTION_LEFT)}, {inputController.GetInputActionKeyCodeName(InputAction.CHANGE_POTION_RIGHT)}{keyColorTagClose}";
+            string shoot        = $"Shoot Spore: {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.FIRE)}{keyColorTagClose}";
+            string usePotion    = $"Use Potion: {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.USE_ITEM)}{keyColorTagClose}";
+            string zoom         = $"Observe: <i>Hold</i> {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.ZOOM)}{keyColorTagClose}";
+            string sprint       = $"Sprint: <i>Hold</i> {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.SPEED_UP)}{keyColorTagClose}";
+            m_keyHint.text = shoot + " " + sprint + " " + zoom + "<br>" + usePotion + " " + switchSpore + " " + switchPotion;
         }
         else if (inputController.currentInputLayer == InputController.InputLayerType.UI_LAYER)
         {
-            string strReturn = $"Return: {inputController.GetInputActionKeyCodeName(InputAction.UI_RETURN)}";
-            string strConfirm = $"Confirm: {inputController.GetInputActionKeyCodeName(InputAction.UI_CONFIRM)}";
+            string strReturn = $"Return: {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.UI_RETURN)}{keyColorTagClose}";
+            string strConfirm = $"Confirm: {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.UI_CONFIRM)}{keyColorTagClose}";
 
-            m_keyHint.text = strReturn + "     " + strConfirm;
+            m_keyHint.text = strReturn + " " + strConfirm;
         } else if (inputController.currentInputLayer == InputController.InputLayerType.WORKBENCH_LAYER)
         {
-            string strReturn = $"Return: {inputController.GetInputActionKeyCodeName(InputAction.UI_RETURN)}";
-            string strBrew = $"Brew: Hold {inputController.GetInputActionKeyCodeName(InputAction.UI_CONFIRM)}";
+            string strReturn = $"Return: {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.UI_RETURN)}{keyColorTagClose}";
+            string strBrew = $"Brew: Hold {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.UI_CONFIRM)}{keyColorTagClose}";
 
-            m_keyHint.text = strReturn + "     " + strBrew;
+            m_keyHint.text = strReturn + " " + strBrew;
         } else if(inputController.currentInputLayer == InputController.InputLayerType.WALLNOTE_LAYER)
         {
-            string strReturn = $"Return: {inputController.GetInputActionKeyCodeName(InputAction.UI_RETURN)}";
+            string strReturn = $"Return: {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.UI_RETURN)}{keyColorTagClose}";
 
             m_keyHint.text = strReturn;
         }

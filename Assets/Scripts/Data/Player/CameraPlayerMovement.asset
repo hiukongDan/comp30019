@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: CameraPlayerMovement
   m_EditorClassIdentifier: 
   walkSpeed: 2.17
-  speedUpMultiplier: 1.5
+  speedUpMultiplier: 2
   rotateSpeed: 2

@@ -11,6 +11,8 @@ public class PotionMakerView : MonoBehaviour
     public IngredientDisplayData ingredientDisplayData;
     public Sprite[] checks;
 
+    private GameHUD gameHUD;
+
     private Slider progressSlider;
     private float initProgress = 0f;
     private TMP_Text potionName;
@@ -24,6 +26,9 @@ public class PotionMakerView : MonoBehaviour
             progressSlider.value = initProgress;
         }
         potionName = transform.Find("Active/PotionName").GetComponent<TMP_Text>();
+        gameHUD = GameObject.Find("Canvas/GameHUD").GetComponent<GameHUD>();
+
+        StartCoroutine(doLateStart());
     }
 
     private void OnEnable()
@@ -32,8 +37,6 @@ public class PotionMakerView : MonoBehaviour
         {
             progressSlider.value = initProgress;
         }
-
-        setLeftRightKeyHint();
     }
 
     private void setLeftRightKeyHint()
@@ -45,8 +48,8 @@ public class PotionMakerView : MonoBehaviour
         {
             KeyCode leftKeyCode = inputCtl.GetInputActionKeyCode(InputAction.UI_SELECT_LEFT);
             KeyCode rightKeyCode = inputCtl.GetInputActionKeyCode(InputAction.UI_SELECT_RIGHT);
-            leftKey.GetComponent<TMP_Text>().text = $"Left: {leftKeyCode.ToString()}";
-            rightKey.GetComponent<TMP_Text>().text = $"Right: {rightKeyCode.ToString()}";
+            leftKey.GetComponent<TMP_Text>().text = $"Left: {gameHUD.keyColorTag}{leftKeyCode.ToString()}{gameHUD.keyColorTagClose}";
+            rightKey.GetComponent<TMP_Text>().text = $"Right: {gameHUD.keyColorTag}{rightKeyCode.ToString()}{gameHUD.keyColorTagClose}";
         }
     }
 
@@ -84,6 +87,12 @@ public class PotionMakerView : MonoBehaviour
             item.gameObject.SetActive(false);
             i++;
         }
+    }
+
+    private IEnumerator doLateStart()
+    {
+        yield return null;
+        setLeftRightKeyHint();
     }
 
 

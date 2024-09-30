@@ -95,7 +95,7 @@ GameObject:
   - component: {fileID: 3461735595905446106}
   - component: {fileID: 7002545144928482264}
   m_Layer: 11
-  m_Name: Alive
+  m_Name: Active
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
