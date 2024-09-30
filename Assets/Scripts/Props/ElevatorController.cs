@@ -4,15 +4,16 @@ using UnityEngine;
 
 public class ElevatorController : MonoBehaviour
 {   
-    private float InitialStop = 1.013f;
-    private float FirstStop = 0.4f;
-    private float FinalStop = -0.6f;
-    private float MovingSpeed = 1.0f;
+    private float FirstStop = -2.87f;
+    private float FinalStop = -7.75f;
+    private float MovingSpeed = 0.8f;
     private Vector3 startPosition;
     private Vector3 targetPosition;
     private bool isMoving = false;
     private bool playerOnPlatform = false;
     private float waitTime = 2.0f;
+    private bool finished = false;
+    private Coroutine countDown;
     // Start is called before the first frame update
     void Start()
     {
@@ -23,30 +24,30 @@ public class ElevatorController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (transform.position.y <= 0.5f) {
+        if (transform.position.y <= -2.87f) {
             targetPosition = new Vector3(startPosition.x, FinalStop, startPosition.z);
+            waitTime = 3.0f;
         }
-        // if (transform.position.y <= -0.6f) {
-        //     gameObject.SetActive(false);
-        // }
+        if (transform.position.y <= -7f) {
+            finished = true;
+        }
     }
 
     void OnTriggerEnter(Collider other)
     {
-        Debug.Log("collide");
         if ((other.CompareTag("Player") || other.CompareTag("PlayerBodyPart")) && !isMoving)
         {
             playerOnPlatform = true;
-            StartCoroutine(StartMovingAfterDelay());
+            countDown = StartCoroutine(StartMovingAfterDelay());
         }
     }
 
     void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") || other.CompareTag("PlayerBodyPart"))
         {
             playerOnPlatform = false;
-            StopAllCoroutines();
+            StopCoroutine(countDown);
         }
     }
 
@@ -55,7 +56,7 @@ public class ElevatorController : MonoBehaviour
  
         yield return new WaitForSeconds(waitTime);
 
-        if (playerOnPlatform)
+        if (playerOnPlatform && !finished)
         {
             StartCoroutine(MoveDown());
         }
@@ -65,12 +66,16 @@ public class ElevatorController : MonoBehaviour
     {
         isMoving = true;
 
-        while (Vector3.Distance(transform.position, targetPosition) > 0.1f)
+        while (Mathf.Abs(transform.position.y - targetPosition.y) > 0.01f)  // Check if difference is larger than a small threshold
         {
+            
+            // Move the object towards the target
             transform.position = Vector3.MoveTowards(transform.position, targetPosition, MovingSpeed * Time.deltaTime);
-            yield return null;
+            
+            yield return null; // Wait for the next frame
         }
 
+        // Set the final position to the exact target position
         transform.position = targetPosition;
 
         isMoving = false;
