@@ -1,0 +1,72 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ButtonController : MonoBehaviour
+{
+    private Animator animator;
+    public ButtonFunctions func = ButtonFunctions.NONE; 
+    private GameObject player;
+
+    public Vector3 TeleportTargetPosition;
+    public GameObject HiddenEnemy;
+    private Vector3 PlayerInitialPosition;
+
+    void Start()
+    {
+        animator = gameObject.GetComponent<Animator>();
+        player = GameObject.FindWithTag("Player");
+        PlayerInitialPosition = player.transform.localPosition;
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+  
+    }
+
+
+    void OnTriggerStay(Collider other) {
+        if(other.tag == "Player" || other.tag == "PlayerBodyPart") {
+            if (Input.GetKeyUp(KeyCode.E)) {
+                animator.SetBool("pressed", true);
+                PerformAction(func);
+            }else {
+                animator.SetBool("pressed", true);
+            }
+        }
+    }
+
+    void Teleport(Vector3 targetPosition) {
+        player.transform.localPosition = targetPosition;
+    }
+
+
+    void Summon() {
+        HiddenEnemy.SetActive(true);
+    }
+
+    void LoseHP () {
+        Controller c = player.GetComponent<Controller>();
+        c.HP = c.HP - 1.5f;
+    }
+
+    void PerformAction(ButtonFunctions f) {
+        if (f == ButtonFunctions.TELEPORT) {
+            TeleportTargetPosition = PlayerInitialPosition;
+            Teleport(TeleportTargetPosition);
+        } else if (f == ButtonFunctions.LOSE_HP) {
+            LoseHP();
+        }
+    }
+
+    public enum ButtonFunctions {
+        TELEPORT,
+        LOSE_HP,
+        DRAINAGE,
+        SUMMON,
+        NONE,
+        
+    }
+}

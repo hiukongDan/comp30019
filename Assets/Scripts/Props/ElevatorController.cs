@@ -13,12 +13,14 @@ public class ElevatorController : MonoBehaviour
     private bool playerOnPlatform = false;
     private float waitTime = 2.0f;
     private bool finished = false;
+    private bool stop = false;
     private Coroutine countDown;
     // Start is called before the first frame update
     void Start()
     {
         startPosition = transform.position;
         targetPosition = new Vector3(startPosition.x, FirstStop, startPosition.z);
+        stop = true;
     }
 
     // Update is called once per frame
@@ -27,13 +29,14 @@ public class ElevatorController : MonoBehaviour
         if (transform.position.y <= -2.87f) {
             targetPosition = new Vector3(startPosition.x, FinalStop, startPosition.z);
             waitTime = 3.0f;
+            stop = false;
         }
         if (transform.position.y <= -7f) {
             finished = true;
         }
     }
 
-    void OnTriggerEnter(Collider other)
+    void OnTriggerStay(Collider other)
     {
         if ((other.CompareTag("Player") || other.CompareTag("PlayerBodyPart")) && !isMoving)
         {
@@ -44,7 +47,7 @@ public class ElevatorController : MonoBehaviour
 
     void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player") || other.CompareTag("PlayerBodyPart"))
+        if (other.CompareTag("Player") || other.CompareTag("PlayerBodyPart") && stop)
         {
             playerOnPlatform = false;
             StopCoroutine(countDown);
