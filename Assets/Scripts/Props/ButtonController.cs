@@ -49,7 +49,12 @@ public class ButtonController : MonoBehaviour
 
     void LoseHP () {
         Controller c = player.GetComponent<Controller>();
-        c.HP = c.HP - 1.5f;
+        if (c.isInvulnerable == false) {
+            c.HP = c.HP - 1.5f;
+            StartCoroutine(c.Invulnerable());
+        }else {
+            return;
+        }   
     }
 
     void PerformAction(ButtonFunctions f) {
@@ -58,6 +63,8 @@ public class ButtonController : MonoBehaviour
             Teleport(TeleportTargetPosition);
         } else if (f == ButtonFunctions.LOSE_HP) {
             LoseHP();
+        } else if (f == ButtonFunctions.SUMMON) {
+            Summon();
         }
     }
 

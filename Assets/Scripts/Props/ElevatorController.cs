@@ -69,16 +69,14 @@ public class ElevatorController : MonoBehaviour
     {
         isMoving = true;
 
-        while (Mathf.Abs(transform.position.y - targetPosition.y) > 0.01f)  // Check if difference is larger than a small threshold
+        while (Mathf.Abs(transform.position.y - targetPosition.y) > 0.01f)
         {
             
-            // Move the object towards the target
             transform.position = Vector3.MoveTowards(transform.position, targetPosition, MovingSpeed * Time.deltaTime);
             
-            yield return null; // Wait for the next frame
+            yield return null; 
         }
 
-        // Set the final position to the exact target position
         transform.position = targetPosition;
 
         isMoving = false;
