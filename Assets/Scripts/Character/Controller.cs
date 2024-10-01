@@ -11,7 +11,7 @@ public class Controller : MonoBehaviour
     public float verticalInput;
     public float horizontalInput;
     public GameObject spore;
-    public MushroomStatus sporeType = MushroomStatus.INITIAL; 
+    public MushroomStatus sporeType {get; private set;}
     public Transform sporeSpawnPoint;
     public float sporeSpeed;
     private Vector3 currentPosition;
@@ -40,6 +40,16 @@ public class Controller : MonoBehaviour
     public UnityEvent changeSporeEvent;
     public UnityEvent changePotionEvent;
     public UnityEvent shootEvent;
+    public UnityEvent hpChangeEvent;
+    public UnityEvent playerDieEvent;
+
+    private float playWalkSoundTimestamp = 0;
+    [Tooltip("In seconds")]
+    public float playWalkSoundInterval = 1f;
+
+    public Material damageSwapMat;
+    [Tooltip("In seconds")]
+    public float damageSwapDuration=0.1f;
 
     void Start()
     {
@@ -50,6 +60,8 @@ public class Controller : MonoBehaviour
         origin = Resources.Load<Material>("Materials/Player/player");
         hyponosis = Resources.Load<Material>("Materials/Player/Hyponosis");
         inverse = Resources.Load<Material>("Materials/Player/inverse");
+
+        sporeType = MushroomStatus.INITIAL;
 
         // add audio 
         audioSource = player.GetComponent<AudioSource>();
@@ -147,12 +159,14 @@ public class Controller : MonoBehaviour
      // play walking audio clip
     void PlayWalkingSound()
     {
-        if (walkingSound != null && audioSource != null)
+        if (walkingSound != null && audioSource != null && playWalkSoundTimestamp + playWalkSoundInterval < Time.time)
         {
             audioSource.clip = walkingSound;
             audioSource.volume = 4f;
             audioSource.pitch = 0.8f;
             audioSource.Play();
+
+            playWalkSoundTimestamp = Time.time;
         }
     }
 
@@ -210,6 +224,20 @@ public class Controller : MonoBehaviour
         }
     }
 
+    public void UpdateHP(float newHP)
+    {
+        if (HP > newHP)
+        {
+            StartCoroutine(Invulnerable());
+        }
+        HP = newHP;
+        hpChangeEvent.Invoke();
+        if (HP <= 0)
+        {
+            playerDieEvent.Invoke();
+        }
+    }
+
     
     private void OnDrawGizmos()
     {
@@ -228,12 +256,29 @@ public class Controller : MonoBehaviour
     {
         // Make the player invulnerable
         isInvulnerable = true;
-
-        // Wait for the invulnerable time to pass
-        yield return new WaitForSeconds(invulnerableTime);
-
+        float timestamp = Time.time;
+        int swapTimes = Mathf.CeilToInt(invulnerableTime / damageSwapDuration / 2);
+        SkinnedMeshRenderer mr = transform.Find("player/player").GetComponent<SkinnedMeshRenderer>();
+        Material matOri = mr.material;
+        WaitForSeconds waitForSeconds = new WaitForSeconds(damageSwapDuration);
+        bool hasSetInvulnerable = false;
+        // swap mats
+        for (int i = 0; i < swapTimes; i++)
+        {
+            mr.material = damageSwapMat;
+            // check time
+            if (!hasSetInvulnerable && timestamp + invulnerableTime < Time.time) { isInvulnerable = false; hasSetInvulnerable = true; }
+            yield return waitForSeconds;
+            mr.material = matOri;
+            yield return waitForSeconds;
+            // check time
+            if (!hasSetInvulnerable && timestamp + invulnerableTime < Time.time) { isInvulnerable = false; hasSetInvulnerable = true; }
+        }
         // Make the player vulnerable again
-        isInvulnerable = false;
+        if (!hasSetInvulnerable)
+        {
+            isInvulnerable = false;
+        }
     }
 
 }

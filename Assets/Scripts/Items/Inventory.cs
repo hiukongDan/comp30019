@@ -4,12 +4,15 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 [CreateAssetMenu(fileName ="newInventory", menuName ="ItemData/Inventory")]
 public class Inventory : ScriptableObject
 {
     public Dictionary<PotionType, int> potions = new Dictionary<PotionType, int>();
     public Dictionary<IngredientType, int> ingredients = new Dictionary<IngredientType, int>();
+
+    public UnityEvent inventoryChangeEvent;
 
     public void AddIngredient(IngredientType ingredientType, int count)
     {
@@ -21,6 +24,7 @@ public class Inventory : ScriptableObject
                 Debug.Log("Ingredient: " + ingredient.Key + ", Quantity: " + ingredient.Value);
             }
         }
+        inventoryChangeEvent.Invoke();
     }
 
     public void AddPotion(PotionType potionType, int count)
@@ -29,11 +33,16 @@ public class Inventory : ScriptableObject
         {
             potions[potionType] += count;
         }
+        inventoryChangeEvent.Invoke();
     }
 
     public void ConsumeIngredient(IngredientType ingredientType, int amount)
     {
-        ingredients.TryAdd(ingredientType, -amount);
+        if (IsIngredientAvailable(ingredientType, amount))
+        {
+            ingredients[ingredientType] -= amount;
+            inventoryChangeEvent.Invoke();
+        }
     }
 
     /// <summary>
@@ -54,6 +63,7 @@ public class Inventory : ScriptableObject
                 }
             }
             AddPotion(data.type, amount);
+            inventoryChangeEvent.Invoke();
             return true;
         }
         else
@@ -64,7 +74,11 @@ public class Inventory : ScriptableObject
 
     public void ConsumePotion(PotionType potionType, int amount)
     {
-        potions.TryAdd(potionType, -amount);
+        if (IsPotionAvailable(potionType, amount))
+        {
+            potions[potionType] -= amount;
+            inventoryChangeEvent.Invoke();
+        }
     }
 
     public bool IsIngredientAvailable(IngredientType ingredient, int amount)

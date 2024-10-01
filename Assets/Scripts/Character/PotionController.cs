@@ -1,4 +1,5 @@
 
+using System;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
@@ -13,7 +14,6 @@ public class PotionController : MonoBehaviour
 
     public int currentSelection { get; private set; }
 
-    public UnityEvent consumePotionEvent;
     public UnityEvent selectPotionEvent;
     public UnityEvent tryUsingPotionFailEvent;
 
@@ -36,7 +36,6 @@ public class PotionController : MonoBehaviour
                     && inventory.potions.ElementAt(currentSelection).Value > 0)
                 {
                     inventory.ConsumePotion(inventory.potions.ElementAt(currentSelection).Key, 1);
-                    consumePotionEvent.Invoke();
                 } else
                 {
                     tryUsingPotionFailEvent.Invoke();

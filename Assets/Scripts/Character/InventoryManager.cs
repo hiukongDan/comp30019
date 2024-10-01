@@ -11,8 +11,6 @@ public class InventoryManager : MonoBehaviour
     public bool isDebug;
     public int ingredientCount;
 
-    public UnityEvent inventoryChangeEvent;
-
     // Start is called before the first frame update
     void Start()
     {
@@ -32,8 +30,6 @@ public class InventoryManager : MonoBehaviour
             DropItemProperty item = other.GetComponent<DropItemProperty>();
             inventory.AddIngredient(item.type, 1);
             Destroy(other.gameObject);
-
-            inventoryChangeEvent.Invoke();
         }
     }
 

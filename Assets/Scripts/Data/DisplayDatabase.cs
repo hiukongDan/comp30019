@@ -39,7 +39,7 @@ public class DisplayDatabase : MonoBehaviour
         { PotionType.ST_QUENTINS_ELIXIR, "St Quentins Elixir" },
         { PotionType.BAYLOCKS_ELIXIR, "Baylock's Elixir" },
         { PotionType.FREEZING_POTION, "Freezing Potion" },
-        { PotionType.FEAR_POTION, "Fear Potion (1)" },
+        { PotionType.FEAR_POTION, "Fear Potion" },
         { PotionType.TAUNT_POTION, "Taunt Potion" },
         { PotionType.HUNTER_POTION, "Hunter Potion" },
         { PotionType.FEAR_POTION_2, "Fear Potion (2)" }

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6eb4138623a55d478101ece49de843d, type: 3}
+  m_Name: GameHudDisplayData
+  m_EditorClassIdentifier: 
+  spores:
+  - type: 0
+    sprite: {fileID: 1758806522, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
+  - type: 1
+    sprite: {fileID: 2036147787, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
+  - type: 2
+    sprite: {fileID: -2055110944, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
+  - type: 3
+    sprite: {fileID: 804606196, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
+  potions:
+  - type: 0
+    sprite: {fileID: 1602709090, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
+  - type: 1
+    sprite: {fileID: 1659004046, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
+  - type: 4
+    sprite: {fileID: 992485974, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
+  - type: 5
+    sprite: {fileID: 1471115875, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
+  - type: 2
+    sprite: {fileID: -2068218932, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
+  - type: 3
+    sprite: {fileID: 74131473, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
+  hearts:
+  - {fileID: -2019977840, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
+  - {fileID: -199992061, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
