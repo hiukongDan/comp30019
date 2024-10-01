@@ -1,15 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class InventoryManager : MonoBehaviour
 {
-
     public Inventory inventory;
 
     [Header("Debug")]
     public bool isDebug;
     public int ingredientCount;
+
+    public UnityEvent inventoryChangeEvent;
 
     // Start is called before the first frame update
     void Start()
@@ -23,11 +25,17 @@ public class InventoryManager : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnTriggerEnter(Collider other)
     {
-        
+        if (other.tag == "item")
+        {
+            DropItemProperty item = other.GetComponent<DropItemProperty>();
+            inventory.AddIngredient(item.type, 1);
+            Destroy(other.gameObject);
+
+            inventoryChangeEvent.Invoke();
+        }
     }
 
-    
+
 }

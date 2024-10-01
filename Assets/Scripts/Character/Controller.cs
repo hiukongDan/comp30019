@@ -79,8 +79,9 @@ public class Controller : MonoBehaviour
     void Update()
     {
 
-        bool isAnyKeyPressed = inputController.GetAxis(InputAxis.Horizontal) != 0 ||
-                          inputController.GetAxis(InputAxis.Vertical) != 0;
+        bool isAnyKeyPressed = inputController.currentInputLayer==InputController.InputLayerType.PLAY_LAYER 
+                        && (inputController.GetAxis(InputAxis.Horizontal) != 0 
+                            || inputController.GetAxis(InputAxis.Vertical) != 0);
 
 
         if (animator != null)
