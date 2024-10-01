@@ -13,6 +13,8 @@ public class InteractionHint : MonoBehaviour
     public UnityEvent interactionEvent;
     public UnityEvent returnEvent;
 
+    private bool isInteracted;
+
     private InputController inputController;
     private GameHUD gameHUD;
 
@@ -58,15 +60,20 @@ public class InteractionHint : MonoBehaviour
 
     IEnumerator doListenToPlayerKey()
     {
+        isInteracted = false;
         while(true)
         {
             if (inputController.currentInputLayer == InputController.InputLayerType.PLAY_LAYER
+            && !isInteracted
             && inputController.GetKeyDown(interactAction))
             {
                 interactionEvent.Invoke();
+                isInteracted = true;
             } else if(inputController.currentInputLayer != InputController.InputLayerType.PLAY_LAYER
+            && isInteracted
             && inputController.GetKeyDown(returnAction))
             {
+                isInteracted = false;
                 returnEvent.Invoke();
             }
             yield return null;

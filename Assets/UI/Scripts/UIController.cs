@@ -16,7 +16,8 @@ public class UIController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (inputController.GetKeyDown(InputAction.PAUSE))
+        if (inputController.currentInputLayer == InputController.InputLayerType.PLAY_LAYER 
+            && inputController.GetKeyDown(InputAction.PAUSE))
         {
             pauseMenu?.SendMessage("OnPauseGame");
         }
