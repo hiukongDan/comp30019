@@ -14,6 +14,8 @@ public class ElevatorController : MonoBehaviour
     private float waitTime = 2.0f;
     private bool finished = false;
     private Coroutine countDown;
+
+    public GameObject bridge;
     // Start is called before the first frame update
     void Start()
     {
@@ -31,6 +33,7 @@ public class ElevatorController : MonoBehaviour
         }
         if (transform.position.y <= -7f) {
             finished = true;
+            bridge.SetActive(true);
         }
     }
 

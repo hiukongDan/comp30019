@@ -100,7 +100,6 @@ public class WarroirController : MonoBehaviour
         if (other.tag == "projectile") {
             MushroomStatus sporeTypeCollision = other.gameObject.GetComponent<MovingForward>().SporeType;
             // play hit mushroom sound
-            SoundManager.Instance.PlayHitMushroomSound();
             Affected();
             
         }
