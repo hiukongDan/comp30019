@@ -29,7 +29,7 @@ public class ElevatorController : MonoBehaviour
         if (transform.position.y <= -2.87f) {
             targetPosition = new Vector3(startPosition.x, FinalStop, startPosition.z);
             waitTime = 3.0f;
-            stop = false;
+            countDown = StartCoroutine(StartMovingAfterDelay());
         }
         if (transform.position.y <= -7f) {
             finished = true;
@@ -47,7 +47,7 @@ public class ElevatorController : MonoBehaviour
 
     void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player") || other.CompareTag("PlayerBodyPart") && stop)
+        if (other.CompareTag("Player") || other.CompareTag("PlayerBodyPart"))
         {
             playerOnPlatform = false;
             StopCoroutine(countDown);
