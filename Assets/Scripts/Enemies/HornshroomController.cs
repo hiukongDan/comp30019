@@ -45,7 +45,6 @@ public class HornshroomController : MonoBehaviour
         animator = gameObject.GetComponent<Animator>();
         GameObject player = GameObject.FindWithTag("Player");
         c = player.GetComponent<Controller>();
-        Debug.Log(c);
 
         // Load hit mushroom sound and audio source setup
         audioSource = GetComponent<AudioSource>();
