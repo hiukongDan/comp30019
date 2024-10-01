@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using ExtremeExperiments;
+using UnityEngine.Events;
 
 public class Controller : MonoBehaviour
 {
@@ -35,6 +36,10 @@ public class Controller : MonoBehaviour
     private AudioSource sporeAudioSource;
 
     private InputController inputController;
+
+    public UnityEvent changeSporeEvent;
+    public UnityEvent changePotionEvent;
+    public UnityEvent shootEvent;
 
     void Start()
     {
@@ -103,15 +108,18 @@ public class Controller : MonoBehaviour
         {
             sporeType = (MushroomStatus)(((int)sporeType - 1 + (int)MushroomStatus.TOTAL) % (int)MushroomStatus.TOTAL);
             changeCharacterMaterial(sporeType);
+            changeSporeEvent.Invoke();
         } else if(inputController.GetKeyDown(InputAction.CHANGE_SPORE_RIGHT))
         {
             sporeType = (MushroomStatus)(((int)sporeType + 1) % (int)MushroomStatus.TOTAL);
             changeCharacterMaterial(sporeType);
+            changeSporeEvent.Invoke();
         }
         
         if (inputController.GetKeyDown(InputAction.FIRE))
         {
             SpawnSpore();
+            shootEvent.Invoke();
         }
     }
 

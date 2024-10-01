@@ -11,8 +11,9 @@ public class GameHUD : MonoBehaviour
     private TMP_Text m_hint;
     private TMP_Text m_keyHint;
     private Transform m_HP;
-    private Transform m_potion;
-    private Transform m_spore;
+    private Transform m_item;
+    //private Transform m_potion;
+    //private Transform m_spore;
 
     private InputController inputController;
     public string keyColorTag { get; private set; }
@@ -29,8 +30,9 @@ public class GameHUD : MonoBehaviour
         m_hint = transform.Find("Active/Hint").GetComponent<TMP_Text>();
         m_keyHint = transform.Find("Active/KeyHint").GetComponent<TMP_Text>();
         m_HP = transform.Find("Active/HP");
-        m_potion = transform.Find("Active/Item/Potion");
-        m_spore = transform.Find("Active/Item/Spore");
+        m_item = transform.Find("Active/Item");
+        //m_potion = transform.Find("Active/Item/Potion");
+        //m_spore = transform.Find("Active/Item/Spore");
 
         keyColorTag = $"<color=#{keyColor.ToHexString()}>";
 
@@ -115,8 +117,9 @@ public class GameHUD : MonoBehaviour
     void setStatusDisplayActive(bool active)
     {
         m_HP.gameObject.SetActive(active);
-        m_potion.gameObject.SetActive(active);
-        m_spore.gameObject.SetActive(active);
+        m_item.gameObject.SetActive(active);
+        //m_potion.gameObject.SetActive(active);
+        //m_spore.gameObject.SetActive(active);
     }
 
     
