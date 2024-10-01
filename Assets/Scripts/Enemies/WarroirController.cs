@@ -39,6 +39,7 @@ public class WarroirController : MonoBehaviour
     private int n_num = 0;
     private const int i_limit = 3;
     private int i_num = 0;
+    private MushroomStatus sporeTypeCollision = MushroomStatus.INITIAL;
 
     
     void Start()
@@ -94,61 +95,50 @@ public class WarroirController : MonoBehaviour
 
     void OnTriggerEnter(Collider other) {
         if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
-            if (c.isInvulnerable == false) {
-                c.HP = c.HP - atk;
-                StartCoroutine(c.Invulnerable());
-            }else {
-                return;
-            }    
+            c.UpdateHP(c.HP-atk);  
         }
         if (other.tag == "projectile") {
-            MushroomStatus sporeType = other.gameObject.GetComponent<MovingForward>().SporeType;
+            MushroomStatus sporeTypeCollision = other.gameObject.GetComponent<MovingForward>().SporeType;
             // play hit mushroom sound
             SoundManager.Instance.PlayHitMushroomSound();
-            if (sporeType == MushroomStatus.INITIAL) {
-                if (status == MushroomStatus.INITIAL) {
-                    if (o_num < o_limit) {
-                        DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.WARRIOR_SPORE);
-                        o_num += 1;
-                    }
-                } else if (status == MushroomStatus.HYPNOSIS) {
-                    if (h_num < h_limit) {
-                        DropItem.SetUpDropItem(tardiness, gameObject, ItemSpore, IngredientType.TARDINESS);
-                        h_num += 1;
-                    }
-                } else if (status == MushroomStatus.NOURISHMENT) {
-                    if (n_num < n_limit) {
-                        DropItem.SetUpDropItem(anger, gameObject, ItemSpore, IngredientType.ANGER);
-                        n_num += 1;
-                    } 
-                } else if (status == MushroomStatus.INVERSE) {
-                    if (i_num < i_limit) {
-                        DropItem.SetUpDropItem(deserter, gameObject, ItemSpore, IngredientType.DESERTER);
-                        i_num += 1;
-                    }      
-                }
-            } else if (sporeType == MushroomStatus.NOURISHMENT) {
-                status = MushroomStatus.NOURISHMENT;
-                atk = atk*2;
-            } else if (sporeType == MushroomStatus.HYPNOSIS) {
-                status = MushroomStatus.HYPNOSIS;
-                speed = speed/2;
-            } else if (sporeType == MushroomStatus.INVERSE) {
-                status = MushroomStatus.INVERSE;
-                atk = atk/2;
-            }
+            Affected();
+            
         }
         
     }
 
-    void OnTriggerStay(Collider other) {
-        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
-            if (c.isInvulnerable == false) {
-                c.HP = c.HP - atk;
-                StartCoroutine(c.Invulnerable());
-            }else {
-                return;
-            }    
+    void Affected() {
+        if (sporeTypeCollision == MushroomStatus.INITIAL) {
+            if (status == MushroomStatus.INITIAL) {
+                if (o_num < o_limit) {
+                    DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.WARRIOR_SPORE);
+                    o_num += 1;
+                }
+            } else if (status == MushroomStatus.HYPNOSIS) {
+                if (h_num < h_limit) {
+                    DropItem.SetUpDropItem(tardiness, gameObject, ItemSpore, IngredientType.TARDINESS);
+                    h_num += 1;
+                }
+            } else if (status == MushroomStatus.NOURISHMENT) {
+                if (n_num < n_limit) {
+                    DropItem.SetUpDropItem(anger, gameObject, ItemSpore, IngredientType.ANGER);
+                    n_num += 1;
+                } 
+            } else if (status == MushroomStatus.INVERSE) {
+                if (i_num < i_limit) {
+                    DropItem.SetUpDropItem(deserter, gameObject, ItemSpore, IngredientType.DESERTER);
+                    i_num += 1;
+                }      
+            }
+        } else if (sporeTypeCollision == MushroomStatus.NOURISHMENT) {
+            status = MushroomStatus.NOURISHMENT;
+            atk = atk*2;
+        } else if (sporeTypeCollision == MushroomStatus.HYPNOSIS) {
+            status = MushroomStatus.HYPNOSIS;
+            speed = speed/2;
+        } else if (sporeTypeCollision == MushroomStatus.INVERSE) {
+            status = MushroomStatus.INVERSE;
+            atk = atk/2;
         }
     }
 

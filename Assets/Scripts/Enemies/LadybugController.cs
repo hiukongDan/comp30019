@@ -145,20 +145,30 @@ public class LadybugController : MonoBehaviour
     // check collision
     void OnTriggerEnter(Collider other) {
         if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
-            if (c.isInvulnerable == false) {
-                c.HP = c.HP - atk;
-                StartCoroutine(c.Invulnerable());
-            }else {
-                return;
-            }    
+            c.UpdateHP(c.HP-atk);
         }
         if(other.CompareTag("projectile")) {
             sporeTypeCollision = other.gameObject.GetComponent<MovingForward>().SporeType;
             
             // play hit sound
             PlayHitMushroomSound();
+            Affected();
         }
 
+        
+    }
+
+    // play hitsound
+    void PlayHitMushroomSound()
+    {
+        if (hitMushroomSound != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(hitMushroomSound);  
+        }
+    }
+
+
+    void Affected() {
         if (sporeTypeCollision == MushroomStatus.INITIAL) {
             if (status == MushroomStatus.INITIAL) {
                 if (o_num < o_limit) {
@@ -186,26 +196,6 @@ public class LadybugController : MonoBehaviour
         } else if (sporeTypeCollision == MushroomStatus.INVERSE) {
             status = MushroomStatus.INVERSE;
             speed = speed / 2;
-        }
-    }
-
-    // play hitsound
-    void PlayHitMushroomSound()
-    {
-        if (hitMushroomSound != null && audioSource != null)
-        {
-            audioSource.PlayOneShot(hitMushroomSound);  
-        }
-    }
-
-    void OnTriggerStay(Collider other) {
-        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
-            if (c.isInvulnerable == false) {
-                c.HP = c.HP - atk;
-                StartCoroutine(c.Invulnerable());
-            }else {
-                return;
-            }    
         }
     }
 }

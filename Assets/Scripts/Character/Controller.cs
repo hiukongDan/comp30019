@@ -254,7 +254,7 @@ public class Controller : MonoBehaviour
 
     public IEnumerator Invulnerable()
     {
-        // Make the player invulnerable
+
         isInvulnerable = true;
         float timestamp = Time.time;
         int swapTimes = Mathf.CeilToInt(invulnerableTime / damageSwapDuration / 2);
@@ -274,7 +274,7 @@ public class Controller : MonoBehaviour
             // check time
             if (!hasSetInvulnerable && timestamp + invulnerableTime < Time.time) { isInvulnerable = false; hasSetInvulnerable = true; }
         }
-        // Make the player vulnerable again
+
         if (!hasSetInvulnerable)
         {
             isInvulnerable = false;

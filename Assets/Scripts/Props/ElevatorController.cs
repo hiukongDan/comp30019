@@ -13,14 +13,12 @@ public class ElevatorController : MonoBehaviour
     private bool playerOnPlatform = false;
     private float waitTime = 2.0f;
     private bool finished = false;
-    private bool stop = false;
     private Coroutine countDown;
     // Start is called before the first frame update
     void Start()
     {
         startPosition = transform.position;
         targetPosition = new Vector3(startPosition.x, FirstStop, startPosition.z);
-        stop = true;
     }
 
     // Update is called once per frame

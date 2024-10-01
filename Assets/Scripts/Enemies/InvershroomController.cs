@@ -63,12 +63,7 @@ public class InvershroomController : MonoBehaviour
 
     void OnTriggerEnter(Collider other) {
         if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
-            if (c.isInvulnerable == false) {
-                c.HP = c.HP - atk;
-                StartCoroutine(c.Invulnerable());
-            }else {
-                return;
-            }    
+            c.UpdateHP(c.HP-atk); 
         }
         
         if(other.CompareTag("projectile")) {
@@ -76,8 +71,23 @@ public class InvershroomController : MonoBehaviour
 
             // Play hit mushroom sound effect
             PlayHitMushroomSound();
+            Affected();
         }
 
+        
+    }
+
+    // Play hit mushroom sound effect
+    void PlayHitMushroomSound()
+    {
+        if (hitMushroomSound != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(hitMushroomSound);
+        }
+    }
+
+
+    void Affected() {
         if (sporeTypeCollision == MushroomStatus.INITIAL) {
             if (status == MushroomStatus.INITIAL) {
                 DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.INVERSHROOM_SPORE);
@@ -98,26 +108,6 @@ public class InvershroomController : MonoBehaviour
             status = MushroomStatus.HYPNOSIS;
         } else if (sporeTypeCollision == MushroomStatus.INVERSE) {
             status = MushroomStatus.INVERSE;
-        }
-    }
-
-    // Play hit mushroom sound effect
-    void PlayHitMushroomSound()
-    {
-        if (hitMushroomSound != null && audioSource != null)
-        {
-            audioSource.PlayOneShot(hitMushroomSound);
-        }
-    }
-
-    void OnTriggerStay(Collider other) {
-        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
-            if (c.isInvulnerable == false) {
-                c.HP = c.HP - atk;
-                StartCoroutine(c.Invulnerable());
-            }else {
-                return;
-            }    
         }
     }
 }

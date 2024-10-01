@@ -64,20 +64,30 @@ public class CerebralController : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
-            if (c.isInvulnerable == false) {
-                c.HP = c.HP - atk;
-                StartCoroutine(c.Invulnerable());
-            }else {
-                return;
-            }    
+            c.UpdateHP(c.HP-atk);  
         }
         if (other.CompareTag("projectile"))
         {
             sporeTypeCollision = other.gameObject.GetComponent<MovingForward>().SporeType;
             //play hit sound
             PlayHitMushroomSound();
+            Affected();
         }
 
+        
+    }
+
+    // play hit sound
+    void PlayHitMushroomSound()
+    {
+        if (hitMushroomSound != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(hitMushroomSound);  
+        }
+    }
+
+
+    void Affected() {
         if (sporeTypeCollision == MushroomStatus.INITIAL)
         {
             if (status == MushroomStatus.INITIAL)
@@ -116,26 +126,6 @@ public class CerebralController : MonoBehaviour
         else if (sporeTypeCollision == MushroomStatus.INVERSE)
         {
             status = MushroomStatus.INVERSE;
-        }
-    }
-
-    // play hit sound
-    void PlayHitMushroomSound()
-    {
-        if (hitMushroomSound != null && audioSource != null)
-        {
-            audioSource.PlayOneShot(hitMushroomSound);  
-        }
-    }
-
-    void OnTriggerStay(Collider other) {
-        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
-            if (c.isInvulnerable == false) {
-                c.HP = c.HP - atk;
-                StartCoroutine(c.Invulnerable());
-            }else {
-                return;
-            }    
         }
     }
 }

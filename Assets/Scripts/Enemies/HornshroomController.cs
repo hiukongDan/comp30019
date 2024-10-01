@@ -44,7 +44,8 @@ public class HornshroomController : MonoBehaviour
         debris = Resources.Load<Material>("Materials/Spores/Inverse_spore");
         animator = gameObject.GetComponent<Animator>();
         GameObject player = GameObject.FindWithTag("Player");
-        c = GetComponent<Controller>();
+        c = player.GetComponent<Controller>();
+        Debug.Log(c);
 
         // Load hit mushroom sound and audio source setup
         audioSource = GetComponent<AudioSource>();
@@ -72,12 +73,7 @@ public class HornshroomController : MonoBehaviour
 
     void OnTriggerEnter(Collider other) {
         if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
-            if (c.isInvulnerable == false) {
-                c.HP = c.HP - atk;
-                StartCoroutine(c.Invulnerable());
-            }else {
-                return;
-            }    
+            c.UpdateHP(c.HP-atk);
         }
         
         if(other.CompareTag("projectile")) {
@@ -85,8 +81,23 @@ public class HornshroomController : MonoBehaviour
             
             // Play hit mushroom sound effect
             PlayHitMushroomSound();
+            Affected();
         }
 
+        
+    }
+
+
+    // Play hit mushroom sound effect
+    void PlayHitMushroomSound()
+    {
+        if (hitMushroomSound != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(hitMushroomSound);
+        }
+    }
+
+    void Affected() {
         if (sporeTypeCollision == MushroomStatus.INITIAL) {
             if (status == MushroomStatus.INITIAL) {
                 if (o_num < o_limit) {
@@ -117,26 +128,6 @@ public class HornshroomController : MonoBehaviour
             status = MushroomStatus.INVERSE;
             gameObject.SetActive(false);
             replacement.SetActive(true);
-        }
-    }
-
-    void OnTriggerStay(Collider other) {
-        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
-            if (c.isInvulnerable == false) {
-                c.HP = c.HP - atk;
-                StartCoroutine(c.Invulnerable());
-            }else {
-                return;
-            }    
-        }
-    }
-
-    // Play hit mushroom sound effect
-    void PlayHitMushroomSound()
-    {
-        if (hitMushroomSound != null && audioSource != null)
-        {
-            audioSource.PlayOneShot(hitMushroomSound);
         }
     }
 }
