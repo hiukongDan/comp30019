@@ -1309,7 +1309,7 @@ ParticleSystem:
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
-        key1: {r: 1, g: 0.43617105, b: 0, a: 1}
+        key1: {r: 1, g: 0.18227172, b: 0, a: 1}
         key2: {r: 0, g: 0, b: 0, a: 1}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -4888,10 +4888,55 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: f34fa141b4527514996cdd63b9b808e6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3307592485428860162}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f34fa141b4527514996cdd63b9b808e6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1873723774297473563}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f34fa141b4527514996cdd63b9b808e6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4247986796554459568}
   m_SourcePrefab: {fileID: 100100000, guid: f34fa141b4527514996cdd63b9b808e6, type: 3}
 --- !u!4 &3500267299933140521 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f34fa141b4527514996cdd63b9b808e6, type: 3}
   m_PrefabInstance: {fileID: 3970428765704769986}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4312375026048199827 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f34fa141b4527514996cdd63b9b808e6, type: 3}
+  m_PrefabInstance: {fileID: 3970428765704769986}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1873723774297473563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4312375026048199827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeaf4ea158f41f045a27e37b3dd54046, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  particleSystem: {fileID: 9001938514658838564}
+--- !u!135 &4247986796554459568
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4312375026048199827}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.2
+  m_Center: {x: -0.00066849816, y: 0.00010387785, z: 0.0012310835}

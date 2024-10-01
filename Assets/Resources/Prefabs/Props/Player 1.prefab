@@ -167,6 +167,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 924972821879217997}
+  - component: {fileID: 7029163866005156028}
   m_Layer: 0
   m_Name: lft_leg
   m_TagString: PlayerBodyPart
@@ -189,6 +190,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8961695683710759549}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &7029163866005156028
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2842208642214118972}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.02
+  m_Height: 0.13
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.07, z: 0}
 --- !u!1 &3117157994494273054
 GameObject:
   m_ObjectHideFlags: 0
@@ -236,7 +260,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -405,6 +429,9 @@ MonoBehaviour:
   inventory: {fileID: 11400000, guid: 1f0df2b28d9e4d0448058acc998d95c7, type: 2}
   isDebug: 1
   ingredientCount: 2
+  inventoryChangeEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!54 &5046884420986901401
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -447,14 +474,14 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.4
   m_Height: 1.8
   m_Direction: 1
-  m_Center: {x: 0, y: 0.6, z: 0}
+  m_Center: {x: 0, y: 0.7, z: 0}
 --- !u!1 &3981312040292819068
 GameObject:
   m_ObjectHideFlags: 0
@@ -545,6 +572,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4732426556838561685}
+  - component: {fileID: 8753228591964509571}
   m_Layer: 0
   m_Name: rgt_leg
   m_TagString: PlayerBodyPart
@@ -567,6 +595,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7884957299698889430}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &8753228591964509571
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4368205384001067140}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.02
+  m_Height: 0.1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.08, z: 0}
 --- !u!1 &4987166088065885403
 GameObject:
   m_ObjectHideFlags: 0
@@ -798,6 +849,15 @@ MonoBehaviour:
   isInvulnerable: 0
   player: {fileID: 3953746769941537398}
   playerInside: {fileID: 133021282881563070}
+  changeSporeEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  changePotionEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  shootEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &7777682884231732352
 GameObject:
   m_ObjectHideFlags: 0
