@@ -4918,7 +4918,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aeaf4ea158f41f045a27e37b3dd54046, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  particleSystem: {fileID: 9001938514658838564}
+  fire: {fileID: 1731334131643024487}
+  triggered: 0
 --- !u!135 &4247986796554459568
 SphereCollider:
   m_ObjectHideFlags: 0
