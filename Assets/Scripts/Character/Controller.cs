@@ -30,10 +30,10 @@ public class Controller : MonoBehaviour
     private Material hyponosis;
     private Material inverse;
 
-    private AudioSource audioSource;  
+    public AudioSource audioSource { get; private set; }
+    public AudioSource sporeAudioSource { get; private set; }
     private AudioClip walkingSound;
     private AudioClip sporeShootingSound;
-    private AudioSource sporeAudioSource;
 
     private InputController inputController;
 
