@@ -35,35 +35,37 @@ public class CameraTargetConstraint : MonoBehaviour
 
     void Update()
     {
-
-        Vector3 playerInput = new Vector3(inputController.GetAxis(InputAxis.R_Horizontal), 0, inputController.GetAxis(InputAxis.R_Vertical));
-        Vector3 playerMovementIntent = new Vector3(inputController.GetAxis(InputAxis.Horizontal), 0, inputController.GetAxis(InputAxis.Vertical));
-        Vector3 camDir = currentCamera.transform.forward;
-        Vector3 transformCenter = transform.position + offset;
-
-        Vector3 newPlaneForward = currentCamera.transform.up;
-        Vector3 newPlaneUp = -camDir;
-
-        // if player not moving and start looking around
-        if (playerMovementIntent.magnitude < controllerDeadZone && playerInput.magnitude > controllerDeadZone
-            && currentCamera != null && camDir.magnitude > 0)
+        if (inputController.currentInputLayer == InputController.InputLayerType.PLAY_LAYER)
         {
-            Vector3 moveDelta = (Vector3)(Matrix4x4.Rotate(Quaternion.LookRotation(newPlaneForward, newPlaneUp)) * playerInput)
-                * Time.deltaTime * speed;
+            Vector3 playerInput = new Vector3(inputController.GetAxis(InputAxis.R_Horizontal), 0, inputController.GetAxis(InputAxis.R_Vertical));
+            Vector3 playerMovementIntent = new Vector3(inputController.GetAxis(InputAxis.Horizontal), 0, inputController.GetAxis(InputAxis.Vertical));
+            Vector3 camDir = currentCamera.transform.forward;
+            Vector3 transformCenter = transform.position + offset;
 
-            Vector3 newTargetPos = transformCenter + Vector3.ClampMagnitude(m_targetPos + moveDelta - transformCenter, radius2);
-            Vector3 newTargetDir = (newTargetPos - currentCamera.transform.position).normalized;
-            // Debug.Log(Vector3.Dot(newTargetDir, Vector3.down));
-            if (Vector3.Dot(newTargetDir, Vector3.down) < 1 - angleDeadZone)
+            Vector3 newPlaneForward = currentCamera.transform.up;
+            Vector3 newPlaneUp = -camDir;
+
+            // if player not moving and start looking around
+            if (playerMovementIntent.magnitude < controllerDeadZone && playerInput.magnitude > controllerDeadZone
+                && currentCamera != null && camDir.magnitude > 0)
             {
-                m_targetPos = newTargetPos;
+                Vector3 moveDelta = (Vector3)(Matrix4x4.Rotate(Quaternion.LookRotation(newPlaneForward, newPlaneUp)) * playerInput)
+                    * Time.deltaTime * speed;
+
+                Vector3 newTargetPos = transformCenter + Vector3.ClampMagnitude(m_targetPos + moveDelta - transformCenter, radius2);
+                Vector3 newTargetDir = (newTargetPos - currentCamera.transform.position).normalized;
+                // Debug.Log(Vector3.Dot(newTargetDir, Vector3.down));
+                if (Vector3.Dot(newTargetDir, Vector3.down) < 1 - angleDeadZone)
+                {
+                    m_targetPos = newTargetPos;
+                }
             }
-        }
-        // if player not looking around then set target to origin
-        else
-        {
-            // m_targetPos = Vector3.Lerp(m_targetPos, transform.position + offset, fallbackSmoothness);
-            m_targetPos = transformCenter;
+            // if player not looking around then set target to origin
+            else
+            {
+                // m_targetPos = Vector3.Lerp(m_targetPos, transform.position + offset, fallbackSmoothness);
+                m_targetPos = transformCenter;
+            }
         }
     }
 

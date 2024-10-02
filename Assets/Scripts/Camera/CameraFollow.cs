@@ -17,10 +17,6 @@ public class CameraFollow : MonoBehaviour, ICameraEventListener
 
     private Quaternion m_targetRotation;
 
-
-
-
-
     // Start is called before the first frame update
     void Start()
     {

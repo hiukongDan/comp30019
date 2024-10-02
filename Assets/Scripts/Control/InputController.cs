@@ -135,6 +135,14 @@ public class InputController : MonoBehaviour
         currentProfile = initProfile;
     }
 
+    private void OnApplicationFocus(bool focus)
+    {
+        if (focus)
+        {
+            toggleCursorVisibility();
+        }
+    }
+
     public bool GetKey(InputAction action)
     {
         if (enableInput && InputLayerDict[currentInputLayer].ContainsAction(action))
@@ -186,6 +194,23 @@ public class InputController : MonoBehaviour
     {
         currentInputLayer = layer;
         switchInputLayerEvent.Invoke();
+
+        toggleCursorVisibility();
+    }
+
+    private void toggleCursorVisibility()
+    {
+        // cursor visibility
+        if (currentInputLayer == InputLayerType.PLAY_LAYER)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
     }
 
     public static InputController GetInstance()

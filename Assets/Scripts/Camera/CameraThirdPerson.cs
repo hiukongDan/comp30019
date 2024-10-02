@@ -44,13 +44,11 @@ public class CameraThirdPerson : MonoBehaviour
 
         _rotation = followRotation;
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
     }
 
     private void OnEnable()
     {
-        Cursor.visible = false;
+        
     }
 
     // Update is called once per frame

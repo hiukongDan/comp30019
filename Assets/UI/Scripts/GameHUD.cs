@@ -126,6 +126,5 @@ public class GameHUD : MonoBehaviour
         m_item.gameObject.SetActive(active);
     }
 
-    
-    
+
 }
