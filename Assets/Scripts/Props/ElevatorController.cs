@@ -6,7 +6,7 @@ public class ElevatorController : MonoBehaviour
 {   
     private float FirstStop = -2.87f;
     private float FinalStop = -7.75f;
-    private float MovingSpeed = 0.8f;
+    private float MovingSpeed = 0.08f;
     private Vector3 startPosition;
     private Vector3 targetPosition;
 
