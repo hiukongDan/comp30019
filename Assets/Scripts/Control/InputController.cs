@@ -24,6 +24,7 @@ public class InputController : MonoBehaviour
         UI_LAYER,
         WORKBENCH_LAYER,
         WALLNOTE_LAYER,
+        INVENTORY_LAYER,
 
         TOTAL_COUNT,
     }

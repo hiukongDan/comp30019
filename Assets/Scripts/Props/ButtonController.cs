@@ -14,6 +14,8 @@ public class ButtonController : MonoBehaviour
 
     private InputController inputController;
 
+    public float loseHpAmount = 0.5f;
+
     void Start()
     {
         animator = gameObject.GetComponent<Animator>();
@@ -56,8 +58,7 @@ public class ButtonController : MonoBehaviour
     void LoseHP () {
         Controller c = player.GetComponent<Controller>();
         if (c.isInvulnerable == false) {
-            c.HP = c.HP - 1.5f;
-            StartCoroutine(c.Invulnerable());
+            c.UpdateHP(c.HP - loseHpAmount);
         }else {
             return;
         }   

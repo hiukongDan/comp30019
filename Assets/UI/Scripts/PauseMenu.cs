@@ -44,7 +44,12 @@ public class PauseMenu : CommandMenu
 
     public void OnRestartPress()
     {
+        //_updateHintMessage("NEW Pressed");
+        _updateHintMessage("Loading...");
 
+        SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().name);
+        _updateInteractable("All", false);
+        inputController.OnSwitchInputLayer(InputController.InputLayerType.PLAY_LAYER);
     }
 
     public void OnSettingsEnter()

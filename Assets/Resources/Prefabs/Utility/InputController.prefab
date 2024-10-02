@@ -57,6 +57,10 @@ MonoBehaviour:
     layer: {fileID: 11400000, guid: 39328305aaeae96468374f18604dce41, type: 2}
   - type: 2
     layer: {fileID: 11400000, guid: 39328305aaeae96468374f18604dce41, type: 2}
+  - type: 3
+    layer: {fileID: 11400000, guid: 39328305aaeae96468374f18604dce41, type: 2}
+  - type: 4
+    layer: {fileID: 11400000, guid: 39328305aaeae96468374f18604dce41, type: 2}
   initProfile: 0
   initLayer: 0
   enableInputEvent:

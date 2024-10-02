@@ -31,6 +31,8 @@ MonoBehaviour:
     key: 122
   - action: 8
     key: 120
+  - action: 11
+    key: 98
   - action: 9
     key: 9
   - action: 10
@@ -60,3 +62,4 @@ MonoBehaviour:
     axisName: Mouse X axis
   - axis: 3
     axisName: Mouse Y axis
+  actionAxes: []

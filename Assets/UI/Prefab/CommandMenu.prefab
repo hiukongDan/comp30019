@@ -609,6 +609,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   menuMusic: {fileID: 0}
   buttonClickSound: {fileID: 0}
+  level1Dialog: {fileID: 0}
 --- !u!1 &5571453357304982963
 GameObject:
   m_ObjectHideFlags: 0
@@ -662,6 +663,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   layerType: 1
+  initButtonIndex: 0
 --- !u!1 &5973754647247274150
 GameObject:
   m_ObjectHideFlags: 0

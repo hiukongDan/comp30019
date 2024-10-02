@@ -11,7 +11,7 @@ public enum InputAction
     CHANGE_SPORE_RIGHT,
     PAUSE,
     ZOOM,
-    ACTION_1,
+    OPEN_INVENTORY,
     ACTION_2,
     ACTION_3,
     ACTION_4,
