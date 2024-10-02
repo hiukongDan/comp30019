@@ -4,25 +4,27 @@ using UnityEngine;
 
 public class Candle : MonoBehaviour
 {
-    public ParticleSystem particleSystem;
+    private ParticleSystem particleSystem;
+    public GameObject fire;
     public bool triggered = false;  
 
 
     private void Start()
     {   
-
+        
+        particleSystem = fire.GetComponent<ParticleSystem>(); 
         particleSystem.Stop();
     }
 
 
-    // private void OnTriggerEnter(Collider other)
-    // {
-    //     if (other.CompareTag("Player") || other.CompareTag("PlayerBodyPart"))  
-    //     {
-    //         particleSystem.Play();
-    //         triggered = true;
-    //     }
-    // }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player") || other.CompareTag("PlayerBodyPart"))  
+        {
+            particleSystem.Play();
+            triggered = true;
+        }
+    }
 
  
     private void OnTriggerExit(Collider other)
@@ -31,14 +33,6 @@ public class Candle : MonoBehaviour
         {
             particleSystem.Stop(); 
             triggered = false;
-        }
-    }
-
-    private void OnTriggerStay(Collider other) {
-        if (other.CompareTag("Player") || other.CompareTag("PlayerBodyPart"))  
-        {
-            particleSystem.Play();
-            triggered = true;
         }
     }
 

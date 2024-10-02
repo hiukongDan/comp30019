@@ -4934,7 +4934,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aeaf4ea158f41f045a27e37b3dd54046, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  particleSystem: {fileID: 13892467597667566}
+  fire: {fileID: 5527402045046893636}
+  triggered: 0
 --- !u!4 &4395830571515290792 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1cd21f7d093d56c41b283ae0a7ce4f34, type: 3}
