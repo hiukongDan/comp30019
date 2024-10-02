@@ -32,6 +32,34 @@ public class DisplayDatabase : MonoBehaviour
         { IngredientType.ROUTER, "Router" },
     };
 
+    private static Dictionary<IngredientType, string> _ingredientDescriptionDisplay = new Dictionary<IngredientType, string>
+    {
+        { IngredientType.LADYBUG_SPORE, "Spore generated from normal ladybug mushroom." },
+        { IngredientType.FEIGN_DEATH, "Spore generated from Hypnosis-affected ladybug mushroom." },
+        { IngredientType.STRONGER, "Spore generated from Nourishment-affected ladybug mushroom." },
+        { IngredientType.HERBICIDE, "Spore generated from Inverse-affected ladybug mushroom." },
+
+        { IngredientType.CEREBRAL_SPORE, "Spore generated from normal cerebral research fungus." },
+        { IngredientType.FRAUDSTERS_NEGLIGENCE, "Spore generated from Hypnosis-affected cerebral research fungus." },
+        { IngredientType.HUNTER, "Spore generated from Nourishment-affected cerebral research fungus." },
+        { IngredientType.HEAVY_METAL, "Spore generated from Inverse-affected cerebral research fungus." },
+
+        { IngredientType.WARRIOR_SPORE, "Spore generated from normal warrior mushroom." },
+        { IngredientType.TARDINESS, "Spore generated from Hypnosis-affected warrior mushroom." },
+        { IngredientType.ANGER, "Spore generated from Nourishment-affected warrior mushroom." },
+        { IngredientType.DESERTER, "Spore generated from Inverse-affected warrior mushroom." },
+
+        { IngredientType.HORNSHROOM_SPORE, "Spore generated from normal Hornshroom." },
+        { IngredientType.PEACEFUL_SLEEP, "Spore generated from Hypnosis-affected Hornshroom." },
+        { IngredientType.WISDOM, "Spore generated from Nourishment-affected Hornshroom." },
+        { IngredientType.DEBRIS, "Spore generated from Inverse-affected Hornshroom." },
+
+        { IngredientType.INVERSHROOM_SPORE, "Spore generated from normal Invershroom." },
+        { IngredientType.NO_SIGNAL, "Spore generated from Hypnosis-affected Invershroom." },
+        { IngredientType.SATELLITE, "Spore generated from Nourishment-affected Invershroom." },
+        { IngredientType.ROUTER, "Spore generated from Inverse-affected Invershroom." },
+    };
+
     private static Dictionary<PotionType, string> _potionTypeDisplay = new Dictionary<PotionType, string>
     {
         { PotionType.HEALING_POTION, "Healing Potion" },
@@ -80,6 +108,15 @@ public class DisplayDatabase : MonoBehaviour
         if (_ingredientTypeDisplay.ContainsKey(type))
         {
             return _ingredientTypeDisplay[type];
+        }
+        return "Unknown Ingredient";
+    }
+
+    public static string GetIngredientDescriptionDisplay(IngredientType type)
+    {
+        if (_ingredientDescriptionDisplay.ContainsKey(type))
+        {
+            return _ingredientDescriptionDisplay[type];
         }
         return "Unknown Ingredient";
     }

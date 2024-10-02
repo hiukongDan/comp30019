@@ -1,4 +1,5 @@
 
+using ExtremeExperiments;
 using System;
 using System.Collections;
 using System.Linq;
@@ -11,6 +12,8 @@ public class PotionController : MonoBehaviour
     public Inventory inventory;
 
     private InputController inputController;
+    private Controller controller;
+
 
     public int currentSelection { get; private set; }
 
@@ -20,6 +23,7 @@ public class PotionController : MonoBehaviour
     private void Start()
     {
         inputController = InputController.GetInstance();
+        controller = FindAnyObjectByType<Controller>();
 
         currentSelection = 0;
 
@@ -36,6 +40,7 @@ public class PotionController : MonoBehaviour
                     && inventory.potions.ElementAt(currentSelection).Value > 0)
                 {
                     inventory.ConsumePotion(inventory.potions.ElementAt(currentSelection).Key, 1);
+                    consumePotion(inventory.potions.ElementAt(currentSelection).Key);
                 } else
                 {
                     tryUsingPotionFailEvent.Invoke();
@@ -64,5 +69,27 @@ public class PotionController : MonoBehaviour
     {
         yield return null;
         selectPotionEvent.Invoke();
+    }
+
+    void consumePotion(PotionType type)
+    {
+        switch(type)
+        {
+            case PotionType.HEALING_POTION:
+                controller.UpdateHP(controller.HP + 1);
+                break;
+            case PotionType.POISON_POTION:
+                break;
+            case PotionType.FREEZING_POTION:
+                break;
+            case PotionType.FEAR_POTION:
+                break;
+            case PotionType.ST_QUENTINS_ELIXIR:
+                break;
+            case PotionType.BAYLOCKS_ELIXIR:
+                break;
+            default:
+                break;
+        }
     }
 }
