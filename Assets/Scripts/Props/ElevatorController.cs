@@ -14,8 +14,6 @@ public class ElevatorController : MonoBehaviour
     
     private bool OnStop1 = false;
 
-    private bool OnBottom = false;
-
 
     private float waitTime = 2.0f;
 
@@ -85,21 +83,18 @@ public class ElevatorController : MonoBehaviour
 
     public float GetFirstStop() {
         OnTop = false;
-        OnBottom = false;
         OnStop1 = true;
         return FirstStop;
     }
 
     public float GetInitialStop() {
         OnTop = true;
-        OnBottom = false;
         OnStop1 = false;
         return startPosition.y;
     }
 
     public float GetFinalStop() {
         OnTop = false;
-        OnBottom = true;
         OnStop1 = false;
         return FinalStop;
     }
