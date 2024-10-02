@@ -92,9 +92,9 @@ public class GameHUD : MonoBehaviour
         } else if (inputController.currentInputLayer == InputController.InputLayerType.WORKBENCH_LAYER)
         {
             string strReturn = $"Return: {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.UI_RETURN)}{keyColorTagClose}";
-            string strBrew = $"Brew: Hold {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.UI_CONFIRM)}{keyColorTagClose}";
+            string strMake = $"Make Potion: <i>Hold</i> {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.UI_CONFIRM)}{keyColorTagClose}";
 
-            m_keyHint.text = strReturn + " " + strBrew;
+            m_keyHint.text = strReturn + " " + strMake;
 
             setStatusDisplayActive(false);
         } else if(inputController.currentInputLayer == InputController.InputLayerType.WALLNOTE_LAYER)

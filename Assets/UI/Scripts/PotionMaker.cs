@@ -25,7 +25,6 @@ public class PotionMaker : MonoBehaviour
 
     private PotionType currentSelectPotion;
 
-
     private static Dictionary<EventTriggerType, string> eventRegisters = new Dictionary<EventTriggerType, string>
     {
         {EventTriggerType.PointerDown, "OnMakingPotion" },
