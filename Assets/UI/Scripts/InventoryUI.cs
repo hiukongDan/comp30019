@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Pool;
 using UnityEngine.UI;
@@ -14,17 +15,26 @@ public class InventoryUI : MonoBehaviour
     public IngredientDisplayData ingredientDisplayData;
 
     private InventoryManager inventoryManager;
+    private Controller controller;
+    private InputController inputController;
 
     private RectTransform m_gridLayoutGroup;
+    private Transform m_active;
 
     private int currentSelection = 0;
 
     void Start()
     {
         m_gridLayoutGroup = transform.Find("Active/Scroll View/Viewport/Content").GetComponent<RectTransform>();
+        m_active = transform.Find("Active");
 
         inventoryManager = FindFirstObjectByType<InventoryManager>();
         inventoryManager.inventory.inventoryChangeEvent.AddListener(onInventoryChange);
+
+        controller = FindFirstObjectByType<Controller>();
+        controller.openInventoryEvent.AddListener(onOpenInventory);
+
+        inputController = InputController.GetInstance();
 
         onInventoryChange();
     }
@@ -35,6 +45,12 @@ public class InventoryUI : MonoBehaviour
         {
             onInventoryChange();
         }
+    }
+
+    void onOpenInventory()
+    {
+        inputController.OnSwitchInputLayer(InputController.InputLayerType.INVENTORY_LAYER);
+        m_active.gameObject.SetActive(true);
     }
 
     void onInventoryChange()
@@ -108,5 +124,11 @@ public class InventoryUI : MonoBehaviour
     {
         currentSelection = index;
         updateDescription();
+    }
+
+    public void OnCloseInventory()
+    {
+        m_active.gameObject.SetActive(false);   
+        inputController.OnSwitchInputLayer(InputController.InputLayerType.PLAY_LAYER);
     }
 }

@@ -77,7 +77,8 @@ public class GameHUD : MonoBehaviour
             string usePotion    = $"Use Potion: {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.USE_ITEM)}{keyColorTagClose}";
             string zoom         = $"Observe: <i>Hold</i> {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.ZOOM)}{keyColorTagClose}";
             string sprint       = $"Sprint: <i>Hold</i> {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.SPEED_UP)}{keyColorTagClose}";
-            m_keyHint.text = shoot + " " + sprint + " " + zoom + "<br>" + usePotion + " " + switchSpore + " " + switchPotion;
+            string inventory    = $"Open Inventory: {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.OPEN_INVENTORY)}{keyColorTagClose}";
+            m_keyHint.text = shoot + " " + sprint + " " + zoom + "<br>" + usePotion + " " + switchSpore + " " + switchPotion + "<br>" + inventory;
 
             setStatusDisplayActive(true);
         }
@@ -98,6 +99,13 @@ public class GameHUD : MonoBehaviour
 
             setStatusDisplayActive(false);
         } else if(inputController.currentInputLayer == InputController.InputLayerType.WALLNOTE_LAYER)
+        {
+            string strReturn = $"Return: {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.UI_RETURN)}{keyColorTagClose}";
+
+            m_keyHint.text = strReturn;
+
+            setStatusDisplayActive(false);
+        } else if(inputController.currentInputLayer == InputController.InputLayerType.INVENTORY_LAYER)
         {
             string strReturn = $"Return: {keyColorTag}{inputController.GetInputActionKeyCodeName(InputAction.UI_RETURN)}{keyColorTagClose}";
 

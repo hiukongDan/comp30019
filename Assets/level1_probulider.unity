@@ -19587,6 +19587,10 @@ PrefabInstance:
       propertyPath: currentCamera
       value: 
       objectReference: {fileID: 704302228}
+    - target: {fileID: 8137437911567112363, guid: 945faf250f1e729419258d83ff45073b, type: 3}
+      propertyPath: potionCount
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8226944558183767239, guid: 945faf250f1e729419258d83ff45073b, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -25032,7 +25036,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8127931794085238849, guid: 19819809733589b4da0b6fcd4ef5fb1f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.000061035156
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8127931794085238849, guid: 19819809733589b4da0b6fcd4ef5fb1f, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -25127,6 +25131,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 566898897}
     m_Modifications:
+    - target: {fileID: 2209567892566783901, guid: c0c36056191318344b5397ede2153ecc, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 27.038452
+      objectReference: {fileID: 0}
     - target: {fileID: 2329878455570485305, guid: c0c36056191318344b5397ede2153ecc, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -25215,6 +25223,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3568744982707661730, guid: c0c36056191318344b5397ede2153ecc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.00024414062
+      objectReference: {fileID: 0}
     - target: {fileID: 4840203387046563139, guid: c0c36056191318344b5397ede2153ecc, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1
@@ -25226,6 +25238,22 @@ PrefabInstance:
     - target: {fileID: 4840203387046563139, guid: c0c36056191318344b5397ede2153ecc, type: 3}
       propertyPath: m_SizeDelta.x
       value: -4.2756
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773576935624756609, guid: c0c36056191318344b5397ede2153ecc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.0007324219
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773576935624756609, guid: c0c36056191318344b5397ede2153ecc, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -40.498413
+      objectReference: {fileID: 0}
+    - target: {fileID: 6522106445451685459, guid: c0c36056191318344b5397ede2153ecc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.00024414062
+      objectReference: {fileID: 0}
+    - target: {fileID: 6522106445451685459, guid: c0c36056191318344b5397ede2153ecc, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1.7926025
       objectReference: {fileID: 0}
     - target: {fileID: 7122503276668919170, guid: c0c36056191318344b5397ede2153ecc, type: 3}
       propertyPath: m_SizeDelta.x
@@ -25242,8 +25270,28 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3306033310868005594, guid: c0c36056191318344b5397ede2153ecc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1790942489739137687}
   m_SourcePrefab: {fileID: 100100000, guid: c0c36056191318344b5397ede2153ecc, type: 3}
+--- !u!1 &1790942489739137686 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3306033310868005594, guid: c0c36056191318344b5397ede2153ecc, type: 3}
+  m_PrefabInstance: {fileID: 1790942489739137685}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1790942489739137687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790942489739137686}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ce2ae6b9736dea43b3ac372cffa67fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2242545625078753353
 PrefabInstance:
   m_ObjectHideFlags: 0

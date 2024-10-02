@@ -28,7 +28,7 @@ public class GameHudDisplayData : ScriptableObject
         if (potionSpriteDict == null)
         {
             potionSpriteDict = new Dictionary<PotionType, Sprite>();
-            for (int i = 0; i < spores.Length; i++)
+            for (int i = 0; i < potions.Length; i++)
             {
                 potionSpriteDict.Add(potions[i].type, potions[i].sprite);
             }

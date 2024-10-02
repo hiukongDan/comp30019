@@ -42,6 +42,7 @@ public class Controller : MonoBehaviour
     public UnityEvent shootEvent;
     public UnityEvent hpChangeEvent;
     public UnityEvent playerDieEvent;
+    public UnityEvent openInventoryEvent;
 
     private float playWalkSoundTimestamp = 0;
     [Tooltip("In seconds")]
@@ -116,22 +117,28 @@ public class Controller : MonoBehaviour
             StopWalkingSound();
         }
 
-        if (inputController.GetKeyDown(InputAction.CHANGE_SPORE_LEFT))
+        if (inputController.currentInputLayer==InputController.InputLayerType.PLAY_LAYER)
         {
-            sporeType = (MushroomStatus)(((int)sporeType - 1 + (int)MushroomStatus.TOTAL) % (int)MushroomStatus.TOTAL);
-            changeCharacterMaterial(sporeType);
-            changeSporeEvent.Invoke();
-        } else if(inputController.GetKeyDown(InputAction.CHANGE_SPORE_RIGHT))
-        {
-            sporeType = (MushroomStatus)(((int)sporeType + 1) % (int)MushroomStatus.TOTAL);
-            changeCharacterMaterial(sporeType);
-            changeSporeEvent.Invoke();
-        }
-        
-        if (inputController.GetKeyDown(InputAction.FIRE))
-        {
-            SpawnSpore();
-            shootEvent.Invoke();
+            if (inputController.GetKeyDown(InputAction.CHANGE_SPORE_LEFT))
+            {
+                sporeType = (MushroomStatus)(((int)sporeType - 1 + (int)MushroomStatus.TOTAL) % (int)MushroomStatus.TOTAL);
+                changeCharacterMaterial(sporeType);
+                changeSporeEvent.Invoke();
+            } else if(inputController.GetKeyDown(InputAction.CHANGE_SPORE_RIGHT))
+            {
+                sporeType = (MushroomStatus)(((int)sporeType + 1) % (int)MushroomStatus.TOTAL);
+                changeCharacterMaterial(sporeType);
+                changeSporeEvent.Invoke();
+            } 
+            else if (inputController.GetKeyDown(InputAction.FIRE))
+            {
+                SpawnSpore();
+                shootEvent.Invoke();
+            }
+            else if(inputController.GetKeyDown(InputAction.OPEN_INVENTORY))
+            {
+                openInventoryEvent.Invoke();
+            }
         }
     }
 

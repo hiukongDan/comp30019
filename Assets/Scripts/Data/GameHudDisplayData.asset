@@ -26,14 +26,14 @@ MonoBehaviour:
     sprite: {fileID: 1602709090, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
   - type: 1
     sprite: {fileID: 1659004046, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
-  - type: 4
-    sprite: {fileID: 992485974, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
-  - type: 5
-    sprite: {fileID: 1471115875, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
   - type: 2
     sprite: {fileID: -2068218932, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
   - type: 3
     sprite: {fileID: 74131473, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
+  - type: 4
+    sprite: {fileID: 992485974, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
+  - type: 5
+    sprite: {fileID: 1471115875, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
   hearts:
   - {fileID: -2019977840, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}
   - {fileID: -199992061, guid: 2f009c12a3f85814e95876fb2ee91b7e, type: 3}

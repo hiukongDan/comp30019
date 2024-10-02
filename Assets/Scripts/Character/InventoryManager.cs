@@ -1,5 +1,7 @@
+using ExtremeExperiments;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro.EditorUtilities;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -10,6 +12,7 @@ public class InventoryManager : MonoBehaviour
     [Header("Debug")]
     public bool isDebug;
     public int ingredientCount;
+    public int potionCount;
 
     // Start is called before the first frame update
     void Start()
@@ -19,6 +22,10 @@ public class InventoryManager : MonoBehaviour
             for (int i = 0; i < (int)IngredientType.TOTAL_INGREDIENT; i++)
             {
                 inventory.AddIngredient((IngredientType)i, ingredientCount);
+            }
+            for (int i = 0; i <= (int)PotionType.FEAR_POTION; i++)
+            {
+                inventory.AddPotion((PotionType)i, potionCount);
             }
         }
     }
