@@ -11,4 +11,6 @@ public class SoundSettings : ScriptableObject
     public float vfxVolumn;
     [Range(0, 100)]
     public float bgmVolumn;
+    [Range(0, 100)]
+    public float dialogueVolumn;
 }
