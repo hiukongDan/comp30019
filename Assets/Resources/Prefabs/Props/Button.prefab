@@ -181,6 +181,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   func: 3
+  TeleportTargetPosition: {x: 0, y: 0, z: 0}
+  HiddenEnemy: {fileID: 0}
 --- !u!114 &1643948976400494160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,10 +195,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9b30790c98f42f4a8d191475e041555, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  action: 6
+  interactAction: 6
+  returnAction: 6
   actionName: Press Button
   playerTag: Player
   hintPosition: {fileID: 9054960563323376572}
+  interactionEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  returnEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!135 &630465742404992875
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -216,7 +225,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.7
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &9054960563323376572 stripped
 Transform:
