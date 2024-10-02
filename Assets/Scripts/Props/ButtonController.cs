@@ -13,6 +13,8 @@ public class ButtonController : MonoBehaviour
     private Vector3 PlayerInitialPosition;
 
     private InputController inputController;
+    public GameObject elevator;
+
 
     public float loseHpAmount = 0.5f;
 
@@ -72,7 +74,24 @@ public class ButtonController : MonoBehaviour
             LoseHP();
         } else if (f == ButtonFunctions.SUMMON) {
             Summon();
+        } else if (f == ButtonFunctions.MOVE_ELEVATOR) {
+            GameObject parent = transform.parent.gameObject;
+            ElevatorController ec = elevator.GetComponent<ElevatorController>();
+            float target = 0.0f;
+            if (parent.name == "ElevatorButton1") {
+                target = ec.GetInitialStop();
+            } else if (parent.name == "ElevatorButton2") {
+                target = ec.GetFirstStop();
+            } else if (parent.name == "ElevatorButton3") {
+                target = ec.GetFinalStop();
+            }
+            move_elevator(target);
         }
+    }
+
+    void move_elevator(float target) {
+        ElevatorController ec = elevator.GetComponent<ElevatorController>();
+        ec.move(target);
     }
 
     public enum ButtonFunctions {
@@ -80,6 +99,7 @@ public class ButtonController : MonoBehaviour
         LOSE_HP,
         DRAINAGE,
         SUMMON,
+        MOVE_ELEVATOR,
         NONE,
         
     }

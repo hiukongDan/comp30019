@@ -9,66 +9,51 @@ public class ElevatorController : MonoBehaviour
     private float MovingSpeed = 0.8f;
     private Vector3 startPosition;
     private Vector3 targetPosition;
-    private bool isMoving = false;
-    private bool playerOnPlatform = false;
-    private float waitTime = 2.0f;
-    private bool finished = false;
-    private Coroutine countDown;
 
-    public GameObject bridge;
+    private bool OnTop = true;
+    
+    private bool OnStop1 = false;
+
+    private bool OnBottom = false;
+
+
+    private float waitTime = 2.0f;
+
+
+
+    private InputController inputController;
+
+
     // Start is called before the first frame update
     void Start()
     {
         startPosition = transform.position;
         targetPosition = new Vector3(startPosition.x, FirstStop, startPosition.z);
+        inputController = InputController.GetInstance();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (transform.position.y <= -2.87f) {
-            targetPosition = new Vector3(startPosition.x, FinalStop, startPosition.z);
-            waitTime = 3.0f;
-            countDown = StartCoroutine(StartMovingAfterDelay());
-        }
-        if (transform.position.y <= -7f) {
-            finished = true;
-            bridge.SetActive(true);
-        }
+        
     }
 
-    void OnTriggerStay(Collider other)
-    {
-        if ((other.CompareTag("Player") || other.CompareTag("PlayerBodyPart")) && !isMoving)
-        {
-            playerOnPlatform = true;
-            countDown = StartCoroutine(StartMovingAfterDelay());
-        }
+
+    public void move(float target) {
+        targetPosition = new Vector3(startPosition.x, target, startPosition.z);
+        StartCoroutine(StartMovingAfterDelay());
     }
 
-    void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player") || other.CompareTag("PlayerBodyPart"))
-        {
-            playerOnPlatform = false;
-            StopCoroutine(countDown);
-        }
-    }
 
     IEnumerator StartMovingAfterDelay()
     {
  
         yield return new WaitForSeconds(waitTime);
-
-        if (playerOnPlatform && !finished)
-        {
-            StartCoroutine(MoveDown());
-        }
+        StartCoroutine(MoveToDest());
     }
 
-    IEnumerator MoveDown()
+    IEnumerator MoveToDest()
     {
-        isMoving = true;
 
         while (Mathf.Abs(transform.position.y - targetPosition.y) > 0.01f)
         {
@@ -79,7 +64,43 @@ public class ElevatorController : MonoBehaviour
         }
 
         transform.position = targetPosition;
+        if (OnTop) {
+            targetPosition = new Vector3(startPosition.x, FirstStop, startPosition.z);
+        } else if (OnStop1) {
+            targetPosition = new Vector3(startPosition.x, startPosition.y, startPosition.z);
+        }
+        yield return new WaitForSeconds(waitTime);
+        StartCoroutine(AutoMove());
+    }
 
-        isMoving = false;
+    IEnumerator AutoMove() {
+        while (Mathf.Abs(transform.position.y - targetPosition.y) > 0.01f)
+        {
+            
+            transform.position = Vector3.MoveTowards(transform.position, targetPosition, MovingSpeed * Time.deltaTime);
+            
+            yield return null; 
+        }
+    }
+
+    public float GetFirstStop() {
+        OnTop = false;
+        OnBottom = false;
+        OnStop1 = true;
+        return FirstStop;
+    }
+
+    public float GetInitialStop() {
+        OnTop = true;
+        OnBottom = false;
+        OnStop1 = false;
+        return startPosition.y;
+    }
+
+    public float GetFinalStop() {
+        OnTop = false;
+        OnBottom = true;
+        OnStop1 = false;
+        return FinalStop;
     }
 }
