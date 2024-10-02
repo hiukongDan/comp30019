@@ -32,7 +32,7 @@ public class AudioManager : MonoBehaviour
     {
         menuMusic = Resources.Load<AudioClip>("Sound Effect/background");
         buttonClickSound = Resources.Load<AudioClip>("Sound Effect/button-click");
-        level1Dialog = Resources.Load<AudioClip>("Sound Effect/level1-dialog");  
+        level1Dialog = Resources.Load<AudioClip>("Sound Effect/level1-D1");  
 
         // play background music and level1-dialog
         PlayMenuMusic();
