@@ -60,10 +60,14 @@ placeholder for it [here](GDD.md).
 
 
 ### Data Collections
-- **From Observation Methods**
+- **From Usability testing - qualitative data**
     <p>We will conduct a usability testing for participants. Participants will be asked to complete five tasks for the usability testing, and think aloud protocol will be employed. Post-task walkthrough will be conducted at the end of each tasks. During the observation, notes will be taken by experimenters and voice or video maybe recorded if it is allowed. </p>
-    <p>Task 1: Shooting Mechanics Accuracy. Task: Players should use the WASD keys to move and use the mouse buttons to shoot at a mushroom. Expected time to hit the mushroom will be 5 seconds. Number of total shoots and percentage of hit should also be recorded. <p>
-    <p>Task 2: Players must stand in a correct position to activate the puzzle, where they light up four candles. Players are expected to solve the puzzle within 2 minutes. </p>
+    <p>Task 1: Shooting Mechanics Accuracy. Participants should use the WASD keys to move and use the mouse buttons to shoot at a mushroom. Expected time to hit the mushroom will be 5 seconds. Number of total shoots and percentage of hit should also be recorded. <p>
+    <p>Task 2: Puzzle Solving. Participants must stand in a correct position to activate the puzzle, where they light up four candles. Participants are expected to solve the puzzle within 2 minutes. </p>
+    <p>Task 3: Story Comprehension. After completing Level 1, ask the participants to summarize the story they believe is being told. Participants' summaries are expected to align with the game's actual background story. </p>
+    <p>Task 4: Art Style Evaluation. Ask participants for their opinion on the game's visual design after playing through Level 1, focusing on the clarity of in-game elements and overall aesthetic appeal. Participants should find the art style visually appealing and appropriate for the game's theme. Specific areas for improvement should be noted. </p>
+    <p>Task 5: User Interface (UI) Clarity. Ask participants to navigate the game's menu, pause the game, and then return to gameplay. Participants should be able to complete these actions without confusion. </p>
+    <p>Notes: task 1,2, and 5 could be conducted at first, and then task 3 and 4 for a more reasonalble game experience.  </p>
 - **From Querying Techniques**
     <p> During the interview, text note (questions of experimenters and answers from participants) will be written down and collected by experimenters. The conversation may also be recorded and convert to text if it possible. </p>
     <p> For uestionnaire, we will use Microsoft Forms to create questionnaire and collect responses. </p>
