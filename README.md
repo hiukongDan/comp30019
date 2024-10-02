@@ -12,11 +12,18 @@ placeholder for it [here](GDD.md).
 
 ## Table of Contents
 
-- [Evaluation Plan](#evaluation-plan)
-- [Evaluation Report](#evaluation-report)
-- [Shaders and Special Effects](#shaders-and-special-effects)
-- [Summary of Contributions](#summary-of-contributions)
-- [References and External Resources](#references-and-external-resources)
+1. **[Evaluation Plan](#evaluation-plan)**
+    - [Overview](#overview)
+    - [Evaluation Techniques](#evaluation-techniques)
+    - [Participants](#participants)
+    - [Data Collections](#data-collections)
+    - [Data Analysis](#data-analysis)
+    - [Timeline](#timeline)
+    - [Responsibility](#responsibilities)
+2. **[Evaluation Report](#evaluation-report)**
+3. **[Shaders and Special Effects](#shaders-and-special-effects)**
+4. **[Summary of Contributions](#summary-of-contributions)**
+5. **[References and External Resources](#references-and-external-resources)**
 
 ## Evaluation Plan
 ### Overview
@@ -25,7 +32,7 @@ placeholder for it [here](GDD.md).
 - **Participants:** Players who enjoy puzzle-solving games
 - **Target:** Find and address issues in our game
 
-### Evaluation techniques
+### Evaluation Techniques
 <p> Based on features on different evaluation techniques, we decided to combine observation methods and querying techniques together. For each combination, we will find 5 or more participants to evaluate our game.</p>
 
 - **Think aloud & Post-task walkthrough**
@@ -34,7 +41,13 @@ placeholder for it [here](GDD.md).
 
 - **Interview & Questionnaires**
     <p> Interview can provide valuable insights and potential suggestions of the game while questionnaires can provide quantitative data which is easy to analyze and have great scalability. </p>
-    <p> Questions for intervies: </p>
+    <p> Questions for interview: <br>
+    1. What aspect of our game do you like the most? <br>
+    2. Can you give a brief evaluation of our game? <br>
+    3. Do you like the art style of our game? <br>
+    4. Do you like the puzzles? <br>
+    5. Anything for improvements?
+    </p>
     
 
 ### Participants
