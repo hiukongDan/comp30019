@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52b6f2305fb56f041b45432af1236992, type: 3}
+  m_Name: IngredientDisplayData
+  m_EditorClassIdentifier: 
+  ingredients:
+  - type: 0
+    sprite: {fileID: -559196812, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 1
+    sprite: {fileID: -508679815, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 2
+    sprite: {fileID: 410886812, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 3
+    sprite: {fileID: -392064892, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 4
+    sprite: {fileID: -183475726, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 5
+    sprite: {fileID: -2121915219, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 6
+    sprite: {fileID: -1055019394, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 7
+    sprite: {fileID: -1322756271, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 8
+    sprite: {fileID: 1497605155, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 9
+    sprite: {fileID: -496625910, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 10
+    sprite: {fileID: 973493876, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 11
+    sprite: {fileID: 2110431272, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 12
+    sprite: {fileID: -2064850905, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 13
+    sprite: {fileID: 1740230589, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 14
+    sprite: {fileID: -1851823618, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 15
+    sprite: {fileID: -557144360, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 16
+    sprite: {fileID: -1550279078, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 17
+    sprite: {fileID: 848816326, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 18
+    sprite: {fileID: -1426541429, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}
+  - type: 19
+    sprite: {fileID: 456996628, guid: 7594bb3396ac9d04b8bf9c6896c4d146, type: 3}

@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3a18b60d85dc904889479bb132ca050, type: 3}
+  m_Name: XBoxInputMapping
+  m_EditorClassIdentifier: 
+  inputs:
+  - action: 0
+    key: 0
+  - action: 1
+    key: 335
+  - action: 2
+    key: 330
+  - action: 3
+    key: 0
+  - action: 4
+    key: 0
+  - action: 5
+    key: 333
+  - action: 6
+    key: 332
+  - action: 7
+    key: 0
+  - action: 8
+    key: 0
+  - action: 9
+    key: 337
+  - action: 10
+    key: 0
+  - action: 21
+    key: 0
+  - action: 22
+    key: 0
+  - action: 23
+    key: 0
+  - action: 24
+    key: 0
+  - action: 25
+    key: 330
+  - action: 26
+    key: 331
+  - action: 27
+    key: 331
+  - action: 28
+    key: 330
+  axes:
+  - axis: 0
+    axisName: X axis
+  - axis: 1
+    axisName: Y axis
+  - axis: 2
+    axisName: 4th axis
+  - axis: 3
+    axisName: 5th axis
+  - axis: 4
+    axisName: 9th axis
+  - axis: 5
+    axisName: 10th axis
+  - axis: 6
+    axisName: 3rd axis
+  - axis: 7
+    axisName: 6th axis
+  - axis: 8
+    axisName: 7th axis
+  actionAxes:
+  - action: 0
+    axis: 5
+    threshold: 0.8
+    isGreater: 1
+  - action: 10
+    axis: 4
+    threshold: 0.8
+    isGreater: 1
+  - action: 7
+    axis: 7
+    threshold: -0.8
+    isGreater: 0
+  - action: 8
+    axis: 7
+    threshold: 0.8
+    isGreater: 1
+  - action: 3
+    axis: 8
+    threshold: 0.8
+    isGreater: 1
+  - action: 4
+    axis: 8
+    threshold: -0.8
+    isGreater: 0
+  - action: 21
+    axis: 7
+    threshold: -0.8
+    isGreater: 0
+  - action: 22
+    axis: 7
+    threshold: 0.8
+    isGreater: 1
+  - action: 23
+    axis: 8
+    threshold: 0.8
+    isGreater: 1
+  - action: 24
+    axis: 8
+    threshold: -0.8
+    isGreater: 0
