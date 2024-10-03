@@ -34,12 +34,18 @@ public class SoundSettings : ScriptableObject
     public void OnChangeBgmVolume(float value)
     {
         bgmVolume = value;
-        AudioManager.Instance.musicSource.volume = bgmVolume;
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.musicSource.volume = bgmVolume;
+        }
     }
 
     public void OnChangeDialogueVolume(float value)
     {
         dialogueVolume = value;
-        AudioManager.Instance.dialogSource.volume = dialogueVolume;
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.dialogSource.volume = dialogueVolume;
+        }
     }
 }

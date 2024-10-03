@@ -115,7 +115,7 @@ public class InputController : MonoBehaviour
     public UnityEvent disableInputEvent;
     public UnityEvent switchInputLayerEvent;
     public UnityEvent switchInputProfileEvent;
-    
+
 
     private void Awake()
     {
@@ -124,11 +124,14 @@ public class InputController : MonoBehaviour
         if (controllers.Length > 1)
         {
             DestroyImmediate(gameObject);
-        } else
+        }
+        else
         {
             // preseve input controller on scene loading
             DontDestroyOnLoad(gameObject);
+
         }
+        
     }
 
     private void Start()
@@ -189,15 +192,20 @@ public class InputController : MonoBehaviour
             Debug.Log($"Change to profile id={profile}");
             currentProfile = profile;
             switchInputProfileEvent.Invoke();
+
+            toggleCursorVisibility();
         }
     }
 
     public void OnSwitchInputLayer(InputLayerType layer)
     {
-        currentInputLayer = layer;
-        switchInputLayerEvent.Invoke();
+        if (InputLayerDict.ContainsKey(layer))
+        {
+            currentInputLayer = layer;
+            switchInputLayerEvent.Invoke();
 
-        toggleCursorVisibility();
+            toggleCursorVisibility();
+        }
     }
 
     private void toggleCursorVisibility()
@@ -207,11 +215,13 @@ public class InputController : MonoBehaviour
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            Debug.Log("Visible");
         }
         else
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+            Debug.Log("inVisible");
         }
     }
 
