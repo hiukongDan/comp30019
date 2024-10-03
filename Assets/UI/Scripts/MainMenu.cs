@@ -9,7 +9,7 @@ using UnityEngine.UI;
 public class MainMenu : CommandMenu
 {
     public string startScene;
-    public string levelSelection;
+    public LevelSelectionMenu levelSelectionMenu;
     public SettingsMenu settingsMenu;
 
 
@@ -84,8 +84,8 @@ public class MainMenu : CommandMenu
 
     public void OnLevelSelectionPress()
     {
-        SceneManager.LoadSceneAsync(levelSelection);
-        _updateInteractable("All", false);
+        _updateActive(false);
+        levelSelectionMenu?.SendMessage("OnActivate", true);
     }
     public void OnSettingsEnter()
     {

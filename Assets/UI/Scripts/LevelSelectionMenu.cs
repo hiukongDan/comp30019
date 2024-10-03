@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class LevelSelectionmenu : CommandMenu
+public class LevelSelectionMenu : CommandMenu
 {
     // Start, Left, Right, Info, Return to menu
-    public string mainMenu = "MainMenu";
+    public MainMenu mainMenu;
     void OnStartEnter()
     {
         _updateHintMessage("START");
@@ -79,8 +79,8 @@ public class LevelSelectionmenu : CommandMenu
 
     void OnReturnToMenuPress()
     {
-        SceneManager.LoadSceneAsync(mainMenu);
-        _updateInteractable("All", false);
+        _updateActive(false);
+        mainMenu?.SendMessage("OnActivate", true);
     }
 
     void OnIconEnter()
