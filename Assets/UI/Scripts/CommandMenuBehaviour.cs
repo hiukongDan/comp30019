@@ -16,7 +16,7 @@ public class CommandMenuBehaviour : MonoBehaviour
 
     private int currentSelect = 0;
 
-    private void Start()
+    protected void Start()
     {
         inputController = InputController.GetInstance();
         Transform buttons = transform.Find("Buttons");
@@ -31,7 +31,7 @@ public class CommandMenuBehaviour : MonoBehaviour
         StartCoroutine(doLateStart());
     }
 
-    private void OnEnable()
+    protected void OnEnable()
     {
         // default select
         OnSelectButton(initButtonIndex);

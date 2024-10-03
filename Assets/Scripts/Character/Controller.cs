@@ -169,7 +169,6 @@ public class Controller : MonoBehaviour
         if (walkingSound != null && audioSource != null && playWalkSoundTimestamp + playWalkSoundInterval < Time.time)
         {
             audioSource.clip = walkingSound;
-            audioSource.volume = 4f;
             audioSource.pitch = 0.8f;
             audioSource.Play();
 

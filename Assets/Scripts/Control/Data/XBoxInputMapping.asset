@@ -35,6 +35,8 @@ MonoBehaviour:
     key: 337
   - action: 10
     key: 0
+  - action: 11
+    key: 336
   - action: 21
     key: 0
   - action: 22

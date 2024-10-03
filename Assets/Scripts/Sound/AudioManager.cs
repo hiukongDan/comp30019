@@ -9,8 +9,8 @@ public class AudioManager : MonoBehaviour
     public AudioClip buttonClickSound;
     public AudioClip level1Dialog;  
 
-    private AudioSource musicSource;       
-    private AudioSource dialogSource;      
+    public AudioSource musicSource { get; private set; }
+    public AudioSource dialogSource { get; private set; }
 
     void Awake()
     {

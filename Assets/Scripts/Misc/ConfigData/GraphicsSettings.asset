@@ -12,8 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d18e8a37315fcf4a91c0d04142aac0f, type: 3}
   m_Name: GraphicsSettings
   m_EditorClassIdentifier: 
-  antiAliasingLevel: 2
-  vSyncCount: 1
-  targetFrameRate: 60
+  antiAliasingLevel: 1
+  isVSyncOn: 1
+  targetFrameRate: 73
   shadows: 1
-  tier: 1
+  tier: 0
+  brightness: 0.36355177
+  brightnessMat: {fileID: 2100000, guid: ff366910b7dd2c9488aa0437986f051a, type: 2}

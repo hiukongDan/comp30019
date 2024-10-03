@@ -7,7 +7,7 @@ public class SettingsMenu : CommandMenu
     // Resume/Back, Camera, Graphics, Controller, Sound
     public CommandMenu prevMenu;
 
-    private readonly List<string> tabList = new List<string>{"Camera", "Graphics", "Controller", "Sound"};
+    public readonly List<string> tabList = new List<string>{"Camera", "Graphics", "Controller", "Sound"};
 
     public void OnBackEnter()
     {
