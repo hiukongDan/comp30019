@@ -66,6 +66,8 @@ public class InputController : MonoBehaviour
     public InputProfileType initProfile;
     public InputLayerType initLayer;
 
+    public List<InputLayerType> showCursorLayers;
+
     private Dictionary<InputProfileType, InputMapping> inputProfileDict;
     private Dictionary<InputLayerType, InputLayer> inputLayerDict;
 
@@ -139,7 +141,7 @@ public class InputController : MonoBehaviour
     {
         if (focus)
         {
-            // toggleCursorVisibility();
+            toggleCursorVisibility();
         }
     }
 
@@ -201,15 +203,15 @@ public class InputController : MonoBehaviour
     private void toggleCursorVisibility()
     {
         // cursor visibility
-        if (currentInputLayer == InputLayerType.PLAY_LAYER)
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-        }
-        else
+        if (showCursorLayers.Contains(currentInputLayer))
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         }
     }
 

@@ -63,6 +63,7 @@ MonoBehaviour:
     layer: {fileID: 11400000, guid: 39328305aaeae96468374f18604dce41, type: 2}
   initProfile: 0
   initLayer: 0
+  showCursorLayers: 0100000004000000
   enableInputEvent:
     m_PersistentCalls:
       m_Calls: []

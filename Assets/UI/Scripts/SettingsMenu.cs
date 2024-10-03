@@ -1,8 +1,6 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
-using UnityEngine.ProBuilder.MeshOperations;
+using TMPro;
 
 public class SettingsMenu : CommandMenu
 {
@@ -108,6 +106,7 @@ public class SettingsMenu : CommandMenu
         {
             closeAllTabs();
             transform.Find($"Active/Panels/{tab}").gameObject.SetActive(true);
+            transform.Find($"Active/Panels/Title").GetComponent<TMP_Text>().text = tab;
         }
     }
 
