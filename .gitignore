@@ -75,3 +75,6 @@ crashlytics-build.properties
 .idea/*
 .vscode/*
 .vsconfig
+
+# Mac
+.DS_Store
