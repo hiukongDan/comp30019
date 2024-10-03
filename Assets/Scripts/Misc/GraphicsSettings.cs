@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -11,4 +9,5 @@ public class GraphicsSettings : ScriptableObject
     public float targetFrameRate = 60;
     public ShadowQuality shadows = ShadowQuality.HardOnly;
     public GraphicsTier tier = GraphicsTier.Tier2;
+    public float brightness = 50f;
 }
