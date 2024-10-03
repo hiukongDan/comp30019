@@ -6,6 +6,12 @@ public class SettingsMenu : CommandMenu
 {
     // Resume/Back, Camera, Graphics, Controller, Sound
     public CommandMenu prevMenu;
+
+    public CameraSettings cameraSettings;
+    public GraphicsSettings graphicsSettings;
+    public SoundSettings soundSettings;
+    public ControllerSettings controllerSettings;
+
     public void OnBackEnter()
     {
         _updateHintMessage("GO BACK");

@@ -132,6 +132,11 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public void Teleport(Vector3 position)
+    {
+        transform.position = position;
+    }
+
     private void OnCameraTransition()
     {
         cameraTransitionEventTimestamp = Time.time;

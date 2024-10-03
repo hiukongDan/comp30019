@@ -9,11 +9,19 @@ public class DamageZone : MonoBehaviour
     public float damage;
 
     private bool isEnterDamage = false;
+    private DamageListener.DamageEventData eventData;
+
+    public void Start()
+    {
+        eventData = new DamageListener.DamageEventData();
+        eventData.srcPosition = transform.position;
+        eventData.damage = damage;
+    }
     public void OnTriggerEnter(Collider other)
     {
         if (other.tag == "Player")
         {
-            other.gameObject.SendMessage("OnDamage", damage);
+            other.gameObject.SendMessage("OnDamage", eventData);
             damageTimestamp = Time.time;
             isEnterDamage = true;
         }
@@ -24,7 +32,7 @@ public class DamageZone : MonoBehaviour
         if (other.tag == "Player" && isEnterDamage && damageTimestamp + damageInterval < Time.time)
         {
             damageTimestamp = Time.time;
-            other.gameObject.SendMessage("OnDamage", damage);
+            other.gameObject.SendMessage("OnDamage", eventData);
         }
     }
 
