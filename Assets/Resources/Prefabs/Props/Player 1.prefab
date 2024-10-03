@@ -260,7 +260,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -429,9 +429,7 @@ MonoBehaviour:
   inventory: {fileID: 11400000, guid: 1f0df2b28d9e4d0448058acc998d95c7, type: 2}
   isDebug: 1
   ingredientCount: 2
-  inventoryChangeEvent:
-    m_PersistentCalls:
-      m_Calls: []
+  potionCount: 0
 --- !u!54 &5046884420986901401
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -841,7 +839,6 @@ MonoBehaviour:
   verticalInput: 0
   horizontalInput: 0
   spore: {fileID: 5552217099961781235, guid: 3318474d0e7071c4193df93fcc79d148, type: 3}
-  sporeType: 0
   sporeSpawnPoint: {fileID: 2846256580822715630}
   sporeSpeed: 10
   HP: 3
@@ -858,6 +855,18 @@ MonoBehaviour:
   shootEvent:
     m_PersistentCalls:
       m_Calls: []
+  hpChangeEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  playerDieEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  openInventoryEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  playWalkSoundInterval: 1
+  damageSwapMat: {fileID: 0}
+  damageSwapDuration: 0.1
 --- !u!1 &7777682884231732352
 GameObject:
   m_ObjectHideFlags: 0

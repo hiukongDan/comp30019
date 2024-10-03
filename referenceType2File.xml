@@ -1,0 +1,821 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfTypeDate xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <TypeDate>
+    <guid>ae0bfd616ecfc534982d65ea2ae36ec7</guid>
+    <fileName>Assets/Plugins/UnitySweeper/Editor/AssetCollector.cs</fileName>
+    <timeStamp>2024-06-01T23:39:43+10:00</timeStamp>
+    <typeFullName />
+  </TypeDate>
+  <TypeDate>
+    <guid>7c09368ca6ea9d5499c097dedc72e0db</guid>
+    <fileName>Assets/Plugins/UnitySweeper/Editor/AssetReferenceCollection.cs</fileName>
+    <timeStamp>2024-06-01T23:39:43+10:00</timeStamp>
+    <typeFullName />
+  </TypeDate>
+  <TypeDate>
+    <guid>12efcd1cfabad7447ab0db3f60842b02</guid>
+    <fileName>Assets/Plugins/UnitySweeper/Editor/ClassReferenceCollection.cs</fileName>
+    <timeStamp>2024-06-01T23:39:43+10:00</timeStamp>
+    <typeFullName />
+  </TypeDate>
+  <TypeDate>
+    <guid>6c68b251357e241499f6ab3c01ff34e7</guid>
+    <fileName>Assets/Plugins/UnitySweeper/Editor/CollectionData.cs</fileName>
+    <timeStamp>2024-06-01T23:39:43+10:00</timeStamp>
+    <typeFullName />
+  </TypeDate>
+  <TypeDate>
+    <guid>37d281f1bd3213f44a61c1093e6b5d46</guid>
+    <fileName>Assets/Plugins/UnitySweeper/Editor/FindUnusedAssetsWindow.cs</fileName>
+    <timeStamp>2024-06-01T23:39:43+10:00</timeStamp>
+    <typeFullName />
+  </TypeDate>
+  <TypeDate>
+    <guid>74542fdaa5a1fbc40b96ad262bae5357</guid>
+    <fileName>Assets/Plugins/UnitySweeper/Editor/ShaderReferenceCollection.cs</fileName>
+    <timeStamp>2024-06-01T23:39:43+10:00</timeStamp>
+    <typeFullName />
+  </TypeDate>
+  <TypeDate>
+    <guid>4d51c821e13b24022b00a96844640f2c</guid>
+    <fileName>Assets/code/MushroomMovement.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.1296725+10:00</timeStamp>
+    <typeFullName>
+      <string>MushroomMovement</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>f8b563020cb584fe1a8b58b3b48cc658</guid>
+    <fileName>Assets/code/PlayerCollisionMushroom.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.1316675+10:00</timeStamp>
+    <typeFullName>
+      <string>PlayerCollisionMushroom</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>6b5a89d4e21584f92af36afd762668a5</guid>
+    <fileName>Assets/code/SporesHitMushroom.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.1326643+10:00</timeStamp>
+    <typeFullName>
+      <string>SporesHitMushroom</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>6b7f3b45df4d1084583280e7b26d151b</guid>
+    <fileName>Assets/Editor/ActionAxisMappingElementDrawer.cs</fileName>
+    <timeStamp>2024-10-02T20:07:28.7751524+10:00</timeStamp>
+    <typeFullName />
+  </TypeDate>
+  <TypeDate>
+    <guid>46c7eea7d295f7c42a18c96ca2f9356b</guid>
+    <fileName>Assets/Editor/IngredientElementDrawer.cs</fileName>
+    <timeStamp>2024-10-02T20:07:28.794317+10:00</timeStamp>
+    <typeFullName />
+  </TypeDate>
+  <TypeDate>
+    <guid>78587019c8aed7c4cb59e35f38a0884a</guid>
+    <fileName>Assets/Editor/InputAxisElementDrawer.cs</fileName>
+    <timeStamp>2024-10-02T20:07:28.8213641+10:00</timeStamp>
+    <typeFullName />
+  </TypeDate>
+  <TypeDate>
+    <guid>29e9ba0baa883e64cac15db49d800318</guid>
+    <fileName>Assets/Editor/InputElementDrawer.cs</fileName>
+    <timeStamp>2024-10-02T20:07:28.844888+10:00</timeStamp>
+    <typeFullName />
+  </TypeDate>
+  <TypeDate>
+    <guid>725d6c6d47f85af4fac10343cdb0d517</guid>
+    <fileName>Assets/Editor/InputLayerPair.cs</fileName>
+    <timeStamp>2024-10-02T20:07:28.9087732+10:00</timeStamp>
+    <typeFullName />
+  </TypeDate>
+  <TypeDate>
+    <guid>76cea3de38921bb47843da6fce056104</guid>
+    <fileName>Assets/Editor/InputProfilePair.cs</fileName>
+    <timeStamp>2024-10-02T20:07:28.9678707+10:00</timeStamp>
+    <typeFullName />
+  </TypeDate>
+  <TypeDate>
+    <guid>3a58e815e57ca0445b5d942bebd4790e</guid>
+    <fileName>Assets/Editor/PotionElementDrawer.cs</fileName>
+    <timeStamp>2024-10-02T20:07:29.0444548+10:00</timeStamp>
+    <typeFullName />
+  </TypeDate>
+  <TypeDate>
+    <guid>836a1bbc078852b469efffbd0539d43b</guid>
+    <fileName>Assets/Editor/SporeElementDrawer.cs</fileName>
+    <timeStamp>2024-10-02T20:07:29.0474472+10:00</timeStamp>
+    <typeFullName />
+  </TypeDate>
+  <TypeDate>
+    <guid>ff7b3e0c14d90df46b7b6f57012b0a7c</guid>
+    <fileName>Assets/Scripts/Camera/CameraFollow.cs</fileName>
+    <timeStamp>2024-10-02T23:23:57.7085589+10:00</timeStamp>
+    <typeFullName>
+      <string>CameraFollow</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>693af77ba48c1fb43ad70c73fd2b7a4c</guid>
+    <fileName>Assets/Scripts/Camera/CameraPostProcessing.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.4749518+10:00</timeStamp>
+    <typeFullName>
+      <string>CameraPostProcessing</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>3cb23a8d0ca7ca249a63e17692784ce5</guid>
+    <fileName>Assets/Scripts/Camera/CameraTargetConstraint.cs</fileName>
+    <timeStamp>2024-10-02T23:23:57.7135451+10:00</timeStamp>
+    <typeFullName>
+      <string>CameraTargetConstraint</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>e934b5319cd4926488bdb3b2ace29d3e</guid>
+    <fileName>Assets/Scripts/Camera/CameraThirdPerson.cs</fileName>
+    <timeStamp>2024-10-02T23:23:57.7195298+10:00</timeStamp>
+    <typeFullName>
+      <string>CameraThirdPerson</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>91213d03bec0d6e488a7d78e8f77c661</guid>
+    <fileName>Assets/Scripts/Camera/CameraVolumn.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.4809344+10:00</timeStamp>
+    <typeFullName>
+      <string>CameraVolumn</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>3aabfc420e8a4c24dac1a0c3f933f9d1</guid>
+    <fileName>Assets/Scripts/Camera/CameraZoom.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.4829295+10:00</timeStamp>
+    <typeFullName>
+      <string>CameraZoom</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>6048a9f47ca10b844ba29c9f6252cb69</guid>
+    <fileName>Assets/Scripts/Camera/ICameraEventListener.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.4852465+10:00</timeStamp>
+    <typeFullName>
+      <string>ICameraEventListener</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>d07fa711dd3a323429c425dc247c3e65</guid>
+    <fileName>Assets/Scripts/Character/Controller.cs</fileName>
+    <timeStamp>2024-10-03T12:02:12.44288+10:00</timeStamp>
+    <typeFullName>
+      <string>Controller</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>b3af6f010ae7bcd48ae3715ce2949e62</guid>
+    <fileName>Assets/Scripts/Character/DamageListener.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.4907323+10:00</timeStamp>
+    <typeFullName>
+      <string>DamageListener</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>3c34258212620f64ebab267ca805df0c</guid>
+    <fileName>Assets/Scripts/Character/InventoryManager.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.4937247+10:00</timeStamp>
+    <typeFullName>
+      <string>InventoryManager</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>b646720ba3a77d444b16baea825409fc</guid>
+    <fileName>Assets/Scripts/Character/LeftWalk.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.4947212+10:00</timeStamp>
+    <typeFullName>
+      <string>LeftWalk</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>b23e0cb0b8c0fbb42ab1a0245c5a5342</guid>
+    <fileName>Assets/Scripts/Character/PlayerController.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.4967168+10:00</timeStamp>
+    <typeFullName>
+      <string>PlayerController</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>11ef4d3c53929614d885bb2291a809f4</guid>
+    <fileName>Assets/Scripts/Character/PlayerControllerThirdPerson.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5000996+10:00</timeStamp>
+    <typeFullName>
+      <string>PlayerControllerThirdPerson</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>8a0f4db8fbfaa3946b48200fe7bd5f1e</guid>
+    <fileName>Assets/Scripts/Character/PotionController.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.502515+10:00</timeStamp>
+    <typeFullName>
+      <string>PotionController</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>50353c285476e174ab4652a0d634ad7f</guid>
+    <fileName>Assets/Scripts/Character/RightWalk.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5043717+10:00</timeStamp>
+    <typeFullName>
+      <string>RightWalk</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>b122683339d1e1e4ab3f3e74fd4f5954</guid>
+    <fileName>Assets/Scripts/Character/Shoot.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5063683+10:00</timeStamp>
+    <typeFullName>
+      <string>Shoot</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>92dc1ef4c08b6a14b8725383c772c94d</guid>
+    <fileName>Assets/Scripts/Control/InputAction.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.519088+10:00</timeStamp>
+    <typeFullName>
+      <string>InputAction</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>f9e030164616d4545b6d5b83ffe4a88e</guid>
+    <fileName>Assets/Scripts/Control/InputAxis.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5210826+10:00</timeStamp>
+    <typeFullName>
+      <string>InputAxis</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>839fcd3c0ced2ef43a0737722ea28362</guid>
+    <fileName>Assets/Scripts/Control/InputController.cs</fileName>
+    <timeStamp>2024-10-03T12:02:12.4478666+10:00</timeStamp>
+    <typeFullName>
+      <string>InputController</string>
+      <string>InputController+InputProfileType</string>
+      <string>InputController+InputLayerType</string>
+      <string>InputController+EmulatedAxisButtonState</string>
+      <string>InputController+InputProfilePair</string>
+      <string>InputController+InputLayerPair</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>6078a4971102b3a4eb0c1b5900c474dd</guid>
+    <fileName>Assets/Scripts/Control/InputLayer.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5250886+10:00</timeStamp>
+    <typeFullName>
+      <string>InputLayer</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>f3a18b60d85dc904889479bb132ca050</guid>
+    <fileName>Assets/Scripts/Control/InputMapping.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.528118+10:00</timeStamp>
+    <typeFullName>
+      <string>InputMapping</string>
+      <string>InputMapping+InputElement</string>
+      <string>InputMapping+AxisElement</string>
+      <string>InputMapping+ActionAxisMappingElement</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>b85ecb57bd48164448910a4546b12d00</guid>
+    <fileName>Assets/Scripts/Data/DisplayDatabase.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.531226+10:00</timeStamp>
+    <typeFullName>
+      <string>DisplayDatabase</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>fa9ddc12acd4a5b499df385eb6d28a54</guid>
+    <fileName>Assets/Scripts/Data/PlayerMovementData.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5458012+10:00</timeStamp>
+    <typeFullName>
+      <string>PlayerMovementData</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>e81c13e8ad5d95b49955a9b683dcadf6</guid>
+    <fileName>Assets/Scripts/Data/PotionGameplayData.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5497904+10:00</timeStamp>
+    <typeFullName>
+      <string>PotionGameplayData</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>c2cf5e1491814404097ef72ff5c69816</guid>
+    <fileName>Assets/Scripts/Data/PotionRecipes.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5511985+10:00</timeStamp>
+    <typeFullName>
+      <string>ExtremeExperiments.PotionRecipes</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>aa5a3c9f1343f2b4c89a432098890783</guid>
+    <fileName>Assets/Scripts/Enemies/CerebralController.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5561863+10:00</timeStamp>
+    <typeFullName>
+      <string>CerebralController</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>1bb7c15ea6e3dd047b35738210b1e9d0</guid>
+    <fileName>Assets/Scripts/Enemies/HornshroomController.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5581814+10:00</timeStamp>
+    <typeFullName>
+      <string>HornshroomController</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>56da6dc329f612b48ad4d97d6850313f</guid>
+    <fileName>Assets/Scripts/Enemies/InvershroomController.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5612072+10:00</timeStamp>
+    <typeFullName>
+      <string>InvershroomController</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>19c121919c0b2db4c97e3687a92d9376</guid>
+    <fileName>Assets/Scripts/Enemies/LadybugController.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5630997+10:00</timeStamp>
+    <typeFullName>
+      <string>LadybugController</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>aec65c83a2aca56469cea5aea0a8bdb6</guid>
+    <fileName>Assets/Scripts/Enemies/MushroomStatus.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5650952+10:00</timeStamp>
+    <typeFullName>
+      <string>ExtremeExperiments.MushroomStatus</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>0a8549a1ace4da042846adff9c400fff</guid>
+    <fileName>Assets/Scripts/Enemies/MushroomType.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5670907+10:00</timeStamp>
+    <typeFullName>
+      <string>ExtremeExperiments.MushroomType</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>1f51172c437f1e3469008e26ac56d4f2</guid>
+    <fileName>Assets/Scripts/Enemies/WarroirController.cs</fileName>
+    <timeStamp>2024-10-03T13:38:04.3224543+10:00</timeStamp>
+    <typeFullName>
+      <string>WarroirController</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>e6eb4138623a55d478101ece49de843d</guid>
+    <fileName>Assets/Scripts/Items/GameHudDisplayData.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.5730849+10:00</timeStamp>
+    <typeFullName>
+      <string>GameHudDisplayData</string>
+      <string>GameHudDisplayData+SporeElement</string>
+      <string>GameHudDisplayData+PotionElement</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>52b6f2305fb56f041b45432af1236992</guid>
+    <fileName>Assets/Scripts/Items/IngredientDisplayData.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.575069+10:00</timeStamp>
+    <typeFullName>
+      <string>IngredientDisplayData</string>
+      <string>IngredientDisplayData+IngredientElement</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>40612c7f0a46b9b46aed061342456c04</guid>
+    <fileName>Assets/Scripts/Items/IngredientType.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.577064+10:00</timeStamp>
+    <typeFullName>
+      <string>IngredientType</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>9a8004a80a3941d459f7272056c2ef0b</guid>
+    <fileName>Assets/Scripts/Items/Inventory.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6314943+10:00</timeStamp>
+    <typeFullName>
+      <string>Inventory</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>404b35b4317934541b77a81024cffd54</guid>
+    <fileName>Assets/Scripts/Items/PotionData.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6334888+10:00</timeStamp>
+    <typeFullName>
+      <string>ExtremeExperiments.PotionData</string>
+      <string>ExtremeExperiments.Ingredient</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>36b34ca2d688e8340a6e349fa075db96</guid>
+    <fileName>Assets/Scripts/Items/PotionType.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6353895+10:00</timeStamp>
+    <typeFullName>
+      <string>ExtremeExperiments.PotionType</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>5cf7b1531da56104c9ee0aac57e9ac4f</guid>
+    <fileName>Assets/Scripts/Misc/CameraSettings.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6383833+10:00</timeStamp>
+    <typeFullName>
+      <string>CameraSettings</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>4d18e8a37315fcf4a91c0d04142aac0f</guid>
+    <fileName>Assets/Scripts/Misc/GraphicsSettings.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6474744+10:00</timeStamp>
+    <typeFullName>
+      <string>GraphicsSettings</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>f586d703985cf854cafb65acbefec4e6</guid>
+    <fileName>Assets/Scripts/Misc/SoundSettings.cs</fileName>
+    <timeStamp>2024-10-03T12:02:12.452853+10:00</timeStamp>
+    <typeFullName>
+      <string>SoundSettings</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>bfa66530c13a4c74dbcf18643157d141</guid>
+    <fileName>Assets/Scripts/Props/AutoRotating.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6537951+10:00</timeStamp>
+    <typeFullName>
+      <string>AutoRotating</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>16de7318f33121e4f9ea5131193d4b12</guid>
+    <fileName>Assets/Scripts/Props/ButtonController.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6559853+10:00</timeStamp>
+    <typeFullName>
+      <string>ButtonController</string>
+      <string>ButtonController+ButtonFunctions</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>aeaf4ea158f41f045a27e37b3dd54046</guid>
+    <fileName>Assets/Scripts/Props/Candle.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.65848+10:00</timeStamp>
+    <typeFullName>
+      <string>Candle</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>ab8f440adba5ea64eaca7ba117e3b8b1</guid>
+    <fileName>Assets/Scripts/Props/CandleRiddle.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6604762+10:00</timeStamp>
+    <typeFullName>
+      <string>CandleRiddle</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>59d67c067ec45674584b6845d0144433</guid>
+    <fileName>Assets/Scripts/Props/DamageZone.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6624702+10:00</timeStamp>
+    <typeFullName>
+      <string>DamageZone</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>9c9b423dc3ab3794d827b8275ce9741e</guid>
+    <fileName>Assets/Scripts/Props/DumpsterLockerController.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6641685+10:00</timeStamp>
+    <typeFullName>
+      <string>DumpsterLockerController</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>6baecaa07aa269c4190fb9ec38a47812</guid>
+    <fileName>Assets/Scripts/Props/ElevatorController.cs</fileName>
+    <timeStamp>2024-10-02T23:34:19.7958305+10:00</timeStamp>
+    <typeFullName>
+      <string>ElevatorController</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>3913cc310f905b1418619ddae5307e48</guid>
+    <fileName>Assets/Scripts/Props/FaceToTarget.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6688948+10:00</timeStamp>
+    <typeFullName>
+      <string>FaceToTarget</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>2f1f2bd7c83ea654e84392fcc5a66ecf</guid>
+    <fileName>Assets/Scripts/Props/HiddenButtonPuzzle.cs</fileName>
+    <timeStamp>2024-10-02T21:44:03.2971402+10:00</timeStamp>
+    <typeFullName>
+      <string>HiddenButtonPuzzle</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>a9b30790c98f42f4a8d191475e041555</guid>
+    <fileName>Assets/Scripts/Props/InteractionHint.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6708905+10:00</timeStamp>
+    <typeFullName>
+      <string>InteractionHint</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>d05ffc589bac2814fa77a97017efac3f</guid>
+    <fileName>Assets/Scripts/Props/LogicRiddle.cs</fileName>
+    <timeStamp>2024-10-03T15:03:28.3552994+10:00</timeStamp>
+    <typeFullName>
+      <string>LogicRiddle</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>53a7d2480e269a545b0d044e0bb9989f</guid>
+    <fileName>Assets/Scripts/Props/Workbench.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6728842+10:00</timeStamp>
+    <typeFullName>
+      <string>Workbench</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>5cff51376f09b47689ecc8565885a6a0</guid>
+    <fileName>Assets/Scripts/Sound/AudioManager.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6758756+10:00</timeStamp>
+    <typeFullName>
+      <string>AudioManager</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>2a496a529f29949c8b0787e7bd632851</guid>
+    <fileName>Assets/Scripts/Sound/SoundManager.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6780574+10:00</timeStamp>
+    <typeFullName>
+      <string>SoundManager</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>887aac055a0f4aa4c93d2c6c1d3d8240</guid>
+    <fileName>Assets/Scripts/Spores/DropItem.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6818555+10:00</timeStamp>
+    <typeFullName>
+      <string>DropItem</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>7d4ade4ce58012a4ead43dbf61778150</guid>
+    <fileName>Assets/Scripts/Spores/DropItemProperty.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6838517+10:00</timeStamp>
+    <typeFullName>
+      <string>DropItemProperty</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>6812a2905febae04bbc442d64253c085</guid>
+    <fileName>Assets/Scripts/Spores/MovingForward.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6858464+10:00</timeStamp>
+    <typeFullName>
+      <string>MovingForward</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>e50ca6c5f89a14e8fa5bf3a2c38da457</guid>
+    <fileName>Assets/Scripts/Spores/SporeInitializer.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6878411+10:00</timeStamp>
+    <typeFullName>
+      <string>SporeInitializer</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>fc6d33c1ea248e84fa483c0cfd23f809</guid>
+    <fileName>Assets/Scripts/Utils/ControllerKeyTester.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6918304+10:00</timeStamp>
+    <typeFullName>
+      <string>ControllerKeyTester</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>7ad6a4de8ab56754899f0ded082f2bb4</guid>
+    <fileName>Assets/Scripts/Utils/DestroyTimeout.cs</fileName>
+    <timeStamp>2024-10-02T20:07:44.6941188+10:00</timeStamp>
+    <typeFullName>
+      <string>DestroyTimeout</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>d51103bf3adfa3c4ab057bec3d58d03c</guid>
+    <fileName>Assets/UI/Scripts/CommandMenu.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.0678382+10:00</timeStamp>
+    <typeFullName>
+      <string>CommandMenu</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>bbc67b5510c0b1142be6b751d21d10ee</guid>
+    <fileName>Assets/UI/Scripts/CommandMenuBehaviour.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.0688355+10:00</timeStamp>
+    <typeFullName>
+      <string>CommandMenuBehaviour</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>3f94f0ded8a18a74098ebf2f78198225</guid>
+    <fileName>Assets/UI/Scripts/DeathSplash.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.0718274+10:00</timeStamp>
+    <typeFullName>
+      <string>DeathSplash</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>14fdaca64e21662438279de783b2792c</guid>
+    <fileName>Assets/UI/Scripts/GameHUD.cs</fileName>
+    <timeStamp>2024-10-02T23:23:57.7791351+10:00</timeStamp>
+    <typeFullName>
+      <string>GameHUD</string>
+      <string>GameHUD+UpdateHintEventData</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>a585c730f2b8e284f942e81458cadcb0</guid>
+    <fileName>Assets/UI/Scripts/GameHUDView.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.0758169+10:00</timeStamp>
+    <typeFullName>
+      <string>GameHUDView</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>a5084fbbf0d67f840b924b2f5d7b798d</guid>
+    <fileName>Assets/UI/Scripts/InventoryUI.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.0778107+10:00</timeStamp>
+    <typeFullName>
+      <string>InventoryUI</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>4ce2ae6b9736dea43b3ac372cffa67fb</guid>
+    <fileName>Assets/UI/Scripts/InventoryUIBehaviour.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.0827973+10:00</timeStamp>
+    <typeFullName>
+      <string>InventoryUIBehaviour</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>98e6454bbe71b6546abc84682e5da888</guid>
+    <fileName>Assets/UI/Scripts/LevelSelectionMenu.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.0837956+10:00</timeStamp>
+    <typeFullName>
+      <string>LevelSelectionmenu</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>ba8b75539251814498c5e87304756633</guid>
+    <fileName>Assets/UI/Scripts/MainMenu.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.0857904+10:00</timeStamp>
+    <typeFullName>
+      <string>MainMenu</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>951d331ac1c68244e9e6bd1c086f83a7</guid>
+    <fileName>Assets/UI/Scripts/PauseMenu.cs</fileName>
+    <timeStamp>2024-10-02T23:23:57.7851194+10:00</timeStamp>
+    <typeFullName>
+      <string>PauseMenu</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>6e5c1940eee881847b569b3fa9764624</guid>
+    <fileName>Assets/UI/Scripts/PotionMaker.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.0897799+10:00</timeStamp>
+    <typeFullName>
+      <string>PotionMaker</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>588704f449c2e234182ba5d82fdd9ae2</guid>
+    <fileName>Assets/UI/Scripts/PotionMakerBehaviour.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.0927727+10:00</timeStamp>
+    <typeFullName>
+      <string>PotionMakerBehaviour</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>69430ba3beadadf46a97761a1afdfcb6</guid>
+    <fileName>Assets/UI/Scripts/PotionMakerView.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.0947672+10:00</timeStamp>
+    <typeFullName>
+      <string>PotionMakerView</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>b88b5515f8ffd26408f935ea684bb7ad</guid>
+    <fileName>Assets/UI/Scripts/SettingsMenu.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.0967598+10:00</timeStamp>
+    <typeFullName>
+      <string>SettingsMenu</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>e2336a28ce84002448f3042f53a44c97</guid>
+    <fileName>Assets/UI/Scripts/UIController.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.0987543+10:00</timeStamp>
+    <typeFullName>
+      <string>UIController</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+  <TypeDate>
+    <guid>30d63b4ad45ea9a4d8c870dc0637c578</guid>
+    <fileName>Assets/UI/Scripts/WallNoteView.cs</fileName>
+    <timeStamp>2024-10-02T20:07:48.1007493+10:00</timeStamp>
+    <typeFullName>
+      <string>WallNoteView</string>
+    </typeFullName>
+    <assembly>Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null</assembly>
+  </TypeDate>
+</ArrayOfTypeDate>

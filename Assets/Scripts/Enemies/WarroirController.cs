@@ -135,6 +135,7 @@ public class WarroirController : MonoBehaviour
         } else if (sporeTypeCollision == MushroomStatus.HYPNOSIS) {
             status = MushroomStatus.HYPNOSIS;
             speed = speed/2;
+            atk = atk / 2;
         } else if (sporeTypeCollision == MushroomStatus.INVERSE) {
             status = MushroomStatus.INVERSE;
             atk = atk/2;
