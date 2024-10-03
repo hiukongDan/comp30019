@@ -17,6 +17,8 @@ public class CameraTargetConstraint : MonoBehaviour
     [Range(0f, 1f)]
     public float angleDeadZone;
 
+    public CameraSettings cameraSettings;
+
     private Vector3 m_targetPos;
 
     private float radius2;
@@ -37,7 +39,7 @@ public class CameraTargetConstraint : MonoBehaviour
     {
         if (inputController.currentInputLayer == InputController.InputLayerType.PLAY_LAYER)
         {
-            Vector3 playerInput = new Vector3(inputController.GetAxis(InputAxis.R_Horizontal), 0, inputController.GetAxis(InputAxis.R_Vertical));
+            Vector3 playerInputRaw = new Vector3(inputController.GetAxis(InputAxis.R_Horizontal), 0, inputController.GetAxis(InputAxis.R_Vertical));
             Vector3 playerMovementIntent = new Vector3(inputController.GetAxis(InputAxis.Horizontal), 0, inputController.GetAxis(InputAxis.Vertical));
             Vector3 camDir = currentCamera.transform.forward;
             Vector3 transformCenter = transform.position + offset;
@@ -46,9 +48,12 @@ public class CameraTargetConstraint : MonoBehaviour
             Vector3 newPlaneUp = -camDir;
 
             // if player not moving and start looking around
-            if (playerMovementIntent.magnitude < controllerDeadZone && playerInput.magnitude > controllerDeadZone
+            if (playerMovementIntent.magnitude < controllerDeadZone && playerInputRaw.magnitude > controllerDeadZone
                 && currentCamera != null && camDir.magnitude > 0)
             {
+                Vector3 playerInput = playerInputRaw;
+                playerInput.x *= (cameraSettings.isInverseHorizontal ? -1 : 1) * cameraSettings.cameraHorizontalSpeed;
+                playerInput.z *= (cameraSettings.isInverseVertical ? -1 : 1) * cameraSettings.cameraVerticalSpeed;
                 Vector3 moveDelta = (Vector3)(Matrix4x4.Rotate(Quaternion.LookRotation(newPlaneForward, newPlaneUp)) * playerInput)
                     * Time.deltaTime * speed;
 
@@ -60,8 +65,10 @@ public class CameraTargetConstraint : MonoBehaviour
                     m_targetPos = newTargetPos;
                 }
             }
-            // if player not looking around then set target to origin
-            else
+            // if player not looking around then set target to origin and the input profile is not keyboard mouse
+            else if (
+                (inputController.currentProfile == InputController.InputProfileType.KEYBOARD_MOUSE && playerMovementIntent.magnitude >= controllerDeadZone) ||
+                inputController.currentProfile != InputController.InputProfileType.KEYBOARD_MOUSE)
             {
                 // m_targetPos = Vector3.Lerp(m_targetPos, transform.position + offset, fallbackSmoothness);
                 m_targetPos = transformCenter;
