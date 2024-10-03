@@ -1,16 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.ProBuilder.MeshOperations;
 
 public class SettingsMenu : CommandMenu
 {
     // Resume/Back, Camera, Graphics, Controller, Sound
     public CommandMenu prevMenu;
 
-    public CameraSettings cameraSettings;
-    public GraphicsSettings graphicsSettings;
-    public SoundSettings soundSettings;
-    public ControllerSettings controllerSettings;
+    private readonly List<string> tabList = new List<string>{"Camera", "Graphics", "Controller", "Sound"};
 
     public void OnBackEnter()
     {
@@ -40,7 +39,7 @@ public class SettingsMenu : CommandMenu
 
     public void OnCameraPress()
     {
-
+        openTab("Camera");
     }
 
     public void OnGraphicsEnter()
@@ -55,7 +54,7 @@ public class SettingsMenu : CommandMenu
 
     public void OnGraphicsPress()
     {
-
+        openTab("Graphics");
     }
 
     public void OnControllerEnter()
@@ -70,7 +69,7 @@ public class SettingsMenu : CommandMenu
 
     public void OnControllerPress()
     {
-
+        openTab("Controller");
     }
 
     public void OnSoundEnter()
@@ -85,7 +84,7 @@ public class SettingsMenu : CommandMenu
 
     public void OnSoundPress()
     {
-
+        openTab("Sound");
     }
 
     public void OnIconEnter()
@@ -101,5 +100,23 @@ public class SettingsMenu : CommandMenu
     public void OnIconPress()
     {
 
+    }
+
+    private void openTab(string tab)
+    {
+        if (tabList.Contains(tab))
+        {
+            closeAllTabs();
+            transform.Find($"Active/Panels/{tab}").gameObject.SetActive(true);
+        }
+    }
+
+    private void closeAllTabs()
+    {
+        Transform panel = transform.Find("Active/Panels");
+        foreach (string t in tabList)
+        {
+            panel.Find(t).gameObject.SetActive(false);
+        }
     }
 }
