@@ -42,12 +42,23 @@ placeholder for it [here](GDD.md).
 - **Interview & Questionnaires**
     <p> Interview can provide valuable insights and potential suggestions of the game while questionnaires can provide quantitative data which is easy to analyze and have great scalability. </p>
     <p> Questions for interview: <br>
-    1. What aspect of our game do you like the most? <br>
-    2. Can you give a brief evaluation of our game? <br>
-    3. Do you like the art style of our game? <br>
-    4. Do you like the puzzles? <br>
-    5. Anything for improvements?
+    1. What is your overall impression of *Echoes of Mushroom Lab*?<br>
+    2. Which aspect do you believe stands out the most, and why do you think it’s representative of the game’s essence?<br>
+    3. How would you describe the overall atmosphere of the game?<br>
+    4. What specific elements (like lighting, color palette, environment design) contributed to creating an eerie feeling?<br>
+    5. Were there any moments or scenes that made you feel particularly immersed in the game’s world? Can you describe what happened and why it resonated with you?<br>
+    6. Do you feel the tension building throughout *Echoes of Mushroom Lab*? Are there any specific improvements you would suggest to enhance this sense of tension even further?<br>
+    7. Do you think that I do not care to check events that are happening in the real world during the game? Why or why not?<br>
+    8. Do you enjoy collecting spores and crafting potions during gameplay? Do you feel stuck or find it difficult to craft potions?<br>
+    9. Do you feel creative during gameplay? Why or why not?<br>
+    10. Do you think our game leaves your imagination in some aspect? Could you talk about your imagination of the further story of our game?<br>
+    11. Did you feel connected to the character and their role as a test subject? Why or why not?<br>
+    12. How responsive did the controls feel during the shooting and puzzle-solving interactions? (i.e., did they perform correctly and immediately?)<br>
+    13. Do you think the game UI is easy to navigate? Do you have any suggestions to help us improve?<br>
+    14. Do you want to share this game with others?<br>
+    15. Is there anything you think that we can improve?<br>
     </p>
+    <p> Link to the questionnaire: https://forms.office.com/Pages/ResponsePage.aspx?id=z_NbDvQft0aRdlLFOMIqTQnUd_51E75FkQh64xC2mPBUM0lEVE9MM0FEWEVWMVBJVkpWVUpBUUUzVC4u </p>
     
 
 ### Participants
@@ -71,7 +82,6 @@ placeholder for it [here](GDD.md).
 - **From Querying Techniques**
     <p> During the interview, text note (questions of experimenters and answers from participants) will be written down and collected by experimenters. The conversation may also be recorded and convert to text if it possible. </p>
     <p> For uestionnaire, we will use Microsoft Forms to create questionnaire and collect responses. </p>
-    <p> Link to the questionnaire: https://forms.office.com/Pages/ResponsePage.aspx?id=z_NbDvQft0aRdlLFOMIqTQnUd_51E75FkQh64xC2mPBUM0lEVE9MM0FEWEVWMVBJVkpWVUpBUUUzVC4u </p>
 
 
 ### Data Analysis
