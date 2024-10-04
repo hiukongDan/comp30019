@@ -130,7 +130,7 @@ public class Controller : MonoBehaviour
                 changeCharacterMaterial(sporeType);
                 changeSporeEvent.Invoke();
             } 
-            else if (inputController.GetKeyDown(InputAction.FIRE))
+            else if (Input.GetMouseButtonUp(0))
             {
                 SpawnSpore();
                 shootEvent.Invoke();
