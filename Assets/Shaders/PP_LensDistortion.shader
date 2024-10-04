@@ -50,32 +50,18 @@ Shader "PostProcessing/PP_LensDistortion"
 
             fixed4 frag (v2f i) : SV_Target
             {
-                // fixed4 col = tex2D(_MainTex, i.uv);
-                // float __d = distance(float2(0,0.5), float2(0.5, 0.5)); // border to center distance
-                // float _d = smoothstep(0, __d, d);   // saturate d
-                // float _d = smoothstep(d, 0, 1-_CornerDistortionRate);
-                //d = d <= __d ? d : _d;
-                // float k = (_K1 * d) / (_K1 * __d);  // map to [0, 1]
-                // k = pow(k,4);
-                // d = d * distance(float2(0,0), _MainTex_TexelSize.zw);
-                // float rad = atan2(_uv.y, _uv.x);
-                //float2 new_uv = _uv / k;
-                //new_uv.x = _uv.x - sign(_uv.x) * clamp(k.x * _MainTex_TexelSize.x, 0, abs(_uv.x));
-                //new_uv.y = _uv.y - sign(_uv.y) * clamp(k.y * _MainTex_TexelSize.y, 0, abs(_uv.y));
-                
-                //_uv = clamp(_uv/s, -1, 1);
-                //_uv = (_uv + 1.0) / 2.0;
-
-                // just invert the colors
-                // col.rgb = 0.1f * col.rgb;
-                // return fixed4(smoothstep(0, 1, d/2), 0,0,0);
-                // return fixed4(_MainTex_TexelSize.x*1000, _MainTex_TexelSize.y*1000,0,0);
+                // distance to screen center
                 float d = distance(i.uv, float2(0.5, 0.5));
-                float2 _uv = i.uv * 2.0 - 1.0;  // map to [-1,1]
+                // map to [-1,1]
+                float2 _uv = i.uv * 2.0 - 1.0;
+                // distortion degree
                 float k = 1 + _K1 * d * d + _K2 * pow(d,4);
+                // map to new uv
                 float2 new_uv = _uv / k;
                 float2 res_uv = lerp(_uv, new_uv, _DistortionRate);
+                // map back to [0,1]
                 res_uv = (res_uv + 1.0) / 2.0;
+                
                 fixed4 col = tex2D(_MainTex, res_uv);
                 return col;
                

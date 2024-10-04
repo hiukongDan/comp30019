@@ -100,6 +100,11 @@ public class SettingsMenu : CommandMenu
 
     }
 
+    protected new void OnUIReturn()
+    {
+        OnBackPress();
+    }
+
     private void openTab(string tab)
     {
         if (tabList.Contains(tab))

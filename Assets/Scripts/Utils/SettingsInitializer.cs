@@ -1,5 +1,7 @@
 using System.Collections;
+using System.Text.RegularExpressions;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SettingsInitializer : MonoBehaviour
 {
@@ -25,6 +27,32 @@ public class SettingsInitializer : MonoBehaviour
     void Start()
     {
         StartCoroutine(doLateStart());
+        SceneManager.activeSceneChanged += onSceneChange;
+    }
+
+    private void onSceneChange(Scene prev, Scene next)
+    {
+        string levelName = next.name;
+
+        if (levelName.StartsWith("level"))
+        {
+            // get level number from level name: e.g. level1_probuilder
+            int ll = "level".Length;
+            int level = int.Parse(levelName.Substring(ll, 1));
+
+            // store bigger level integer
+            if (PlayerPrefs.HasKey("Level"))
+            {
+                if (PlayerPrefs.GetInt("Level") < level)
+                {
+                    PlayerPrefs.SetInt("Level", level);
+                }
+            }
+            else
+            {
+                PlayerPrefs.SetInt("Level", level);
+            }
+        }
     }
 
     IEnumerator doLateStart()

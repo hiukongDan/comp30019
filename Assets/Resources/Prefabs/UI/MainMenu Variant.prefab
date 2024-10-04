@@ -835,5 +835,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   startScene: level1_probulider
-  levelSelection: LevelSelection
+  levelSelectionMenu: {fileID: 0}
   settingsMenu: {fileID: 0}

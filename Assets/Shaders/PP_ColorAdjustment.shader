@@ -38,7 +38,7 @@ Shader "PostProcessing/PP_ColorAdjustment"
                 return o;
             }
 
-            // https://chilliant.com/rgb2hsv.html
+            // color conversion functions taken from https://chilliant.com/rgb2hsv.html
             float3 HUEtoRGB(in float H)
             {
                 float R = abs(H * 6 - 3) - 1;
