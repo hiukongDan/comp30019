@@ -41,7 +41,7 @@ public class InputController : MonoBehaviour
     [Serializable]
     private class EmulatedAxisButtonFrameData
     {
-        public bool[] states;
+        public bool[] states;   // index = (int)EmulatedAxisButtonState
         public float prevFrameValue;
         public float currFrameValue;
     }
@@ -152,6 +152,10 @@ public class InputController : MonoBehaviour
     {
         if (enableInput && InputLayerDict[currentInputLayer].ContainsAction(action))
         {
+            if (emulatedAxisButtonState != null && emulatedAxisButtonState.ContainsKey(action))
+            {
+                return queryEmulatedAxisButtonState(action, EmulatedAxisButtonState.PRESSED);
+            }
             return InputProfileDict[currentProfile].GetKey(action);
         }
         return false;
@@ -161,6 +165,10 @@ public class InputController : MonoBehaviour
     {
         if (enableInput && InputLayerDict[currentInputLayer].ContainsAction(action))
         {
+            if (emulatedAxisButtonState != null && emulatedAxisButtonState.ContainsKey(action))
+            {
+                return queryEmulatedAxisButtonState(action, EmulatedAxisButtonState.UP);
+            }
             return InputProfileDict[currentProfile].GetKeyUp(action);
         }
         return false;
@@ -170,6 +178,10 @@ public class InputController : MonoBehaviour
     {
         if (InputLayerDict[currentInputLayer].ContainsAction(action))
         {
+            if (emulatedAxisButtonState != null && emulatedAxisButtonState.ContainsKey(action))
+            {
+                return queryEmulatedAxisButtonState(action, EmulatedAxisButtonState.DOWN);
+            }
             return InputProfileDict[currentProfile].GetKeyDown(action);
         }
         return false;
@@ -193,6 +205,7 @@ public class InputController : MonoBehaviour
             currentProfile = profile;
             switchInputProfileEvent.Invoke();
 
+            buildEmulatedAxisButtonStateDict();
             toggleCursorVisibility();
         }
     }
@@ -215,13 +228,11 @@ public class InputController : MonoBehaviour
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
-            Debug.Log("Visible");
         }
         else
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
-            Debug.Log("inVisible");
         }
     }
 
@@ -255,12 +266,36 @@ public class InputController : MonoBehaviour
         if (code.ToString().StartsWith("Alpha"))
         {
             return code.ToString().Substring(5);
+        } else if(currentProfile == InputProfileType.XBOX_CONTROLLER)
+        {
+            if (code == KeyCode.None)
+            {
+                return InputProfileDict[currentProfile].GetButtonAxisName(action);
+            } else
+            {
+                return ControllerAxisButtonData.GetXBoxButtonName(code);
+            }
+            
+        } else if(currentProfile == InputProfileType.PS_CONTROLLER)
+        {
+            if (code == KeyCode.None)
+            {
+                return InputProfileDict[currentProfile].GetButtonAxisName(action);
+            }
+            else
+            {
+                return ControllerAxisButtonData.GetPSButtonName(code);
+            }
         }
         return code.ToString();
     }
 
     public string GetInputAxisName(InputAxis axis)
     {
+        if (currentProfile == InputProfileType.XBOX_CONTROLLER)
+        {
+            return ControllerAxisButtonData.GetXBoxAxisName(InputProfileDict[currentProfile].GetAxisName(axis));
+        }
         return InputProfileDict[currentProfile].GetAxisName(axis);
     }
 
@@ -276,6 +311,15 @@ public class InputController : MonoBehaviour
     private void Update()
     {
         updateEmulatedAxisButton();
+    }
+
+    private bool queryEmulatedAxisButtonState(InputAction action, EmulatedAxisButtonState state)
+    {
+        if (emulatedAxisButtonState != null && emulatedAxisButtonState.ContainsKey(action))
+        {
+            return emulatedAxisButtonState[action].states[(int)state];
+        }
+        return false;
     }
 
     private void buildEmulatedAxisButtonStateDict()

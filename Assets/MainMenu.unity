@@ -415,10 +415,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: InputController
       objectReference: {fileID: 0}
-    - target: {fileID: 2791437601833871486, guid: 297002c5eae9d474b994f03a6aaf85ba, type: 3}
-      propertyPath: initLayer
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6502006204817579725, guid: 297002c5eae9d474b994f03a6aaf85ba, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -656,6 +652,10 @@ PrefabInstance:
     - target: {fileID: 6218569721086533525, guid: daf20bdf7e7705a4e9916d1fd578d9c5, type: 3}
       propertyPath: m_Name
       value: LevelSelectionMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 6659084460233108771, guid: daf20bdf7e7705a4e9916d1fd578d9c5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -1.5639648
       objectReference: {fileID: 0}
     - target: {fileID: 7826574979689607804, guid: daf20bdf7e7705a4e9916d1fd578d9c5, type: 3}
       propertyPath: mainMenu

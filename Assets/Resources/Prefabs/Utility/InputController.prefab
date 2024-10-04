@@ -50,6 +50,8 @@ MonoBehaviour:
     mapping: {fileID: 11400000, guid: 80aafdb6a912b7c4f9ff54390da1e176, type: 2}
   - type: 1
     mapping: {fileID: 11400000, guid: 35139e3307559a6498d946e159d13b21, type: 2}
+  - type: 2
+    mapping: {fileID: 11400000, guid: 52eb351cc37136840979cd7ffb562ccb, type: 2}
   inputLayers:
   - type: 0
     layer: {fileID: 11400000, guid: 8c39290d1bcd2c44ab2e7fbbff4261fc, type: 2}
@@ -62,7 +64,7 @@ MonoBehaviour:
   - type: 4
     layer: {fileID: 11400000, guid: 39328305aaeae96468374f18604dce41, type: 2}
   initProfile: 0
-  initLayer: 0
+  initLayer: 1
   showCursorLayers: 0100000004000000
   enableInputEvent:
     m_PersistentCalls:
@@ -97,11 +99,11 @@ MonoBehaviour:
   - Mouse Y axis
   - X axis
   - Y axis
-  - 4th axis
-  - 5th axis
   - 6th axis
   - 7th axis
   - 8th axis
   - 9th axis
   - 10th axis
   - 3rd axis
+  - 5th axis
+  - 4th axis

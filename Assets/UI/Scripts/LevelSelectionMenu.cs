@@ -14,7 +14,6 @@ public class LevelSelectionMenu : CommandMenu
     public List<string> levelTitles;
     public List<string> levelDescriptions;
 
-    private InputController inputController;
     private int currentLevelSelection;
     private Transform levelsParent;
     private Transform levelInfo;
