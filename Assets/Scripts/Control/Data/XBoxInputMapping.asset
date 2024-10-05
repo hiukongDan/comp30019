@@ -35,6 +35,8 @@ MonoBehaviour:
     key: 337
   - action: 10
     key: 0
+  - action: 11
+    key: 336
   - action: 21
     key: 0
   - action: 22
@@ -75,39 +77,49 @@ MonoBehaviour:
     axis: 5
     threshold: 0.8
     isGreater: 1
+    name: RT
   - action: 10
     axis: 4
     threshold: 0.8
     isGreater: 1
+    name: LT
   - action: 7
     axis: 7
     threshold: -0.8
     isGreater: 0
+    name: Dpad-Left
   - action: 8
     axis: 7
     threshold: 0.8
     isGreater: 1
+    name: Dpad-Right
   - action: 3
     axis: 8
     threshold: 0.8
     isGreater: 1
+    name: Dpad-Up
   - action: 4
     axis: 8
     threshold: -0.8
     isGreater: 0
+    name: Dpad-Down
   - action: 21
     axis: 7
     threshold: -0.8
     isGreater: 0
+    name: Dpad-Left
   - action: 22
     axis: 7
     threshold: 0.8
     isGreater: 1
+    name: Dpad-Right
   - action: 23
     axis: 8
     threshold: 0.8
     isGreater: 1
+    name: Dpad-Up
   - action: 24
     axis: 8
     threshold: -0.8
     isGreater: 0
+    name: Dpad-Down

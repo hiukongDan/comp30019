@@ -9,8 +9,8 @@ public class AudioManager : MonoBehaviour
     public AudioClip buttonClickSound;
     public AudioClip level1Dialog;  
 
-    private AudioSource musicSource;       
-    private AudioSource dialogSource;      
+    public AudioSource musicSource { get; private set; }
+    public AudioSource dialogSource { get; private set; }
 
     void Awake()
     {
@@ -32,7 +32,7 @@ public class AudioManager : MonoBehaviour
     {
         menuMusic = Resources.Load<AudioClip>("Sound Effect/background");
         buttonClickSound = Resources.Load<AudioClip>("Sound Effect/button-click");
-        level1Dialog = Resources.Load<AudioClip>("Sound Effect/level1-D1");  
+        level1Dialog = Resources.Load<AudioClip>("Sound Effect/level1-1");  
 
         // play background music and level1-dialog
         PlayMenuMusic();

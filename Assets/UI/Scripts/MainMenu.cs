@@ -9,8 +9,22 @@ using UnityEngine.UI;
 public class MainMenu : CommandMenu
 {
     public string startScene;
-    public string levelSelection;
+    public LevelSelectionMenu levelSelectionMenu;
     public SettingsMenu settingsMenu;
+
+
+    protected new void OnEnable()
+    {
+        base.OnEnable();
+        if (PlayerPrefs.HasKey("Level"))
+        {
+            int level = PlayerPrefs.GetInt("Level");
+            transform.Find("Active/Buttons/Resume").GetComponent<Button>().interactable = true;
+        } else
+        {
+            transform.Find("Active/Buttons/Resume").GetComponent<Button>().interactable = false;
+        }
+    }
 
     public void OnResumeEnter()
     {
@@ -24,7 +38,18 @@ public class MainMenu : CommandMenu
 
     public void OnResumePress()
     {
-        _updateInteractable("Resume", false);
+        // resume game
+        if (transform.Find("Active/Buttons/Resume").GetComponent<Button>().interactable)
+        {
+            if (PlayerPrefs.HasKey("Level"))
+            {
+                _updateHintMessage("Loading...");
+                int level = PlayerPrefs.GetInt("Level");
+                SceneManager.LoadSceneAsync($"level{level}_probulider");
+                _updateInteractable("All", false);
+                inputController.OnSwitchInputLayer(InputController.InputLayerType.PLAY_LAYER);
+            }
+        }
     }
 
     public void OnNewEnter()
@@ -59,8 +84,8 @@ public class MainMenu : CommandMenu
 
     public void OnLevelSelectionPress()
     {
-        SceneManager.LoadSceneAsync(levelSelection);
-        _updateInteractable("All", false);
+        _updateActive(false);
+        levelSelectionMenu?.SendMessage("OnActivate", true);
     }
     public void OnSettingsEnter()
     {

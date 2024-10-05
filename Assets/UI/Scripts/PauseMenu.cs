@@ -113,4 +113,9 @@ public class PauseMenu : CommandMenu
         _updateActive(true);
         inputController.OnSwitchInputLayer(InputController.InputLayerType.UI_LAYER);
     }
+
+    protected new void OnUIReturn()
+    {
+        OnResumePress();
+    }
 }

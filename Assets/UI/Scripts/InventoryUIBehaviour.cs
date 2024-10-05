@@ -9,6 +9,8 @@ public class InventoryUIBehaviour : MonoBehaviour
     {
         inputController = InputController.GetInstance();
     }
+
+
     void Update()
     {
         if (inputController.currentInputLayer == InputController.InputLayerType.INVENTORY_LAYER)

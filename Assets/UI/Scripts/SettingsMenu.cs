@@ -1,15 +1,13 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
-using UnityEngine.ProBuilder.MeshOperations;
+using TMPro;
 
 public class SettingsMenu : CommandMenu
 {
     // Resume/Back, Camera, Graphics, Controller, Sound
     public CommandMenu prevMenu;
 
-    private readonly List<string> tabList = new List<string>{"Camera", "Graphics", "Controller", "Sound"};
+    public readonly List<string> tabList = new List<string>{"Camera", "Graphics", "Controller", "Sound"};
 
     public void OnBackEnter()
     {
@@ -102,12 +100,18 @@ public class SettingsMenu : CommandMenu
 
     }
 
+    protected new void OnUIReturn()
+    {
+        OnBackPress();
+    }
+
     private void openTab(string tab)
     {
         if (tabList.Contains(tab))
         {
             closeAllTabs();
             transform.Find($"Active/Panels/{tab}").gameObject.SetActive(true);
+            transform.Find($"Active/Panels/Title").GetComponent<TMP_Text>().text = tab;
         }
     }
 

@@ -2,14 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Events;
 
 public class ToggleGroupController : MonoBehaviour
 {
     private ToggleGroup toggleGroup;
-    void Start()
+
+    public UnityEvent toggleChangeEvent;
+
+    public void Start()
     {
         toggleGroup = GetComponent<ToggleGroup>();
-        for(int i = 0; i < transform.childCount; i++)
+        for (int i = 0; i < transform.childCount; i++)
         {
             toggleGroup.RegisterToggle(transform.GetChild(i).GetComponent<Toggle>());
         }
@@ -24,6 +28,7 @@ public class ToggleGroupController : MonoBehaviour
                 t.isOn = false;
             }
         }
+        toggleChangeEvent.Invoke();
     }
 
 }

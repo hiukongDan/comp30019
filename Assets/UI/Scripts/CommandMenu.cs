@@ -106,6 +106,11 @@ public class CommandMenu : MonoBehaviour
         }
     }
 
+    protected void OnUIReturn()
+    {
+
+    }
+
     public void OnActivate(bool active)
     {
         _updateActive(active);

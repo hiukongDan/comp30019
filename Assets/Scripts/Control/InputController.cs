@@ -41,7 +41,7 @@ public class InputController : MonoBehaviour
     [Serializable]
     private class EmulatedAxisButtonFrameData
     {
-        public bool[] states;
+        public bool[] states;   // index = (int)EmulatedAxisButtonState
         public float prevFrameValue;
         public float currFrameValue;
     }
@@ -65,6 +65,8 @@ public class InputController : MonoBehaviour
 
     public InputProfileType initProfile;
     public InputLayerType initLayer;
+
+    public List<InputLayerType> showCursorLayers;
 
     private Dictionary<InputProfileType, InputMapping> inputProfileDict;
     private Dictionary<InputLayerType, InputLayer> inputLayerDict;
@@ -113,7 +115,7 @@ public class InputController : MonoBehaviour
     public UnityEvent disableInputEvent;
     public UnityEvent switchInputLayerEvent;
     public UnityEvent switchInputProfileEvent;
-    
+
 
     private void Awake()
     {
@@ -122,11 +124,14 @@ public class InputController : MonoBehaviour
         if (controllers.Length > 1)
         {
             DestroyImmediate(gameObject);
-        } else
+        }
+        else
         {
             // preseve input controller on scene loading
             DontDestroyOnLoad(gameObject);
+
         }
+        
     }
 
     private void Start()
@@ -139,7 +144,7 @@ public class InputController : MonoBehaviour
     {
         if (focus)
         {
-            // toggleCursorVisibility();
+            toggleCursorVisibility();
         }
     }
 
@@ -147,6 +152,10 @@ public class InputController : MonoBehaviour
     {
         if (enableInput && InputLayerDict[currentInputLayer].ContainsAction(action))
         {
+            if (emulatedAxisButtonState != null && emulatedAxisButtonState.ContainsKey(action))
+            {
+                return queryEmulatedAxisButtonState(action, EmulatedAxisButtonState.PRESSED);
+            }
             return InputProfileDict[currentProfile].GetKey(action);
         }
         return false;
@@ -156,6 +165,10 @@ public class InputController : MonoBehaviour
     {
         if (enableInput && InputLayerDict[currentInputLayer].ContainsAction(action))
         {
+            if (emulatedAxisButtonState != null && emulatedAxisButtonState.ContainsKey(action))
+            {
+                return queryEmulatedAxisButtonState(action, EmulatedAxisButtonState.UP);
+            }
             return InputProfileDict[currentProfile].GetKeyUp(action);
         }
         return false;
@@ -165,6 +178,10 @@ public class InputController : MonoBehaviour
     {
         if (InputLayerDict[currentInputLayer].ContainsAction(action))
         {
+            if (emulatedAxisButtonState != null && emulatedAxisButtonState.ContainsKey(action))
+            {
+                return queryEmulatedAxisButtonState(action, EmulatedAxisButtonState.DOWN);
+            }
             return InputProfileDict[currentProfile].GetKeyDown(action);
         }
         return false;
@@ -187,29 +204,35 @@ public class InputController : MonoBehaviour
             Debug.Log($"Change to profile id={profile}");
             currentProfile = profile;
             switchInputProfileEvent.Invoke();
+
+            buildEmulatedAxisButtonStateDict();
+            toggleCursorVisibility();
         }
     }
 
     public void OnSwitchInputLayer(InputLayerType layer)
     {
-        currentInputLayer = layer;
-        switchInputLayerEvent.Invoke();
+        if (InputLayerDict.ContainsKey(layer))
+        {
+            currentInputLayer = layer;
+            switchInputLayerEvent.Invoke();
 
-        toggleCursorVisibility();
+            toggleCursorVisibility();
+        }
     }
 
     private void toggleCursorVisibility()
     {
         // cursor visibility
-        if (currentInputLayer == InputLayerType.PLAY_LAYER)
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-        }
-        else
+        if (showCursorLayers.Contains(currentInputLayer))
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         }
     }
 
@@ -243,12 +266,36 @@ public class InputController : MonoBehaviour
         if (code.ToString().StartsWith("Alpha"))
         {
             return code.ToString().Substring(5);
+        } else if(currentProfile == InputProfileType.XBOX_CONTROLLER)
+        {
+            if (code == KeyCode.None)
+            {
+                return InputProfileDict[currentProfile].GetButtonAxisName(action);
+            } else
+            {
+                return ControllerAxisButtonData.GetXBoxButtonName(code);
+            }
+            
+        } else if(currentProfile == InputProfileType.PS_CONTROLLER)
+        {
+            if (code == KeyCode.None)
+            {
+                return InputProfileDict[currentProfile].GetButtonAxisName(action);
+            }
+            else
+            {
+                return ControllerAxisButtonData.GetPSButtonName(code);
+            }
         }
         return code.ToString();
     }
 
     public string GetInputAxisName(InputAxis axis)
     {
+        if (currentProfile == InputProfileType.XBOX_CONTROLLER)
+        {
+            return ControllerAxisButtonData.GetXBoxAxisName(InputProfileDict[currentProfile].GetAxisName(axis));
+        }
         return InputProfileDict[currentProfile].GetAxisName(axis);
     }
 
@@ -264,6 +311,15 @@ public class InputController : MonoBehaviour
     private void Update()
     {
         updateEmulatedAxisButton();
+    }
+
+    private bool queryEmulatedAxisButtonState(InputAction action, EmulatedAxisButtonState state)
+    {
+        if (emulatedAxisButtonState != null && emulatedAxisButtonState.ContainsKey(action))
+        {
+            return emulatedAxisButtonState[action].states[(int)state];
+        }
+        return false;
     }
 
     private void buildEmulatedAxisButtonStateDict()

@@ -20,7 +20,7 @@ public class ActionAxisMappingElementDrawer : PropertyDrawer
 
         // Calculate rects
         int rectWidth = 150;
-        string[] propertyNames = { "action", "axis", "threshold", "isGreater" };
+        string[] propertyNames = { "action", "axis", "threshold", "isGreater", "name" };
         for (int i = 0; i < propertyNames.Length; i++)
         {
             Rect rect = new Rect(position.x + i * rectWidth, position.y, rectWidth, position.height);

@@ -39,13 +39,6 @@ public class InventoryUI : MonoBehaviour
         onInventoryChange();
     }
 
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.M))
-        {
-            onInventoryChange();
-        }
-    }
 
     void onOpenInventory()
     {

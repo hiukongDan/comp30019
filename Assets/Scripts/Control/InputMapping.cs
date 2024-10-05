@@ -44,17 +44,17 @@ public class InputMapping : ScriptableObject
         }
     }
 
-    private Dictionary<InputAction, InputAxis> _inputAxisMappingDict;
-    private Dictionary<InputAction, InputAxis> InputAxisMappingDict
+    private Dictionary<InputAction, ActionAxisMappingElement> _inputAxisMappingDict;
+    private Dictionary<InputAction, ActionAxisMappingElement> InputAxisMappingDict
     {
         get
         {
             if (_inputAxisMappingDict == null)
             {
-                _inputAxisMappingDict = new Dictionary<InputAction, InputAxis>();
+                _inputAxisMappingDict = new Dictionary<InputAction, ActionAxisMappingElement>();
                 for (int i = 0; i < actionAxes.Length; i++)
                 {
-                    _inputAxisMappingDict.Add(actionAxes[i].action, actionAxes[i].axis);
+                    _inputAxisMappingDict.Add(actionAxes[i].action, actionAxes[i]);
                 }
             }
             return _inputAxisMappingDict;
@@ -82,6 +82,7 @@ public class InputMapping : ScriptableObject
         public InputAxis axis;
         public float threshold; // the value of the axis representing a pressed action
         public bool isGreater; // is greater than the threshold for pressed action?
+        public string name;
     }
 
 
@@ -120,7 +121,16 @@ public class InputMapping : ScriptableObject
         {
             return InputAxisDict[axis];
         }
-        return "N/A";
+        return "";
+    }
+
+    public string GetButtonAxisName(InputAction action)
+    {
+        if (InputAxisMappingDict.ContainsKey(action))
+        {
+            return InputAxisMappingDict[action].name;
+        }
+        return "";
     }
 
 }

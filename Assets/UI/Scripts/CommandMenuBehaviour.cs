@@ -16,7 +16,7 @@ public class CommandMenuBehaviour : MonoBehaviour
 
     private int currentSelect = 0;
 
-    private void Start()
+    protected void Start()
     {
         inputController = InputController.GetInstance();
         Transform buttons = transform.Find("Buttons");
@@ -25,13 +25,16 @@ public class CommandMenuBehaviour : MonoBehaviour
         {
             for (int i = 0; i < buttons.childCount; i++)
             {
-                btnList.Add(buttons.GetChild(i));
+                Button button = buttons.GetChild(i).GetComponent<Button>();
+                btnList.Add(button.transform);
+                int _i = i;
+                button.onClick.AddListener(() => { OnSelectButton(_i); });
             }
         }
         StartCoroutine(doLateStart());
     }
 
-    private void OnEnable()
+    protected void OnEnable()
     {
         // default select
         OnSelectButton(initButtonIndex);
@@ -61,17 +64,18 @@ public class CommandMenuBehaviour : MonoBehaviour
         }
         else if (inputController.GetKeyDown(InputAction.UI_RETURN))
         {
-
+            SendMessageUpwards("OnUIReturn");
         }
     }
 
     protected void OnSelectButton(int index)
-
     {
         if (btnList != null && btnList.Count > 0)
         {
+            // deselect current selected button
             btnList[currentSelect].GetComponent<Button>().OnPointerExit(null);
             btnList[currentSelect].GetComponent<EventTrigger>().OnPointerExit(null);
+            // select button
             currentSelect = index;
             btnList[currentSelect].GetComponent<Button>().OnPointerEnter(null);
             btnList[currentSelect].GetComponent<EventTrigger>().OnPointerEnter(null);
@@ -82,6 +86,10 @@ public class CommandMenuBehaviour : MonoBehaviour
     {
         if (btnList != null && btnList.Count > 0)
         {
+            // deselect current selected button
+            btnList[currentSelect].GetComponent<Button>().OnPointerExit(null);
+            btnList[currentSelect].GetComponent<EventTrigger>().OnPointerExit(null);
+            // select button
             currentSelect = index;
             PointerEventData pointerEventData = new PointerEventData(EventSystem.current);
             pointerEventData.button = PointerEventData.InputButton.Left;
