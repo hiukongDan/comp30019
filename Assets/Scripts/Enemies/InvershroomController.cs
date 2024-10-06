@@ -8,8 +8,7 @@ public class InvershroomController : MonoBehaviour
     private MushroomStatus status = MushroomStatus.INITIAL;
     public GameObject ItemSpore;
     private Animator animator;
-    private Controller c;
-    private float atk = 1.0f;
+    private InputController inputController;
 
     private MushroomStatus sporeTypeCollision = MushroomStatus.INITIAL;
 
@@ -20,6 +19,7 @@ public class InvershroomController : MonoBehaviour
     // Audio components for sound effects
     private AudioSource audioSource;
     private AudioClip hitMushroomSound;
+    public AudioClip HintAudio;
 
     // number of spores that can be generated in each state
     private const int h_limit = 1;
@@ -35,7 +35,8 @@ public class InvershroomController : MonoBehaviour
         router = Resources.Load<Material>("Materials/Spores/Inverse_spore");
         animator = gameObject.GetComponent<Animator>();
         GameObject player = GameObject.FindWithTag("Player");
-        c = player.GetComponent<Controller>();
+        inputController = InputController.GetInstance();
+
 
         // Load hit mushroom sound and setup audio source
         audioSource = GetComponent<AudioSource>();
@@ -63,7 +64,12 @@ public class InvershroomController : MonoBehaviour
 
     void OnTriggerEnter(Collider other) {
         if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
-            c.UpdateHP(c.HP-atk); 
+            Debug.Log("collide");
+            if (inputController.currentInputLayer==InputController.InputLayerType.PLAY_LAYER
+                && inputController.GetKey(InputAction.INTERACTION)) 
+            {
+                audioSource.PlayOneShot(HintAudio);
+            }
         }
         
         if(other.CompareTag("projectile")) {
@@ -75,6 +81,16 @@ public class InvershroomController : MonoBehaviour
         }
 
         
+    }
+    void OnTriggerStay(Collider other) {
+        if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
+            if (inputController.currentInputLayer==InputController.InputLayerType.PLAY_LAYER
+                && inputController.GetKey(InputAction.INTERACTION)) 
+            {
+                audioSource.PlayOneShot(HintAudio);
+            }
+        }
+
     }
 
     // Play hit mushroom sound effect

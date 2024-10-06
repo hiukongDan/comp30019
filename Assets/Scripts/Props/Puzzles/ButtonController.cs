@@ -25,6 +25,7 @@ public class ButtonController : MonoBehaviour
         PlayerInitialPosition = player.transform.localPosition;
 
         inputController = InputController.GetInstance();
+ 
 
     }
 
@@ -36,9 +37,9 @@ public class ButtonController : MonoBehaviour
 
 
     void OnTriggerStay(Collider other) {
-        if(other.tag == "Player" || other.tag == "PlayerBodyPart") {
+        if(other.tag == "Player") {
             if (inputController.currentInputLayer==InputController.InputLayerType.PLAY_LAYER
-                && inputController.GetKey(InputAction.INTERACTION)) 
+                && inputController.GetKeyUp(InputAction.INTERACTION)) 
             {
                 animator.SetBool("pressed", true);
                 PerformAction(func);
@@ -86,6 +87,9 @@ public class ButtonController : MonoBehaviour
                 target = ec.GetFinalStop();
             }
             move_elevator(target);
+        }else if (f == ButtonFunctions.ODER) {
+            ListenAndPress la = transform.parent.gameObject.transform.parent.GetComponent<ListenAndPress>();
+            la.AfterPressing(transform.parent.name);
         }
     }
 
@@ -97,7 +101,7 @@ public class ButtonController : MonoBehaviour
     public enum ButtonFunctions {
         TELEPORT,
         LOSE_HP,
-        DRAINAGE,
+        ODER,
         SUMMON,
         MOVE_ELEVATOR,
         NONE,
