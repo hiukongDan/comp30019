@@ -60,18 +60,21 @@ public class ElevatorController : MonoBehaviour
             
             yield return null; 
         }
-
         transform.position = targetPosition;
+        yield return new WaitForSeconds(waitTime);
+
+        
         if (OnTop) {
             targetPosition = new Vector3(startPosition.x, FirstStop, startPosition.z);
         } else if (OnStop1) {
             targetPosition = new Vector3(startPosition.x, startPosition.y, startPosition.z);
         }
-        yield return new WaitForSeconds(waitTime);
+        
         StartCoroutine(AutoMove());
     }
 
     IEnumerator AutoMove() {
+
         while (Mathf.Abs(transform.position.y - targetPosition.y) > 0.01f)
         {
             

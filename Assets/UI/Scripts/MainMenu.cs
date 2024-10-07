@@ -13,6 +13,7 @@ public class MainMenu : CommandMenu
     public SettingsMenu settingsMenu;
 
 
+
     protected new void OnEnable()
     {
         base.OnEnable();
@@ -38,6 +39,7 @@ public class MainMenu : CommandMenu
 
     public void OnResumePress()
     {
+        //AudioManager.Instance.PlayButtonClickSound();  // 添加这行代码
         // resume game
         if (transform.Find("Active/Buttons/Resume").GetComponent<Button>().interactable)
         {
@@ -64,6 +66,7 @@ public class MainMenu : CommandMenu
 
     public void OnNewPress()
     {
+        //AudioManager.Instance.PlayButtonClickSound();  // 添加这行代码
         //_updateHintMessage("NEW Pressed");
         _updateHintMessage("Loading...");
 
@@ -84,6 +87,7 @@ public class MainMenu : CommandMenu
 
     public void OnLevelSelectionPress()
     {
+        //AudioManager.Instance.PlayButtonClickSound();  // 添加这行代码
         _updateActive(false);
         levelSelectionMenu?.SendMessage("OnActivate", true);
     }
@@ -99,6 +103,7 @@ public class MainMenu : CommandMenu
 
     public void OnSettingsPress()
     {
+        //AudioManager.Instance.PlayButtonClickSound();  // 添加这行代码
         _updateActive(false);
         settingsMenu?.SendMessage("OnActivate", true);
     }
@@ -115,6 +120,7 @@ public class MainMenu : CommandMenu
 
     public void OnQuitPress()
     {
+        //AudioManager.Instance.PlayButtonClickSound();  // 添加这行代码
         Application.Quit();
     }
 

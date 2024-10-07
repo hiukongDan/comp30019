@@ -3,7 +3,10 @@ guid: 5cff51376f09b47689ecc8565885a6a0
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - menuMusic: {instanceID: 0}
+  - buttonClickSound: {instanceID: 0}
+  - level1Dialog: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
