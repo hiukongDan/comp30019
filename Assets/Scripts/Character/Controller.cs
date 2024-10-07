@@ -37,6 +37,13 @@ public class Controller : MonoBehaviour
 
     private InputController inputController;
 
+    private AudioSource dialogAudioSource;
+    public AudioClip level1Dialog2;
+    public AudioClip level1Dialog3;
+    private bool dialog1Finished = false;
+    private bool dialog2Played = false;
+    private bool dialog3Played = false;
+
     public UnityEvent changeSporeEvent;
     public UnityEvent changePotionEvent;
     public UnityEvent shootEvent;
@@ -88,6 +95,10 @@ public class Controller : MonoBehaviour
             Debug.LogError("Failed to load spore-shooting.wav from Resources/Sound Effect folder");
         }
 
+        // add and load dialog audio source
+        dialogAudioSource = gameObject.AddComponent<AudioSource>();
+        level1Dialog2 = Resources.Load<AudioClip>("Sound Effect/level1-2move");
+        level1Dialog3 = Resources.Load<AudioClip>("Sound Effect/level1-3shoot");
 
         inputController = InputController.GetInstance();
     }
@@ -117,6 +128,9 @@ public class Controller : MonoBehaviour
             StopWalkingSound();
         }
 
+        // logic for play dialog
+        HandleNarration();
+
         if (inputController.currentInputLayer==InputController.InputLayerType.PLAY_LAYER)
         {
             if (inputController.GetKeyDown(InputAction.CHANGE_SPORE_LEFT))
@@ -132,10 +146,22 @@ public class Controller : MonoBehaviour
             } 
             else if (Input.GetMouseButtonUp(0))
             {
-                SpawnSpore();
-                shootEvent.Invoke();
+                if (dialog1Finished) 
+                {
+                    SpawnSpore();
+                    shootEvent.Invoke();
+                    PlayDialog2(); 
+                }
             }
-            else if(inputController.GetKeyDown(InputAction.OPEN_INVENTORY))
+            else if (isAnyKeyPressed && dialog1Finished && !dialog3Played) 
+            {
+                if (dialog2Played && !dialogAudioSource.isPlaying) 
+                {
+                    PlayDialog3(); 
+                }
+            }
+            
+            if (inputController.GetKeyDown(InputAction.OPEN_INVENTORY))
             {
                 openInventoryEvent.Invoke();
             }
@@ -160,6 +186,40 @@ public class Controller : MonoBehaviour
                 break;
             default:
                 break;
+        }
+    }
+
+    // logic for playing dialog clips
+    void HandleNarration()
+    {
+        if (!dialog1Finished)
+        {
+            if (!AudioManager.Instance.dialogSource.isPlaying)
+            {
+                dialog1Finished = true; 
+            }
+        }
+    }
+
+    // play dialog2 when player shoot
+    void PlayDialog2()
+    {
+        if (dialog1Finished && level1Dialog2 != null && !dialog2Played && !dialogAudioSource.isPlaying)
+        {
+            dialogAudioSource.clip = level1Dialog2;
+            dialogAudioSource.Play();
+            dialog2Played = true;
+        }
+    }
+
+    // play dialog3 when player move
+    void PlayDialog3()
+    {
+        if (dialog1Finished && dialog2Played && !dialogAudioSource.isPlaying && level1Dialog3 != null && !dialog3Played)
+        {
+            dialogAudioSource.clip = level1Dialog3;
+            dialogAudioSource.Play();
+            dialog3Played = true;
         }
     }
 
