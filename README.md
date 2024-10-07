@@ -85,13 +85,16 @@ placeholder for it [here](GDD.md).
 
 
 ### Data Analysis
-- **Qualitative Data Analysis**
+- **Qualitative Data Analysis from usability testing and interview**
+    - Data Transcription and Organization: <br>
+        <p> The audio and video recordings, if consented, will be transcribed to text for easier analysis. Notes taken by experimenters during testing sessions will also be compiled. Each participant’s think-aloud feedback, as well as post-task walkthrough reflections, will be organized according to the five tasks. </p>
     - Think Aloud & Post-Task Walkthrough: <br>
         <p> Thematic Analysis: Responses and observations from the think aloud sessions and post-task walkthroughs will be transcribed and analyzed for recurring themes. These might include comments on the game's visual design, atmosphere, UI/UX, and puzzle mechanics.</p>
         <p> Coding: Using a coding system, qualitative data will be categorized into distinct themes such as 'Game Atmosphere', 'User Interface', 'Player Guidance', and 'Visual Appeal'. Each category will be analyzed to identify commonalities and variances in player reactions and behaviors.</p>
     - Interviews: <br>
         <p> Content Analysis: Interview transcripts will be examined to extract detailed feedback, player experiences, and suggestions for improvements. This analysis will also focus on understanding the story engagement and decision-making processes of the players.</p>
         <p> If possible, sentiment analysis tools may be used to gauge the emotional responses of the participants, providing insights into the emotional impact of the game.</p>
+        <p> Comparative Analysis: Responses will be compared across participants to highlight common challenges and preferences. For example, if multiple participants struggle with puzzle solving in Task 2 or if they express similar feedback regarding the game's art style in Task 4, these patterns will be noted and prioritized for improvement.</p>
 - **Quantitative Data Analysis (for questionnaires)**
     - Statistical Analysis: <br>
         <p> Responses from questionnaires will be compiled and analyzed using statistical tools to quantify player satisfaction, usability issues, and the overall gaming experience. </p>
@@ -99,6 +102,7 @@ placeholder for it [here](GDD.md).
         <p> Player Engagement Score: Measured by questions related to time spent playing and willingness to continue playing. <br>
         Usability Index: Based on responses to the UI and ease of navigation. <br>
         Puzzle Satisfaction Level: Derived from direct questions about the puzzle elements and their difficulty. </p>
+        
 
 - **Integration of Data**
     <p> The qualitative insights will help explain the quantitative findings, providing a deep understanding of the data. For instance, low scores in the usability index can be further explored through thematic analysis of interview transcripts to pinpoint specific areas for improvement. </p>
