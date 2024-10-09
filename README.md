@@ -128,7 +128,69 @@ placeholder for it [here](GDD.md).
 
 ## Evaluation Report
 
-TODO (due milestone 3) - see specification for details
+### Overview
+<p> 
+    This report provides a summary of the game: Echoes of Mushroom Lab, including the decription of the game, purpose of the evaluation, 
+    and details about evaluation. For details of the evaluation, the report includes methodologies used, feedback received, 
+    analysis performed, and the changes implemented in the game as a result of the evaluation.
+</p>
+
+
+### Game Description
+<p> 
+    Echoes of Mushroom Lab is a puzzle-adventure game where players explore a dark, 
+    mysterious world overrun by sentient mushrooms and cryptic spores. 
+    You take on the role of a subject of biological experiment named Sam, who is a humanoid with the ability to catalyze spore. 
+    As you navigate through interconnected rooms, you’ll solve puzzles, unlock ancient mechanisms, crafting potions,
+    and discover hidden secrets of the spore world. 
+    Players must also overcome environmental challenges, such as pressure plates, elevator puzzles, and balancing mechanisms. 
+    And remember, someone is watching you.
+    With intuitive physics-based interactions, dynamic sound design, and eerie visuals,
+    Echoes of Mushroom Lab blends strategic puzzle-solving with atmospheric storytelling, creating an engaging experience where every room presents a new challenge. 
+</p>
+
+
+### Objectives
+<p> 
+    The main objectives of this evaluation were to identify and address issues related to gameplay mechanics, 
+    user interface, player engagement, and overall satisfaction.
+</p>
+
+
+
+### Methodology
+<p>  
+    A comprehensive evaluation was conducted using a combination of observation methods and querying techniques. 
+    Details on participant demographics, data collection, and analysis methods are provided below.
+</p>
+
+
+
+### Participants
+<p>
+    The evaluation involved players who enjoy puzzle-solving games with action elements. 
+    We recruited participants through social media platforms, local gaming clubs, and direct invitations to players.
+</p>
+
+
+### Data Collection Methods
+<p> Refer to Evaluation Plan above (state changes if necessary) </p>
+
+
+### Data Analysis
+<p> Refer to Evaluation Plan above (state changes if necessary) </p>
+
+
+### Findings and Modifications
+
+
+
+### Conclusion
+
+
+### Appendix
+
+
 
 ## Shaders and Special Effects
 
