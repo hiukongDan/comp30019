@@ -12,14 +12,14 @@ public class LadybugController : MonoBehaviour
 
     private float speed = 2.0f;
 
-    public float safeDistance = 3.0f; // ladybug run away from player when within this distance 
+    public float safeDistance = 2.0f; // ladybug run away from player when within this distance 
 
     public bool runningAway = false;
 
     public float rotationSpeed = 5.0f;
     private float atk = 0.5f;
-    private Vector3 bigger = new Vector3(0.5f, 0.5f, 0.5f);  
-    private Vector3 normal = new Vector3(0.2f, 0.2f, 0.2f); 
+    private Vector3 bigger = new Vector3(0.6f, 0.6f, 0.6f);  
+    private Vector3 normal = new Vector3(0.4f, 0.4f, 0.4f); 
 
     public GameObject ItemSpore;
 

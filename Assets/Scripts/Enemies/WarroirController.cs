@@ -17,7 +17,7 @@ public class WarroirController : MonoBehaviour
 
     // mushroom data here
     public float speed = 0.1f;
-    public float atk = 1.5f;
+    public float atk = 1.0f;
     public float trackingDistance = 10.0f;
     private float attackDistance = 1.1f;
     public Vector3 directionOffset = new Vector3(-1f, 0, -1f);
@@ -131,14 +131,25 @@ public class WarroirController : MonoBehaviour
             }
         } else if (sporeTypeCollision == MushroomStatus.NOURISHMENT) {
             status = MushroomStatus.NOURISHMENT;
-            atk = atk*2;
+            if (atk != 0) {
+                atk = atk*2;
+            }else {
+                atk = 1.0f;
+            }
+            
         } else if (sporeTypeCollision == MushroomStatus.HYPNOSIS) {
             status = MushroomStatus.HYPNOSIS;
-            speed = speed/2;
-            atk = atk / 2;
+            agent.speed = 0;
+            animator.SetBool("isAttacking", false);
+            animator.SetBool("isMoving", false);
         } else if (sporeTypeCollision == MushroomStatus.INVERSE) {
             status = MushroomStatus.INVERSE;
-            atk = atk/2;
+            if (atk != 0) {
+                atk = atk/2;
+            }else {
+                atk = 0.5f;
+            }
+            
         }
     }
 

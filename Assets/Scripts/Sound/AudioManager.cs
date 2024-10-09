@@ -11,7 +11,7 @@ public class AudioManager : MonoBehaviour
 
     public AudioSource musicSource { get; private set; }
     public AudioSource dialogSource { get; private set; }
-    public AudioSource sfxSource { get; private set; }  // 用于播放短暂的音效
+    public AudioSource sfxSource { get; private set; }  
 
     void Awake()
     {
@@ -27,7 +27,7 @@ public class AudioManager : MonoBehaviour
 
         musicSource = gameObject.AddComponent<AudioSource>();
         dialogSource = gameObject.AddComponent<AudioSource>();
-        sfxSource = gameObject.AddComponent<AudioSource>(); // 新增的用于短暂音效
+        sfxSource = gameObject.AddComponent<AudioSource>(); 
     }
 
     void Start()
@@ -54,9 +54,9 @@ public class AudioManager : MonoBehaviour
     }
 
     // play level 1 dialogues
-    void PlayLevel1Dialog()
+   public void PlayLevel1Dialog()
     {
-        if (level1Dialog != null)
+        if (level1Dialog != null && !dialogSource.isPlaying)
         {
             dialogSource.clip = level1Dialog;
             dialogSource.loop = false;  // play once
@@ -69,7 +69,7 @@ public class AudioManager : MonoBehaviour
     {
         if (buttonClickSound != null)
         {
-            //sfxSource.PlayOneShot(buttonClickSound);  // 使用 sfxSource 播放
+            //sfxSource.PlayOneShot(buttonClickSound);  
             sfxSource.clip = buttonClickSound;
             sfxSource.loop = false;  // play once
             sfxSource.Play();
