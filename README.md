@@ -140,4 +140,27 @@ TODO (due milestone 3) - see specification for details
 
 ## References and External Resources
 
-TODO (to be continuously updated) - see specification for details
+### Models
+- Wax Candles:<br>
+https://blendermarket.com/products/wax-candles
+
+- Skeleton 3D Model: <br>
+https://free3d.com/3d-model/skeleton-81335.html
+
+- Colored Mushrooms 3D Model:<br>
+https://free3d.com/3d-model/colored-mushrooms-84877.html
+
+### Materials
+- Rough Rock Face Material:<br>
+https://freepbr.com/product/rough-rockface-1-pbr-material/
+
+- World Materials Free: <br>
+https://assetstore.unity.com/packages/2d/textures-materials/world-materials-free-150182
+
+
+- Spotted Rust PBR Material: <br>
+https://freepbr.com/product/spotted-rust-pbr/
+
+
+
+### Sound Effects
