@@ -26,6 +26,8 @@ public class InvershroomController : MonoBehaviour
     private int h_num = 0;
     private const int i_limit = 2;
     private int i_num = 0;
+    private int count = 0;
+    public ParticleSystem particleSystem;
 
     // Start is called before the first frame update
     void Start()
@@ -36,7 +38,7 @@ public class InvershroomController : MonoBehaviour
         animator = gameObject.GetComponent<Animator>();
         GameObject player = GameObject.FindWithTag("Player");
         inputController = InputController.GetInstance();
-
+        particleSystem.Stop();
 
         // Load hit mushroom sound and setup audio source
         audioSource = GetComponent<AudioSource>();
@@ -107,6 +109,7 @@ public class InvershroomController : MonoBehaviour
         if (sporeTypeCollision == MushroomStatus.INITIAL) {
             if (status == MushroomStatus.INITIAL) {
                 DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.INVERSHROOM_SPORE);
+                particleSystem.Stop();
             } else if (status == MushroomStatus.HYPNOSIS) {
                 if (h_num < h_limit) {
                     DropItem.SetUpDropItem(noSig, gameObject, ItemSpore, IngredientType.NO_SIGNAL);
@@ -118,13 +121,31 @@ public class InvershroomController : MonoBehaviour
                     i_num += 1;
                 }      
             }
+            count += 1;
+            if (status != MushroomStatus.INITIAL && count >= 2) {
+                status = MushroomStatus.INITIAL;
+                particleSystem.Stop();
+                count = 0;
+            }
         } else if (sporeTypeCollision == MushroomStatus.NOURISHMENT) {
             status = MushroomStatus.NOURISHMENT;
+            ChangeParticleColor(Color.green);
+            particleSystem.Play();
         } else if (sporeTypeCollision == MushroomStatus.HYPNOSIS) {
             status = MushroomStatus.HYPNOSIS;
+            ChangeParticleColor(Color.blue);
+            particleSystem.Play();
         } else if (sporeTypeCollision == MushroomStatus.INVERSE) {
             status = MushroomStatus.INVERSE;
+            ChangeParticleColor(Color.white);   
+            particleSystem.Play();
         }
+    }
+    void ChangeParticleColor(Color color)
+    {
+        var mainModule = particleSystem.main;
+        
+        mainModule.startColor = color;
     }
 }
 

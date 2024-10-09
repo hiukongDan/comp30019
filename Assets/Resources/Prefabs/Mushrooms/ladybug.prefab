@@ -194,7 +194,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2f5248b4711b51e4e94438f564535a2a, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 268898027275194246}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2f5248b4711b51e4e94438f564535a2a, type: 3}
       insertIndex: -1
@@ -209,6 +212,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 7679953913523492180}
   m_SourcePrefab: {fileID: 100100000, guid: 2f5248b4711b51e4e94438f564535a2a, type: 3}
+--- !u!4 &132826246133801687 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2f5248b4711b51e4e94438f564535a2a, type: 3}
+  m_PrefabInstance: {fileID: 458625786733790524}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &764543662239987821 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 2f5248b4711b51e4e94438f564535a2a, type: 3}
@@ -251,6 +259,7 @@ MonoBehaviour:
   runningAway: 0
   rotationSpeed: 5
   ItemSpore: {fileID: 2338572408111667304, guid: 568a942792bba0c4b8d9a9985a2612ad, type: 3}
+  particleSystem: {fileID: 4461997928050918049}
 --- !u!54 &4499419845305206272
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -299,3 +308,70 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 1, z: 2}
   m_Center: {x: -2.4, y: 0, z: -2.4}
+--- !u!1001 &3500877059840962918
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 132826246133801687}
+    m_Modifications:
+    - target: {fileID: 3688109960474459872, guid: 70296fa7e79f114448651a2bf620f633, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 3688109960474459872, guid: 70296fa7e79f114448651a2bf620f633, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3688109960474459872, guid: 70296fa7e79f114448651a2bf620f633, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3688109960474459872, guid: 70296fa7e79f114448651a2bf620f633, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: 3688109960474459872, guid: 70296fa7e79f114448651a2bf620f633, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3688109960474459872, guid: 70296fa7e79f114448651a2bf620f633, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3688109960474459872, guid: 70296fa7e79f114448651a2bf620f633, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3688109960474459872, guid: 70296fa7e79f114448651a2bf620f633, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3688109960474459872, guid: 70296fa7e79f114448651a2bf620f633, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3688109960474459872, guid: 70296fa7e79f114448651a2bf620f633, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4063685967508710490, guid: 70296fa7e79f114448651a2bf620f633, type: 3}
+      propertyPath: m_Name
+      value: ring_fog
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 70296fa7e79f114448651a2bf620f633, type: 3}
+--- !u!4 &268898027275194246 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3688109960474459872, guid: 70296fa7e79f114448651a2bf620f633, type: 3}
+  m_PrefabInstance: {fileID: 3500877059840962918}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &4461997928050918049 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 970998898932020167, guid: 70296fa7e79f114448651a2bf620f633, type: 3}
+  m_PrefabInstance: {fileID: 3500877059840962918}
+  m_PrefabAsset: {fileID: 0}

@@ -28,6 +28,9 @@ public class CerebralController : MonoBehaviour
     private const int n_limit = 4;
     private int n_num = 0;
 
+    private int count = 0;
+    public ParticleSystem particleSystem;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -38,7 +41,7 @@ public class CerebralController : MonoBehaviour
         animator = gameObject.GetComponent<Animator>();
         GameObject player = GameObject.FindWithTag("Player");
         c = player.GetComponent<Controller>();
-    
+        particleSystem.Stop();
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null) {
             audioSource = gameObject.AddComponent<AudioSource>();
@@ -97,6 +100,7 @@ public class CerebralController : MonoBehaviour
                     DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.CEREBRAL_SPORE);
                     o_num += 1;
                 }
+                particleSystem.Stop();
             }
             else if (status == MushroomStatus.HYPNOSIS)
             {
@@ -114,18 +118,36 @@ public class CerebralController : MonoBehaviour
                     n_num += 1;
                 }
             }
+            count += 1;
+            if (status != MushroomStatus.INITIAL && count >= 2) {
+                status = MushroomStatus.INITIAL;
+                particleSystem.Stop();
+                count = 0;
+            }
         }
         else if (sporeTypeCollision == MushroomStatus.NOURISHMENT)
         {
             status = MushroomStatus.NOURISHMENT;
+            ChangeParticleColor(Color.green);
+            particleSystem.Play();
         }
         else if (sporeTypeCollision == MushroomStatus.HYPNOSIS)
         {
             status = MushroomStatus.HYPNOSIS;
+            ChangeParticleColor(Color.blue);
+            particleSystem.Play();
         }
         else if (sporeTypeCollision == MushroomStatus.INVERSE)
         {
             status = MushroomStatus.INVERSE;
+            ChangeParticleColor(Color.white);   
+            particleSystem.Play();
         }
+    }
+    void ChangeParticleColor(Color color)
+    {
+        var mainModule = particleSystem.main;
+        
+        mainModule.startColor = color;
     }
 }

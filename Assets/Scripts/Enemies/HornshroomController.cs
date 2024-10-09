@@ -35,6 +35,8 @@ public class HornshroomController : MonoBehaviour
     private const int i_limit = 2;
     private int i_num = 0;
   
+    private  int count = 0;
+    public ParticleSystem particleSystem;
 
     void Start()
     {
@@ -45,6 +47,7 @@ public class HornshroomController : MonoBehaviour
         animator = gameObject.GetComponent<Animator>();
         GameObject player = GameObject.FindWithTag("Player");
         c = player.GetComponent<Controller>();
+        particleSystem.Stop();
 
         // Load hit mushroom sound and audio source setup
         audioSource = GetComponent<AudioSource>();
@@ -103,6 +106,7 @@ public class HornshroomController : MonoBehaviour
                     DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.HORNSHROOM_SPORE);
                     o_num += 1;
                 }
+                particleSystem.Stop();
             } else if (status == MushroomStatus.HYPNOSIS) {
                 if (h_num < h_limit) {
                     DropItem.SetUpDropItem(ps, gameObject, ItemSpore, IngredientType.PEACEFUL_SLEEP);
@@ -117,17 +121,36 @@ public class HornshroomController : MonoBehaviour
                 if (i_num < i_limit) {
                     DropItem.SetUpDropItem(debris, gameObject, ItemSpore, IngredientType.DEBRIS);
                     i_num += 1;
-                }      
+                }
+            } 
+            count += 1;
+            if (status != MushroomStatus.INITIAL && count >= 2) {
+                status = MushroomStatus.INITIAL;
+                particleSystem.Stop();
+                count = 0;
             }
         } else if (sporeTypeCollision == MushroomStatus.NOURISHMENT) {
             status = MushroomStatus.NOURISHMENT;
+            ChangeParticleColor(Color.green);
+            particleSystem.Play();
         } else if (sporeTypeCollision == MushroomStatus.HYPNOSIS) {
             status = MushroomStatus.HYPNOSIS;
+            ChangeParticleColor(Color.blue);
+            particleSystem.Play();
         } else if (sporeTypeCollision == MushroomStatus.INVERSE) {
             status = MushroomStatus.INVERSE;
             gameObject.SetActive(false);
             replacement.SetActive(true);
+            ChangeParticleColor(Color.white);   
+            particleSystem.Play();  
         }
+    }
+
+    void ChangeParticleColor(Color color)
+    {
+        var mainModule = particleSystem.main;
+        
+        mainModule.startColor = color;
     }
 }
 

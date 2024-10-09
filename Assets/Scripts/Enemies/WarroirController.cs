@@ -40,6 +40,8 @@ public class WarroirController : MonoBehaviour
     private const int i_limit = 3;
     private int i_num = 0;
     private MushroomStatus sporeTypeCollision = MushroomStatus.INITIAL;
+    private int count = 0;
+    public ParticleSystem particleSystem;
 
     
     void Start()
@@ -51,7 +53,7 @@ public class WarroirController : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
 
         c = player.GetComponent<Controller>();
-        
+        particleSystem.Stop();
         origin = Resources.Load<Material>("Materials/Spores/Spore of Warrior Mushroom");
         tardiness = Resources.Load<Material>("Materials/Spores/Hypnosis_spore");
         anger = Resources.Load<Material>("Materials/Spores/Nourishment_spore");
@@ -59,6 +61,7 @@ public class WarroirController : MonoBehaviour
         
         Rigidbody rb = gameObject.GetComponent<Rigidbody>();
         rb.constraints = RigidbodyConstraints.FreezeRotationY;
+        agent.isStopped = false;
     }
 
     // Update is called once per frame
@@ -113,6 +116,7 @@ public class WarroirController : MonoBehaviour
                     DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.WARRIOR_SPORE);
                     o_num += 1;
                 }
+                particleSystem.Stop();
             } else if (status == MushroomStatus.HYPNOSIS) {
                 if (h_num < h_limit) {
                     DropItem.SetUpDropItem(tardiness, gameObject, ItemSpore, IngredientType.TARDINESS);
@@ -129,6 +133,12 @@ public class WarroirController : MonoBehaviour
                     i_num += 1;
                 }      
             }
+            count += 1;
+            if (status != MushroomStatus.INITIAL && count >= 2) {
+                status = MushroomStatus.INITIAL;
+                particleSystem.Stop();
+                count = 0;
+            }
         } else if (sporeTypeCollision == MushroomStatus.NOURISHMENT) {
             status = MushroomStatus.NOURISHMENT;
             if (atk != 0) {
@@ -136,12 +146,17 @@ public class WarroirController : MonoBehaviour
             }else {
                 atk = 1.0f;
             }
+            ChangeParticleColor(Color.green);
+            particleSystem.Play();
             animator.SetBool("isMoving", true);
         } else if (sporeTypeCollision == MushroomStatus.HYPNOSIS) {
             status = MushroomStatus.HYPNOSIS;
-            agent.speed = 0;
+            agent.isStopped = true;
+            atk = 0f;
             animator.SetBool("isAttacking", false);
             animator.SetBool("isMoving", false);
+            ChangeParticleColor(Color.blue);
+            particleSystem.Play();
         } else if (sporeTypeCollision == MushroomStatus.INVERSE) {
             status = MushroomStatus.INVERSE;
             if (atk != 0) {
@@ -150,7 +165,15 @@ public class WarroirController : MonoBehaviour
                 atk = 0.5f;
             }
             animator.SetBool("isMoving", true);
+            ChangeParticleColor(Color.white);   
+            particleSystem.Play();
         }
+    }
+    void ChangeParticleColor(Color color)
+    {
+        var mainModule = particleSystem.main;
+        
+        mainModule.startColor = color;
     }
 
 }

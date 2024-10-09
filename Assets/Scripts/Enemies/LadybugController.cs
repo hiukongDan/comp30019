@@ -31,6 +31,7 @@ public class LadybugController : MonoBehaviour
     private MushroomStatus sporeTypeCollision = MushroomStatus.INITIAL;
 
     private MushroomStatus status = MushroomStatus.INITIAL;
+    private int count = 0;
 
     private const int o_limit = 1;
     private int o_num = 0;
@@ -42,6 +43,7 @@ public class LadybugController : MonoBehaviour
     private AudioSource audioSource; 
     private AudioClip fastCrawlingSound; 
     private AudioClip hitMushroomSound; 
+    public ParticleSystem particleSystem;
 
     void Start() {
         animator = gameObject.GetComponent<Animator>();
@@ -51,6 +53,7 @@ public class LadybugController : MonoBehaviour
         herbicide = Resources.Load<Material>("Materials/Spores/Inverse_spore");
         player = GameObject.FindWithTag("Player");
         c = player.GetComponent<Controller>();
+        particleSystem.Stop();
 
         
         audioSource = GetComponent<AudioSource>(); 
@@ -133,7 +136,7 @@ public class LadybugController : MonoBehaviour
         }
     }
 
-    // 停止瓢虫爬行音效
+
     void StopCrawlingSound()
     {
         if (audioSource != null && audioSource.isPlaying)
@@ -142,7 +145,7 @@ public class LadybugController : MonoBehaviour
         }
     }
 
-    // check collision
+
     void OnTriggerEnter(Collider other) {
         if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
             c.UpdateHP(c.HP-atk);
@@ -175,6 +178,7 @@ public class LadybugController : MonoBehaviour
                     DropItem.SetUpDropItem(origin, gameObject, ItemSpore, IngredientType.LADYBUG_SPORE);
                     o_num += 1;
                 }
+                particleSystem.Stop();
             } else if (status == MushroomStatus.NOURISHMENT) {
                 if (n_num < n_limit) {
                     DropItem.SetUpDropItem(stronger, gameObject, ItemSpore, IngredientType.STRONGER);
@@ -186,16 +190,33 @@ public class LadybugController : MonoBehaviour
                     i_num += 1;
                 }        
             }
+            count += 1;
+            if (status != MushroomStatus.INITIAL && count >= 2) {
+                status = MushroomStatus.INITIAL;
+                count = 0;
+                particleSystem.Stop();
+            }
         } else if (sporeTypeCollision == MushroomStatus.NOURISHMENT) {
             status = MushroomStatus.NOURISHMENT;
             speed = speed * 2;
-            
+            ChangeParticleColor(Color.green);
+            particleSystem.Play();
         } else if (sporeTypeCollision == MushroomStatus.HYPNOSIS) {
             status = MushroomStatus.HYPNOSIS;
             speed = 0;
+            ChangeParticleColor(Color.blue);
+            particleSystem.Play();
         } else if (sporeTypeCollision == MushroomStatus.INVERSE) {
             status = MushroomStatus.INVERSE;
             speed = speed / 2;
+            ChangeParticleColor(Color.white);   
+            particleSystem.Play();
         }
+    }
+    void ChangeParticleColor(Color color)
+    {
+        var mainModule = particleSystem.main;
+        
+        mainModule.startColor = color;
     }
 }
