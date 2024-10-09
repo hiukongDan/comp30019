@@ -35,6 +35,19 @@ public class ButtonController : MonoBehaviour
   
     }
 
+    void OnTriggerEnter(Collider other) {
+        if(other.tag == "Player") {
+            if (inputController.currentInputLayer==InputController.InputLayerType.PLAY_LAYER
+                && inputController.GetKeyUp(InputAction.INTERACTION)) 
+            {
+                animator.SetBool("pressed", true);
+                PerformAction(func);
+            }else {
+                animator.SetBool("pressed", true);
+            }
+        }
+    }
+
 
     void OnTriggerStay(Collider other) {
         if(other.tag == "Player") {
@@ -50,7 +63,15 @@ public class ButtonController : MonoBehaviour
     }
 
     void Teleport(Vector3 targetPosition) {
+        CharacterController characterController = player.GetComponent<CharacterController>();
+    
+        if (characterController != null) {
+            characterController.enabled = false; 
+        }
         player.transform.localPosition = targetPosition;
+        if (characterController != null) {
+            characterController.enabled = true;
+        }
     }
 
 

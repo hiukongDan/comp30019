@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Candle : MonoBehaviour
 {
-    private ParticleSystem particleSystem;
+    private ParticleSystem ps;
     public GameObject fire;
     public bool triggered = false;  
 
@@ -12,8 +12,8 @@ public class Candle : MonoBehaviour
     private void Start()
     {   
         
-        particleSystem = fire.GetComponent<ParticleSystem>(); 
-        particleSystem.Stop();
+        ps = fire.GetComponent<ParticleSystem>(); 
+        ps.Stop();
     }
 
 
@@ -21,7 +21,7 @@ public class Candle : MonoBehaviour
     {
         if (other.CompareTag("Player") || other.CompareTag("PlayerBodyPart"))  
         {
-            particleSystem.Play();
+            ps.Play();
             triggered = true;
         }
     }
@@ -31,7 +31,7 @@ public class Candle : MonoBehaviour
     {
         if (other.CompareTag("Player") || other.CompareTag("PlayerBodyPart")) 
         {
-            particleSystem.Stop(); 
+            ps.Stop(); 
             triggered = false;
         }
     }

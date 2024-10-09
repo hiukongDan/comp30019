@@ -183,6 +183,8 @@ MonoBehaviour:
   func: 3
   TeleportTargetPosition: {x: 0, y: 0, z: 0}
   HiddenEnemy: {fileID: 0}
+  elevator: {fileID: 0}
+  loseHpAmount: 0.5
 --- !u!114 &1643948976400494160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225,7 +227,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.7
+  m_Radius: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &9054960563323376572 stripped
 Transform:

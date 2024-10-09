@@ -16,7 +16,7 @@ public class WarroirController : MonoBehaviour
 
 
     // mushroom data here
-    public float speed = 0.1f;
+    public float speed = 1.0f;
     public float atk = 1.0f;
     public float trackingDistance = 10.0f;
     private float attackDistance = 1.1f;
@@ -136,7 +136,7 @@ public class WarroirController : MonoBehaviour
             }else {
                 atk = 1.0f;
             }
-            
+            animator.SetBool("isMoving", true);
         } else if (sporeTypeCollision == MushroomStatus.HYPNOSIS) {
             status = MushroomStatus.HYPNOSIS;
             agent.speed = 0;
@@ -149,7 +149,7 @@ public class WarroirController : MonoBehaviour
             }else {
                 atk = 0.5f;
             }
-            
+            animator.SetBool("isMoving", true);
         }
     }
 
