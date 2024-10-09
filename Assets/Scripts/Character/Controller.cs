@@ -32,8 +32,10 @@ public class Controller : MonoBehaviour
 
     public AudioSource audioSource { get; private set; }
     public AudioSource sporeAudioSource { get; private set; }
+    public AudioClip deathSound;
     private AudioClip walkingSound;
     private AudioClip sporeShootingSound;
+    private AudioSource deathAudioSource;
 
     private InputController inputController;
 
@@ -99,6 +101,10 @@ public class Controller : MonoBehaviour
         dialogAudioSource = gameObject.AddComponent<AudioSource>();
         level1Dialog2 = Resources.Load<AudioClip>("Sound Effect/level1-2move");
         level1Dialog3 = Resources.Load<AudioClip>("Sound Effect/level1-3shoot");
+
+        // add and load death audio source
+        deathAudioSource = gameObject.AddComponent<AudioSource>();
+        deathSound = Resources.Load<AudioClip>("Sound Effect/death");
 
         inputController = InputController.GetInstance();
     }
@@ -301,6 +307,15 @@ public class Controller : MonoBehaviour
         if (HP <= 0)
         {
             playerDieEvent.Invoke();
+            PlayDeathSound(); 
+        }
+    }
+
+    void PlayDeathSound()
+    {
+        if (deathSound != null && deathAudioSource != null)
+        {
+            deathAudioSource.PlayOneShot(deathSound);  
         }
     }
 
