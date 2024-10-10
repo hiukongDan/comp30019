@@ -15670,6 +15670,7 @@ Transform:
   - {fileID: 2009650447}
   - {fileID: 648533582}
   - {fileID: 1310167314}
+  - {fileID: 1119741955}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &761463033 stripped
@@ -21805,7 +21806,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 761235443}
     m_Modifications:
     - target: {fileID: 3461735595905446106, guid: 8eeb26b0bd562094c969018177b4ed75, type: 3}
       propertyPath: actionName
@@ -21907,6 +21908,11 @@ PrefabInstance:
       addedObject: {fileID: 928575447}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8eeb26b0bd562094c969018177b4ed75, type: 3}
+--- !u!4 &1119741955 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5256126246578727820, guid: 8eeb26b0bd562094c969018177b4ed75, type: 3}
+  m_PrefabInstance: {fileID: 1119741954}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1123672613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44710,7 +44716,6 @@ SceneRoots:
   - {fileID: 1952791763}
   - {fileID: 761235443}
   - {fileID: 1667966833}
-  - {fileID: 1119741954}
   - {fileID: 2125424532}
   - {fileID: 1000374217}
   - {fileID: 7614906775455586154}

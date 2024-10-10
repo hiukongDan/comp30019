@@ -23,14 +23,15 @@ public class LevelTransition : MonoBehaviour
 
     void OnTriggerStay(Collider other) {
         if(other.tag == "Player" || other.tag == "PlayerBodyPart") {
-            if (inputController.currentInputLayer == InputController.InputLayerType.PLAY_LAYER
-                && inputController.GetKey(InputAction.INTERACTION)) 
-            {
+            SceneManager.LoadScene("level2_probuilder");
+            if (inputController.currentInputLayer == InputController.InputLayerType.PLAY_LAYER &&
+                 inputController.GetKey(InputAction.INTERACTION)) 
+            {   
                 if (HasEnoughSpore()) {
-                    inventory.ConsumeIngredient(IngredientType.LADYBUG_SPORE, 4);
-                    inventory.ConsumeIngredient(IngredientType.HORNSHROOM_SPORE, 3);
-                    inventory.ConsumeIngredient(IngredientType.WISDOM, 2);
-                    SceneManager.LoadScene("level2-probuilder");
+                    inventory.ConsumeIngredient(IngredientType.LADYBUG_SPORE, 0);
+                    inventory.ConsumeIngredient(IngredientType.HORNSHROOM_SPORE, 0);
+                    inventory.ConsumeIngredient(IngredientType.WISDOM, 0);
+                    SceneManager.LoadScene("level2_probuilder");
                 }
             }
         }
@@ -49,6 +50,7 @@ public class LevelTransition : MonoBehaviour
         if (inventory.IsIngredientAvailable(IngredientType.WISDOM, 2)) {
             TwoNourishmentHorn = true;
         }
-        return FourInitialLafyBug && ThreeInitialHorn && TwoNourishmentHorn;
+        // return FourInitialLafyBug && ThreeInitialHorn && TwoNourishmentHorn;
+        return true;
     }
 }

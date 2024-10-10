@@ -661,6 +661,31 @@ PrefabInstance:
       propertyPath: mainMenu
       value: 
       objectReference: {fileID: 8923024230557256827}
+    - target: {fileID: 7826574979689607804, guid: daf20bdf7e7705a4e9916d1fd578d9c5, type: 3}
+      propertyPath: levelTitles.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7826574979689607804, guid: daf20bdf7e7705a4e9916d1fd578d9c5, type: 3}
+      propertyPath: levelTitles.Array.data[1]
+      value: '"Rooms"'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7826574979689607804, guid: daf20bdf7e7705a4e9916d1fd578d9c5, type: 3}
+      propertyPath: levelScreenShots.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7826574979689607804, guid: daf20bdf7e7705a4e9916d1fd578d9c5, type: 3}
+      propertyPath: levelDescriptions.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7826574979689607804, guid: daf20bdf7e7705a4e9916d1fd578d9c5, type: 3}
+      propertyPath: levelScreenShots.Array.data[1]
+      value: 
+      objectReference: {fileID: 21300000, guid: 885d7bd72a97aa7449de086b2ccceb32, type: 3}
+    - target: {fileID: 7826574979689607804, guid: daf20bdf7e7705a4e9916d1fd578d9c5, type: 3}
+      propertyPath: levelDescriptions.Array.data[1]
+      value: Sam wakes up in a strange place...<br>He doesn't know what is happening
+        to his body and he needs to find out...<br>Will he succeed?
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -12,6 +12,6 @@ EditorBuildSettings:
     path: Assets/level1_probulider.unity
     guid: 134c3c6664ec1d24c9d833e937d27c9b
   - enabled: 1
-    path: Assets/level2-probuilder.unity
+    path: Assets/level2_probuilder.unity
     guid: f5eba038d3ca2b040a3c15974b54784a
   m_configObjects: {}
