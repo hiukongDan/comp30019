@@ -33,9 +33,11 @@ public class Controller : MonoBehaviour
     public AudioSource audioSource { get; private set; }
     public AudioSource sporeAudioSource { get; private set; }
     public AudioClip deathSound;
+    public AudioClip injurySound; 
     private AudioClip walkingSound;
     private AudioClip sporeShootingSound;
     private AudioSource deathAudioSource;
+    private AudioSource healthAudioSource;
 
     private InputController inputController;
 
@@ -73,24 +75,22 @@ public class Controller : MonoBehaviour
 
         sporeType = MushroomStatus.INITIAL;
 
-        // add audio 
+        // add and load floor-walking sound
         audioSource = player.GetComponent<AudioSource>();
         if (audioSource == null)
         {
             audioSource = player.AddComponent<AudioSource>();
         }
 
-        // load floor-walking sound
         walkingSound = Resources.Load<AudioClip>("Sound Effect/floor-walking");
         if (walkingSound == null)
         {
             Debug.LogError("Failed to load floor-walking.wav from Resources/Sound Effect folder");
         }
 
-        // add new audio source for spore-shooting
+        // add and load spore-shooting sound
         sporeAudioSource = gameObject.AddComponent<AudioSource>();
 
-        // Load spore-shooting sound
         sporeShootingSound = Resources.Load<AudioClip>("Sound Effect/spore-shooting");
         if (sporeShootingSound == null)
         {
@@ -105,6 +105,10 @@ public class Controller : MonoBehaviour
         // add and load death audio source
         deathAudioSource = gameObject.AddComponent<AudioSource>();
         deathSound = Resources.Load<AudioClip>("Sound Effect/death");
+
+        // add and load injury audio source
+        healthAudioSource = gameObject.AddComponent<AudioSource>();
+        injurySound = Resources.Load<AudioClip>("Sound Effect/injury");
 
         inputController = InputController.GetInstance();
     }
@@ -298,6 +302,10 @@ public class Controller : MonoBehaviour
 
     public void UpdateHP(float newHP)
     {
+        if (newHP < HP) 
+        {
+            PlayInjurySound();
+        }
         if (HP > newHP)
         {
             StartCoroutine(Invulnerable());
@@ -311,6 +319,7 @@ public class Controller : MonoBehaviour
         }
     }
 
+    // play death sound
     void PlayDeathSound()
     {
         if (deathSound != null && deathAudioSource != null)
@@ -318,6 +327,16 @@ public class Controller : MonoBehaviour
             deathAudioSource.PlayOneShot(deathSound);  
         }
     }
+
+    // play injury sound
+    void PlayInjurySound()
+    {
+        if (injurySound != null && healthAudioSource != null)
+        {
+            healthAudioSource.PlayOneShot(injurySound);  
+        }
+    }
+
 
     
     private void OnDrawGizmos()
