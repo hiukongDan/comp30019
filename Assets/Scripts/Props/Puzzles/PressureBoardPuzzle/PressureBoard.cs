@@ -5,7 +5,7 @@ using UnityEngine;
 public class PressureBoard : MonoBehaviour
 {
     public GameObject door; 
-    private bool isActivated = false;
+
     public FUNCTION func = FUNCTION.PRESSURE_BOARD;
     public float weight = 0.0f;
     
@@ -13,16 +13,12 @@ public class PressureBoard : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
 
-        if (other.CompareTag("Player") || other.CompareTag("MoveableObject") || other.CompareTag("PlayerBodyPart"))
+        if (other.CompareTag("Player") ||other.CompareTag("MoveableObject") || other.CompareTag("PlayerBodyPart"))
         {   if (func == FUNCTION.PRESSURE_BOARD) {
-                if (!isActivated)
-                {
-                    isActivated = true;
-                    ActivatePlate();
-                }
+                door.SetActive(false);
             }
         }
-        if (other.CompareTag("MoveableObject")) {
+        if (other.CompareTag("Player") ||other.CompareTag("MoveableObject") || other.CompareTag("PlayerBodyPart")) {
             if (func == FUNCTION.EQUAL_WEIGHT) {
                 MoveableObject mo = other.gameObject.GetComponent<MoveableObject>();
                 weight = mo.weight;
@@ -30,17 +26,28 @@ public class PressureBoard : MonoBehaviour
         }
     }
 
+    private void OnTriggerStay(Collider other)
+    {
+
+        if (other.CompareTag("Player") ||other.CompareTag("MoveableObject") || other.CompareTag("PlayerBodyPart"))
+        {   if (func == FUNCTION.PRESSURE_BOARD) {
+                door.SetActive(false);
+            }
+        }
+        if (other.CompareTag("Player") ||other.CompareTag("MoveableObject") || other.CompareTag("PlayerBodyPart")) {
+            if (func == FUNCTION.EQUAL_WEIGHT) {
+                MoveableObject mo = other.gameObject.GetComponent<MoveableObject>();
+                weight = mo.weight;
+            }
+        }
+    }
 
     private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player") || other.CompareTag("MoveableObject") || other.CompareTag("PlayerBodyPart"))
         {   
             if (func == FUNCTION.PRESSURE_BOARD) {
-                if (isActivated)
-                {
-                    isActivated = false;
-                    DeactivatePlate();
-                }
+                door.SetActive(true);
             }
         }
         if (other.CompareTag("MoveableObject")) {
@@ -50,23 +57,6 @@ public class PressureBoard : MonoBehaviour
         }
     }
 
-    void ActivatePlate()
-    {
-      
-        if (door != null)
-        {
-            door.SetActive(false); 
-        }
-    }
-
-    void DeactivatePlate()
-    {
-
-        if (door != null)
-        {
-            door.SetActive(true);
-        }
-    }
     public enum FUNCTION {
         PRESSURE_BOARD,
         EQUAL_WEIGHT,

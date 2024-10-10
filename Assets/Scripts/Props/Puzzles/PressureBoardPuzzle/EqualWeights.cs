@@ -18,8 +18,23 @@ public class EqualWeights : MonoBehaviour
     {
         PressureBoard p1 = board1.GetComponent<PressureBoard>();
         PressureBoard p2 = board2.GetComponent<PressureBoard>();
-        if (p1.weight == p2.weight) {
-            door.SetActive(true);
+        if (p1.weight == p2.weight && p1.weight != 0.0f && p2.weight != 0.0f) {
+            if (door.name == "Elevator") {
+                Vector3 targetPosition = new Vector3(-2.57f, -13.0f, -0.7800007f);
+                StartCoroutine(MoveDown(targetPosition, 1.0f));
+            } else {
+                door.SetActive(false);
+            }        
+        }
+    }
+
+    IEnumerator MoveDown(Vector3 targetPosition, float MovingSpeed) {
+        while (Mathf.Abs(door.transform.position.y - targetPosition.y) > 0.01f)
+        {
+            
+            door.transform.position = Vector3.MoveTowards(transform.position, targetPosition, MovingSpeed * Time.deltaTime);
+            
+            yield return null; 
         }
     }
 }
