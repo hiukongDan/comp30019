@@ -154,7 +154,7 @@ public class Controller : MonoBehaviour
                 changeCharacterMaterial(sporeType);
                 changeSporeEvent.Invoke();
             } 
-            else if (Input.GetMouseButtonUp(0))
+            else if (inputController.GetKeyDown(InputAction.FIRE))
             {
                 if (dialog1Finished) 
                 {
