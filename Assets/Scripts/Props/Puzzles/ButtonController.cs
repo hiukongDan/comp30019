@@ -106,6 +106,8 @@ public class ButtonController : MonoBehaviour
                 target = ec.GetFirstStop();
             } else if (parent.name == "ElevatorButton3") {
                 target = ec.GetFinalStop();
+            }else if (gameObject.name == "button") {
+                target = -19.85f;
             }
             move_elevator(target);
         }else if (f == ButtonFunctions.ODER) {

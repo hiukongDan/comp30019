@@ -18,7 +18,7 @@ public class PressureBoard : MonoBehaviour
                 door.SetActive(false);
             }
         }
-        if (other.CompareTag("Player") ||other.CompareTag("MoveableObject") || other.CompareTag("PlayerBodyPart")) {
+        if (other.CompareTag("MoveableObject")) {
             if (func == FUNCTION.EQUAL_WEIGHT) {
                 MoveableObject mo = other.gameObject.GetComponent<MoveableObject>();
                 weight = mo.weight;
@@ -30,11 +30,12 @@ public class PressureBoard : MonoBehaviour
     {
 
         if (other.CompareTag("Player") ||other.CompareTag("MoveableObject") || other.CompareTag("PlayerBodyPart"))
-        {   if (func == FUNCTION.PRESSURE_BOARD) {
+        {   
+            if (func == FUNCTION.PRESSURE_BOARD) {
                 door.SetActive(false);
             }
         }
-        if (other.CompareTag("Player") ||other.CompareTag("MoveableObject") || other.CompareTag("PlayerBodyPart")) {
+        if (other.CompareTag("MoveableObject")) {
             if (func == FUNCTION.EQUAL_WEIGHT) {
                 MoveableObject mo = other.gameObject.GetComponent<MoveableObject>();
                 weight = mo.weight;

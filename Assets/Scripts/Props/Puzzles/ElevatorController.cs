@@ -16,6 +16,7 @@ public class ElevatorController : MonoBehaviour
 
 
     private float waitTime = 2.0f;
+    public bool autoMove = true;
 
 
 
@@ -63,14 +64,16 @@ public class ElevatorController : MonoBehaviour
         transform.position = targetPosition;
         yield return new WaitForSeconds(waitTime);
 
-        
-        if (OnTop) {
-            targetPosition = new Vector3(startPosition.x, FirstStop, startPosition.z);
-        } else if (OnStop1) {
-            targetPosition = new Vector3(startPosition.x, startPosition.y, startPosition.z);
+        if (autoMove) {
+            if (OnTop) {
+                targetPosition = new Vector3(startPosition.x, FirstStop, startPosition.z);
+            } else if (OnStop1) {
+                targetPosition = new Vector3(startPosition.x, startPosition.y, startPosition.z);
+            }
+            
+            StartCoroutine(AutoMove());
         }
         
-        StartCoroutine(AutoMove());
     }
 
     IEnumerator AutoMove() {
