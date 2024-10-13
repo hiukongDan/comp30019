@@ -147,6 +147,7 @@ public class LadybugController : MonoBehaviour
 
 
     void OnTriggerEnter(Collider other) {
+
         if (other.tag == "Player" || other.tag == "PlayerBodyPart") {
             c.UpdateHP(c.HP-atk);
         }
