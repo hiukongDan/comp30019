@@ -69,11 +69,31 @@ public class AudioManager : MonoBehaviour
     {
         if (buttonClickSound != null)
         {
-            //sfxSource.PlayOneShot(buttonClickSound);  
             sfxSource.clip = buttonClickSound;
             sfxSource.loop = false;  // play once
             sfxSource.Play();
         }
     }
+
+    // New: Pause background music
+    public void PauseMusic()
+    {
+        if (musicSource.isPlaying)
+        {
+            musicSource.Pause();
+            Debug.Log("Music Paused");
+        }
+    }
+
+    // New: Resume background music
+    public void ResumeMusic()
+    {
+        if (!musicSource.isPlaying)
+        {
+            musicSource.UnPause();
+            Debug.Log("Music Resumed");
+        }
+    }
 }
+
 

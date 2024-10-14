@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : CommandMenu
 {
     public SettingsMenu settingsMenu;
+
     private void OnDisable()
     {
 
@@ -16,14 +17,22 @@ public class PauseMenu : CommandMenu
     {
         _updateHintMessage("RESUME");
     }
+
     public void OnResumeExit()
     {
         _updateHintMessage("");
     }
+
     public void OnResumePress()
     {
         _updateActive(false);
         inputController.OnSwitchInputLayer(InputController.InputLayerType.PLAY_LAYER);
+
+        // Correctly accessing the static instance of AudioManager
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.ResumeMusic(); 
+        }
     }
 
     public void OnRestartEnter()
@@ -38,7 +47,6 @@ public class PauseMenu : CommandMenu
 
     public void OnRestartPress()
     {
-        //_updateHintMessage("NEW Pressed");
         _updateHintMessage("Loading...");
 
         SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().name);
@@ -112,6 +120,12 @@ public class PauseMenu : CommandMenu
     {
         _updateActive(true);
         inputController.OnSwitchInputLayer(InputController.InputLayerType.UI_LAYER);
+
+        // Correctly accessing the static instance of AudioManager
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PauseMusic(); 
+        }
     }
 
     protected new void OnUIReturn()
@@ -119,3 +133,4 @@ public class PauseMenu : CommandMenu
         OnResumePress();
     }
 }
+
