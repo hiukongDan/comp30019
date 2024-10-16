@@ -156,33 +156,27 @@ placeholder for it [here](GDD.md).
     user interface, player engagement, and overall satisfaction.
 </p>
 
+### Data Collection Methods
+<p> the testing methods, tools, metrics </p>
 
-
-### Methodology
+### Task scenarios 
 <p>  
-    A comprehensive evaluation was conducted using a combination of observation methods and querying techniques. 
-    Details on participant demographics, data collection, and analysis methods are provided below.
+    The 5 tasks listed for usability study. For each task, write a task scenario. For example, for task 1 shooting accuracy, the task scenario can be 'your goal is to hit the mushrooms. You will use the WASD keys to move around and the mouse buttons to shoot at the mushrooms. You need to react fast! You have 5 seconds to aim accurately and hit the mushroom before it damages your surroundings.' 
 </p>
-
-
 
 ### Participants
 <p>
     The evaluation involved players who enjoy puzzle-solving games with action elements. 
     We recruited participants through social media platforms, local gaming clubs, and direct invitations to players.
+    Can quickly mention general participant demographic and experience with game / specifically shooting game. 
 </p>
 
-
-### Data Collection Methods
-<p> Refer to Evaluation Plan above (state changes if necessary) </p>
-
-
-### Data Analysis
-<p> Refer to Evaluation Plan above (state changes if necessary) </p>
+### Data Analysis (Key findings)
+<p> quantitative and qualitative findings </p>
 
 
-### Findings and Modifications
-
+### Recommendations
+<p> recommendations for each findings </p>
 
 
 ### Conclusion
