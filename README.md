@@ -188,7 +188,41 @@ placeholder for it [here](GDD.md).
 
 ## Shaders and Special Effects
 
-TODO (due milestone 3) - see specification for details
+### Shader - Lens Distortion
+
+#### Rationale
+The lesn distortion effect is used for emphisising the impression that the camera is some kind of real lens. Typically after some camera cuts, player can see a CCTV located at the previous camera location, which may give them an ah-huh moment about the reality the game world is built-in. 
+
+#### Implementation
+The post effect shader is implemented using two control variables to control the lens distortion degrees: k1 and k2. First calculating pixel distance d to the center of the screen, then calculate the distortion rate based on d, k1, k2. Then we get a new texture coordinates, we then sample the screen texture to get the new value for the current pixel. So it's techniquelly a pixel displacement shader.
+
+#### Shader File Location
+[/Assets/Shaders/PP_LensDistortion.shader](./Assets/Shaders/PP_LensDistortion.shader)
+
+
+### Shader - CRT Screen Effect
+
+#### Rationale
+To further emphisise that player as subject is being monitored by 'someone', the CRT screen gives an impression that there is an physical object, namely a monitor, is used by 'someone' and everything player does is captured, viewed by the 'someone'. Furthermore, as CCTVs in real world usually have low screen resolutions, the CRT screen effect mimicks this phenomenone and communicates with the player that their activities are monitored.
+
+#### Implementation
+Althrough unity provides several postprocessing shaders, however, to complete this course's requirements, we decided to write it from scratch. The CRT screen shader is implemented by combining several effects together. Namely, vignette effect, moving scan line effect, bloom effect (using Gaussian blur), and jumpy white noise. After compute those individual effects, we combine them together using some weighty variables and lerp function.
+
+#### Shader File Location
+[/Assets/Shaders/PP_ScanLine.shader](./Assets/Shaders/PP_ScanLine.shader)
+
+### Particle Effect - Spore Hit
+
+#### Rationale
+To communicate that the spore is vapor-like object, we added a particle effect for the spore hit event. 
+
+#### Implementation
+There are two stages for the whole particle lifetime: impact and , fall-off. The impact stage is done by spawning large amount of small particles surrounded by the spore impact point, as well as a large color block. At the fall-off stage, particles becoming smaller as they fly outwards and affected by gravity, moving downwards.
+
+
+#### File Location
+[/Assets/Resources/Prefabs/VFX/PS_SporeDissolve.prefab](./Assets/Resources/Prefabs/VFX/PS_SporeDissolve.prefab)
+
 
 ## Summary of Contributions
 
