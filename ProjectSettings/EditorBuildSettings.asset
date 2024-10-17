@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/MainMenu.unity
+    path: Assets/StartScene.unity
     guid: bad2ca0ebc41de740a56d8d7c4deadca
   - enabled: 1
     path: Assets/level1_probulider.unity

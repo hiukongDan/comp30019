@@ -82,7 +82,7 @@ public class PauseMenu : CommandMenu
 
     public void OnMainMenuPress()
     {
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene("StartScene");
     }
 
     public void OnQuitEnter()
